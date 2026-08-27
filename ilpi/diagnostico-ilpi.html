@@ -1,4 +1,6 @@
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#0F2637">
 <div style="max-width:760px;margin:0 auto;font-family:'Segoe UI',-apple-system,Arial,sans-serif;color:#2c3e50;line-height:1.6;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08)">
   <div style="background:linear-gradient(135deg,#0F2637 0%,#1a3a52 100%);padding:36px 32px 28px;text-align:center">
     <div style="display:inline-block;background:#fff;border-radius:50%;padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);margin-bottom:12px;border:3px solid rgba(255,255,255,.4)">
@@ -37,18 +39,18 @@
 
       <div style="background:#EEF0EB;padding:14px 18px;border-radius:8px;margin:0 0 16px;border-left:3px solid #B98526">
         <p style="font-size:13px;font-weight:600;color:#0F2637;margin:0 0 10px">📊 Distribuição por grau de dependência (RDC 502/2021)</p>
-        <div style="display:flex;gap:10px;align-items:flex-end">
-          <div style="flex:1">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div style="flex:1;min-width:0">
             <label style="display:block;font-size:12px;font-weight:600;color:#1F9E3F;margin-bottom:4px">Grau I (independentes)</label>
-            <input type="number" name="residentes_gi" min="0" value="0" style="width:88px;padding:8px 12px;border:1px solid #d0d4d9;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;outline:none">
+            <input type="number" name="residentes_gi" min="0" value="0" style="width:100%;padding:8px 12px;border:1px solid #d0d4d9;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;outline:none">
           </div>
-          <div style="flex:1">
+          <div style="flex:1;min-width:0">
             <label style="display:block;font-size:12px;font-weight:600;color:#B98526;margin-bottom:4px">Grau II (semidependentes)</label>
-            <input type="number" name="residentes_gii" min="0" value="0" style="width:88px;padding:8px 12px;border:1px solid #d0d4d9;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;outline:none">
+            <input type="number" name="residentes_gii" min="0" value="0" style="width:100%;padding:8px 12px;border:1px solid #d0d4d9;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;outline:none">
           </div>
-          <div style="flex:1">
+          <div style="flex:1;min-width:0">
             <label style="display:block;font-size:12px;font-weight:600;color:#e74c3c;margin-bottom:4px">Grau III (dependentes/acamados)</label>
-            <input type="number" name="residentes_giii" min="0" value="0" style="width:88px;padding:8px 12px;border:1px solid #d0d4d9;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;outline:none">
+            <input type="number" name="residentes_giii" min="0" value="0" style="width:100%;padding:8px 12px;border:1px solid #d0d4d9;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;outline:none">
           </div>
         </div>
         <p style="font-size:11px;color:#95a5a6;margin:8px 0 0">Esses dados permitem calcular se a quantidade de cuidadores está adequada conforme a RDC 502/2021.</p>
@@ -341,6 +343,14 @@
   input:focus,select:focus{border-color:#1F9E3F!important;box-shadow:0 0 0 2px rgba(31,158,63,.15)}
   button:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(31,158,63,.4)!important}
   button:active{transform:translateY(0)}
-  @media(max-width:600px){.op{padding:8px 14px;font-size:14px;flex:1;justify-content:center}}
+  @media(max-width:600px){
+    .op{padding:8px 14px;font-size:14px;flex:1;justify-content:center}
+    .pq{margin-bottom:18px}
+    input[type="text"],input[type="number"],input[type="tel"]{font-size:16px!important;padding:12px 14px!important}
+    button[type="submit"]{font-size:15px!important;padding:16px 20px!important}
+  }
+  @media(max-width:420px){
+    .op{flex-direction:column;gap:2px;padding:10px 8px;font-size:13px;text-align:center}
+  }
 </style>
 
