@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Rumo à Matão • Reta Final IBAM + Jogo dos 38 Agravos</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f2942;
+      --primary-light: #1e4268;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --accent-dark: #0f766e;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1a253c;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #1e3a5f;
+      --primary-light: #2b5284;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --accent-dark: #5eead4;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --border: #26334d;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f2942 0%, #0d5c63 100%);
+      color: #ffffff;
+      padding: 18px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 20px rgba(15, 41, 66, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.12rem, 2.5vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-countdown {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Desktop Top Tabs */
+    .top-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      position: sticky;
+      top: 78px;
+      z-index: 40;
+    }
+
+    .top-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25);
+    }
+
+    body.dark .nav-tab.active {
+      color: #062825;
+    }
+
+    /* Mobile Bottom Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 60;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .bottom-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .bnav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .bnav-btn span.ico {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .bnav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    @media (max-width: 720px) {
+      .top-nav { display: none; }
+      .bottom-nav { display: block; }
+      header { position: static; }
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Controls Bar */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .recall-btn {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .recall-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    body.dark .recall-btn.active { color: #062825; }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .count-indicator {
+      margin-left: auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .agravo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .agravo-card:hover {
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-cat { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-hot { background: var(--amber-soft); color: var(--amber); }
+    .badge-imm { background: var(--danger-soft); color: var(--danger); }
+
+    .star-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .star-btn.starred {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .field-row {
+      font-size: 0.87rem;
+    }
+
+    .field-label {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .field-val {
+      color: var(--text-muted);
+      transition: filter 0.2s ease, background 0.2s ease;
+      border-radius: 6px;
+      padding: 2px 0;
+    }
+
+    /* Active Recall Blur */
+    body.recall-mode .field-val.hidden-recall {
+      filter: blur(5px);
+      background: var(--surface-alt);
+      user-select: none;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    body.recall-mode .field-val.hidden-recall:hover {
+      filter: blur(3px);
+    }
+
+    .trap-box {
+      background: var(--amber-soft);
+      border-left: 3.5px solid var(--amber);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-top: auto;
+    }
+
+    .trap-box strong {
+      color: var(--amber);
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    /* Comparativos Section */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .comp-card h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comp-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 600px;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--surface-alt);
+    }
+
+    .quick-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .pillar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .pillar h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .pillar li { margin-bottom: 4px; }
+
+    /* GAME SECTION */
+    .game-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .game-header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .game-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mode-btn {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--text);
+    }
+
+    .mode-btn:hover, .mode-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mode-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+
+    .mode-btn span {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #2dd4bf;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .feedback-panel {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .feedback-panel.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+    }
+
+    .primary-action-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    body.dark .primary-action-btn { color: #062825; }
+    .primary-action-btn:hover { opacity: 0.92; }
+
+    .summary-box {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .sec-btn {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🩺</div>
+      <div>
+        <h1>Rumo à Matão • Reta Final IBAM</h1>
+        <p>Médico Veterinário Sanitarista • Revisão Rápida + Jogo dos 38 Agravos</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="pill-countdown">⏳ PROVA EM 3 DIAS</span>
+      <button class="icon-btn" id="btnTheme" title="Alternar tema claro/escuro">🌙 Tema</button>
+    </div>
+  </div>
+</header>
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <button class="nav-tab active" data-tab="fichas">📚 Fichas Rápidas (38 Agravos)</button>
+    <button class="nav-tab" data-tab="comparativos">⚖️ Quadros Comparativos & Pegadinhas IBAM</button>
+    <button class="nav-tab" data-tab="jogo">🎮 Jogo dos 38 Agravos (Treino Inteligente)</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ABA 1: FICHAS RÁPIDAS DOS 38 AGRAVOS -->
+  <section id="tab-fichas" class="view-section active">
+    <div class="controls-card">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar agravo, agente, vetor, exame ou pegadinha..." />
+        <button id="btnRecall" class="recall-btn">👁️ Modo Memorização Ativa</button>
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-filter="all">Todos (38)</button>
+        <button class="chip" data-filter="Zoonoses">Zoonoses (24)</button>
+        <button class="chip" data-filter="DTAs">DTAs (8)</button>
+        <button class="chip" data-filter="Vetores">Vetores & Sinantrópicos (6)</button>
+        <button class="chip" data-filter="alta">🔥 Alta Incidência IBAM</button>
+        <button class="chip" data-filter="imediata">🚨 Notificação Imediata</button>
+        <button class="chip" data-filter="starred">⭐ Favoritos (<span id="starCount">0</span>)</button>
+        <span class="count-indicator" id="visibleCount">38 exibidos</span>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- ABA 2: COMPARATIVOS & PEGADINHAS IBAM -->
+  <section id="tab-comparativos" class="view-section">
+    <div class="comp-grid">
+      <!-- Quadro 1: DTAs -->
+      <div class="comp-card">
+        <h2>🍽️ Infecção vs. Intoxicação vs. Toxinfecção Alimentar</h2>
+        <p class="comp-sub">O que a banca IBAM mais cobra em Vigilância Sanitária de Alimentos e DTAs.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mecanismo</th>
+                <th>O que é ingerido?</th>
+                <th>Agentes Clássicos</th>
+                <th>Incubação / Sintoma</th>
+                <th>Pegadinha de Prova</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Intoxicação Alimentar</strong></td>
+                <td><strong>Toxina pré-formada</strong> no alimento (não precisa ingerir a bactéria viva).</td>
+                <td><em>Staphylococcus aureus</em>;<br><em>Clostridium botulinum</em>;<br><em>Bacillus cereus</em> (emética).</td>
+                <td><strong>Curta (1–6h)</strong>;<br>Vômitos intensos (S. aureus / B. cereus) ou paralisia (botulismo); <strong>sem febre</strong>.</td>
+                <td>Toxina de <em>S. aureus</em> e cereulida de <em>B. cereus</em> são <strong>TERMOESTÁVEIS</strong> (reaquecer não evita!). Toxina botulínica é <strong>termolábil</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Infecção Alimentar</strong></td>
+                <td><strong>Microrganismo vivo</strong> que coloniza ou invade a mucosa intestinal.</td>
+                <td><em>Salmonella</em> spp.;<br><em>Campylobacter jejuni</em>;<br><em>Listeria monocytogenes</em>;<br><em>Yersinia</em>; <em>HAV</em>.</td>
+                <td><strong>Mais longa (12–72h+)</strong>;<br>Diarreia, dor abdominal e <strong>FEBRE</strong>.</td>
+                <td><em>Listeria</em> e <em>Yersinia</em> crescem na geladeira (<strong>psicrófilas</strong>). <em>Campylobacter</em> associa-se à Síndrome de Guillain-Barré.</td>
+              </tr>
+              <tr>
+                <td><strong>Toxinfecção Alimentar</strong></td>
+                <td>Grande carga de <strong>células bacterianas</strong> que produzem toxina <strong>dentro do intestino</strong>.</td>
+                <td><em>Clostridium perfringens</em>;<br><em>Bacillus cereus</em> (diarreica);<br><em>Vibrio cholerae</em>; <em>ETEC</em>.</td>
+                <td><strong>Intermediária (8–16h)</strong>;<br>Diarreia aquosa e cólicas; geralmente sem febre alta.</td>
+                <td><em>C. perfringens</em> germina no <strong>resfriamento lento</strong> de grandes panelas de carne e libera enterotoxina ao esporular no intestino.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quadro 2: Epidemiologia -->
+      <div class="comp-card">
+        <h2>📊 Conceitos-Chave de Epidemiologia & Cadeia de Transmissão</h2>
+        <p class="comp-sub">Diferenciações diretas para não cair em troca de termos pela IBAM.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Par Conceitual</th>
+                <th>Conceito A</th>
+                <th>Conceito B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Incidência × Prevalência</strong></td>
+                <td><strong>Incidência:</strong> Casos <strong>NOVOS</strong> em determinado período (mede risco/velocidade de adoecimento).</td>
+                <td><strong>Prevalência:</strong> Casos <strong>TOTAIS</strong> (novos + antigos) existentes em um momento (retrato estático).</td>
+              </tr>
+              <tr>
+                <td><strong>Letalidade × Mortalidade</strong></td>
+                <td><strong>Letalidade:</strong> Óbitos pela doença ÷ <strong>total de DOENTES</strong> pela doença (mede gravidade/virulência).</td>
+                <td><strong>Mortalidade:</strong> Óbitos ÷ <strong>população TOTAL exposta</strong> (risco de morrer na população).</td>
+              </tr>
+              <tr>
+                <td><strong>Vetor Biológico × Mecânico</strong></td>
+                <td><strong>Biológico:</strong> O agente se multiplica ou evolui dentro do vetor (ex: <em>Aedes</em> na dengue, <em>Lutzomyia</em> na leishmaniose).</td>
+                <td><strong>Mecânico:</strong> Apenas transporte físico passivo nas patas/corpo, sem multiplicação (ex: mosca doméstica).</td>
+              </tr>
+              <tr>
+                <td><strong>Reservatório × Fonte de Infecção</strong></td>
+                <td><strong>Reservatório:</strong> Habitat natural onde o agente vive, multiplica-se e perpetua-se na natureza (ex: ratazana na leptospirose).</td>
+                <td><strong>Fonte de Infecção:</strong> Elemento/ser vivo do qual o agente passa diretamente ao hospedeiro suscetível.</td>
+              </tr>
+              <tr>
+                <td><strong>Surto × Endemia × Epidemia</strong></td>
+                <td><strong>Endemia:</strong> Ocorrência habitual/esperada dentro dos limites históricos de uma região.</td>
+                <td><strong>Epidemia / Surto:</strong> Aumento acima do esperado. <strong>Surto</strong> é epidemia restrita a local específico (escola, festa, bairro) ou 1 caso de doença rara/erradicada (ex: botulismo).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quadro 3: SUS + BPF + Resumo Relâmpago -->
+      <div class="comp-card">
+        <h2>🏛️ SUS (Peso 3 — 30% da Nota), Vigilância & Resumo Relâmpago</h2>
+        <p class="comp-sub">Os pontos de maior retorno imediato nos 3 dias finais.</p>
+        <div class="quick-pillars">
+          <div class="pillar">
+            <h3>1. Leis 8.080/90 & 8.142/90 (SUS)</h3>
+            <ul>
+              <li><strong>Doutrinários:</strong> Universalidade, Equidade e Integralidade.</li>
+              <li><strong>Organizativos:</strong> Descentralização (comando único por esfera), Regionalização, Hierarquização e Participação Social.</li>
+              <li><strong>Município:</strong> Executa ações de Vigilância Sanitária, Epidemiológica e controle de zoonoses.</li>
+              <li><strong>Lei 8.142/90:</strong> Conferência (4 em 4 anos) e Conselho (permanente, deliberativo, 50% usuários).</li>
+            </ul>
+          </div>
+          <div class="pillar">
+            <h3>2. Decreto 7.508/11 & Temperaturas VISA</h3>
+            <ul>
+              <li><strong>Portas de Entrada SUS:</strong> Atenção Primária, Urgência/Emergência, Atenção Psicossocial e Especiais de Acesso Aberto.</li>
+              <li><strong>Zona de Perigo Alimentos:</strong> 5°C a 60°C.</li>
+              <li><strong>Manutenção Quente:</strong> ≥ 60°C por no máximo 6h.</li>
+              <li><strong>Refrigeração / Cocção:</strong> ≤ 4°C (ou ≤ 5°C) / ≥ 70°C no centro geométrico.</li>
+              <li><strong>Manejo Cães/Gatos:</strong> Proibida eutanásia como controle populacional (Lei 14.228/21).</li>
+            </ul>
+          </div>
+          <div class="pillar">
+            <h3>3. Português, Matemática & Informática</h3>
+            <ul>
+              <li><strong>Crase:</strong> Proibida antes de verbo, pronome pessoal/indefinido e palavra masculina. Facultativa antes de pronome possessivo feminino e nome próprio feminino.</li>
+              <li><strong>Conjunções:</strong> <em>Contudo/Todavia/Entretanto</em> = adversativas; <em>Conquanto/Embora</em> = concessivas; <em>Porquanto</em> = explicativa/causal.</li>
+              <li><strong>Excel/Calc:</strong> <code>SOMA</code>, <code>MÉDIA</code>, <code>SE(teste;verdadeiro;falso)</code>, <code>PROCV</code> (busca vertical).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 3: JOGO INTERATIVO DOS 38 AGRAVOS -->
+  <section id="tab-jogo" class="view-section">
+    <div class="game-wrapper">
+      <div class="game-header-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h2 style="font-size:1.18rem; font-weight:800;">🎮 Desafio Interativo dos 38 Agravos & Banca IBAM</h2>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">Treino ativo inteligente: escolha um modo abaixo para testar sua memória para a prova.</p>
+          </div>
+          <span id="missedBadge" class="badge badge-hot" style="font-size:0.78rem; padding:5px 10px;">Erros na sessão: 0</span>
+        </div>
+
+        <div class="game-modes">
+          <button class="mode-btn active" data-mode="sprint">
+            <strong>⚡ Sprint Rápido (10 Q)</strong>
+            <span>10 questões aleatórias de alta incidência para treino rápido.</span>
+          </button>
+          <button class="mode-btn" data-mode="full">
+            <strong>🏆 Maratona Completa (30 Q)</strong>
+            <span>Percorre todo o banco de agravos e pegadinhas IBAM.</span>
+          </button>
+          <button class="mode-btn" data-mode="adaptive">
+            <strong>🧠 Modo Adaptativo (Erros)</strong>
+            <span>Prioriza os agravos que você errou ou ainda não dominou.</span>
+          </button>
+          <button class="mode-btn" data-mode="dtas">
+            <strong>🍽️ Só DTAs & Vetores</strong>
+            <span>Foco cirúrgico em alimentos, temperaturas e vetores.</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="gameArena"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation (Mobile / iPhone) -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-grid">
+    <button class="bnav-btn active" data-tab="fichas">
+      <span class="ico">📚</span>
+      <span>38 Agravos</span>
+    </button>
+    <button class="bnav-btn" data-tab="comparativos">
+      <span class="ico">⚖️</span>
+      <span>Comparativos</span>
+    </button>
+    <button class="bnav-btn" data-tab="jogo">
+      <span class="ico">🎮</span>
+      <span>Jogo IBAM</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+  const AGRAVOS = [{"id": 1, "nome": "Raiva", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": true, "agente": "Vírus da Raiva (gênero Lyssavirus, família Rhabdoviridae — RNA).", "reservatorio": "Ciclo urbano: cão e gato. Ciclo silvestre terrestre: raposa, cachorro-do-mato, sagui, guaxinim. Ciclo aéreo: morcegos hematófagos (Desmodus rotundus) e não hematófagos.", "transmissao": "Mordedura, arranhadura ou lambedura de mucosas/pele lesada por saliva de animal infectado.", "diagnostico": "Imunofluorescência Direta (IFD) e Isolamento Viral em camundongos/células (amostra: SNC — hipocampo, cerebelo, tronco encefálico). Corpúsculos de Negri.", "notificacao": "IMEDIATA (até 24h) para MS (SINAN) e Serviço Veterinário Oficial (MAPA/Defesa Agropecuária).", "controle": "Vacinação anual de cães e gatos, bloqueio de foco em até 72h (raio mínimo), observação de cão/gato sadio por 10 dias, profilaxia pós-exposição (soro/imunoglobulina + vacina).", "pegadinha": "Morcego encontrado caído/voando de dia: NUNCA manipular sem EPI; enviar para diagnóstico. Cão/gato observável por 10 dias: se morrer, desaparecer ou desenvolver sinais, iniciar/completar esquema."}, {"id": 2, "nome": "Leptospirose", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Espiroqueta Leptospira interrogans (sorovares Icterohaemorrhagiae, Copenhageni, Canicola).", "reservatorio": "Roedores sinantrópicos (principal: Rattus norvegicus — ratazana de esgoto), que eliminam leptospiras na urina sem adoecer.", "transmissao": "Contato da pele lesada ou mucosas (ou pele íntegra imersa por longo tempo) com água, lama ou solo contaminados por urina de roedores (enchentes).", "diagnostico": "Fase precoce: hemocultura/PCR. Fase tardia (após 7º dia): ELISA-IgM e Soroaglutinação Microscópica (MAT — padrão-ouro).", "notificacao": "Compulsória semanal (MS/SINAN).", "controle": "Antirratização e desratização, drenagem urbana, saneamento básico, uso de EPIs (botas e luvas) em limpeza de lama/esgoto.", "pegadinha": "Forma grave = Síndrome de Weil (icterícia rubínica, insuficiência renal aguda e hemorragias, principalmente pulmonar). Não se transmite de pessoa a pessoa."}, {"id": 3, "nome": "Leishmaniose Visceral (Calazar)", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Protozoário Leishmania infantum (sin. L. chagasi).", "reservatorio": "No ambiente urbano: CÃO doméstico (principal fonte de infecção para o vetor). Silvestre: raposas e marsupiais.", "transmissao": "Picada da fêmea infectada do flebotomíneo Lutzomyia longipalpis ('mosquito-palha', 'birigui').", "diagnostico": "Triagem: Teste Rápido Imunocromatográfico (DPP). Confirmação: ELISA. Parasitológico: punção de medula óssea, linfonodo ou baço (formas amastigotas).", "notificacao": "Compulsória (MS/SINAN). Casos caninos comunicados à Vigilância em Saúde.", "controle": "Manejo ambiental (limpeza de matéria orgânica/folhas), uso de coleiras impregnadas com deltametrina 4% em cães, borrifação residual quando indicada.", "pegadinha": "O cão NÃO transmite diretamente ao humano por mordida ou lambedura — exige o vetor flebotomíneo! Cão é reservatório na LV, mas NÃO na Leishmaniose Tegumentar."}, {"id": 4, "nome": "Leishmaniose Tegumentar Americana (LTA)", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Protozoários Leishmania braziliensis (principal), L. amazonensis, L. guyanensis.", "reservatorio": "Roedores silvestres, marsupiais, edentados (preguiça, tamanduá). Cães e equídeos são hospedeiros acidentais (não mantêm o ciclo).", "transmissao": "Picada de flebotomíneos (Lutzomyia whitmani, L. intermedia, L. migonei).", "diagnostico": "Exame parasitológico direto da borda da úlcera (escarificação/biópsia), PCR, intradermorreação de Montenegro (IDRM).", "notificacao": "Compulsória semanal (MS/SINAN).", "controle": "Proteção individual (repelentes, telas), faixa de segurança entre residências e mata, evitar desmatamento desordenado.", "pegadinha": "Diferente da Leishmaniose Visceral, na LTA o cão NÃO é considerado reservatório epidemiológico e NÃO se indica eutanásia de cães sororreagentes para controle de LTA!"}, {"id": 5, "nome": "Febre Maculosa Brasileira", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": true, "agente": "Bactéria intracelular obrigatória Rickettsia rickettsii (e R. parkeri em quadros mais brandos).", "reservatorio": "Vetor e reservatório: carrapato Amblyomma sculptum (carrapato-estrela). Hospedeiros amplificadores principais: capivaras e equídeos.", "transmissao": "Picada do carrapato infectado (precisa ficar aderido por cerca de 4 a 6 horas para reativação e transmissão).", "diagnostico": "Reação de Imunofluorescência Indireta (RIFI) pareada (2 amostras com intervalo de 14–21 dias — aumento de 4x no título) ou PCR/imuno-histoquímica.", "notificacao": "IMEDIATA (até 24h) para MS (SINAN).", "controle": "Controle de carrapatos em animais domésticos, manejo ambiental (roçagem de pastos/vegetação alta), inspeção corporal a cada 3h em áreas de risco.", "pegadinha": "Tratamento precoce com Doxiciclina deve ser iniciado na SUSPEITA clínica/epidemiológica, SEM aguardar resultado laboratorial, devido à altíssima letalidade."}, {"id": 6, "nome": "Esporotricose", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Fungo dimórfico Sporothrix brasiliensis (principal no Brasil) e Sporothrix schenckii.", "reservatorio": "Gatos domésticos (apresentam altíssima carga fúngica nas lesões ulceradas, unhas e cavidade oral) e matéria orgânica/solo.", "transmissao": "Arranhadura, mordedura ou contato direto com exsudato de lesões de gatos infectados; traumas com espinhos/madeira.", "diagnostico": "Cultura micológica (padrão-ouro), citopatologia das lesões (leveduras em forma de 'charuto' ou 'naveta').", "notificacao": "Notificação compulsória em vários estados/municípios (incluindo Estado de SP) e monitoramento pela Vigilância de Zoonoses.", "controle": "Tratamento dos gatos doentes (itraconazol), isolamento domiciliar do felino em tratamento, castração, uso de luvas grossas ao manipular e cremação de cadáveres (NÃO enterrar no solo).", "pegadinha": "Cadáveres de animais com esporotricose devem ser CREMADOS/INCINERADOS, jamais enterrados, pois o fungo permanece viável no solo!"}, {"id": 7, "nome": "Toxoplasmose", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Protozoário coccídio Toxoplasma gondii.", "reservatorio": "Hospedeiros definitivos: FELÍDEOS (gatos domésticos e silvestres). Hospedeiros intermediários: mamíferos (humanos, suínos, ovinos) e aves.", "transmissao": "1) Ingestão de oocistos esporulados em água, frutas/verduras mal lavadas ou solo; 2) Ingestão de cistos teciduais (bradizoítos) em carne crua/mal passada (suína/ovina); 3) Via transplacentária (taquizoítos).", "diagnostico": "Sorologia (ELISA/IFI IgM e IgG + teste de avidez de IgG em gestantes).", "notificacao": "Toxoplasmose gestacional e congênita são de notificação compulsória semanal (MS).", "controle": "Cozinhar bem carnes (>67°C) ou congelar (-20°C), lavar vegetais, filtrar/ferver água, limpar caixa de areia diariamente (antes de 24h) e cobrir tanques de areia.", "pegadinha": "O gato elimina oocistos NÃO esporulados (não infectantes no momento da defecação) — eles levam 1 a 5 dias no ambiente para esporular! Acariciar o gato NÃO transmite toxoplasmose."}, {"id": 8, "nome": "Complexo Teníase-Cisticercose", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Taenia solium (suíno) e Taenia saginata (bovino).", "reservatorio": "Hospedeiro definitivo único: SER HUMANO (alberga o verme adulto no intestino = teníase). Hospedeiros intermediários: suíno (Cysticercus cellulosae) e bovino (Cysticercus bovis).", "transmissao": "Teníase: ingestão de carne suína/bovina crua com cisticercos viáveis. Cisticercose humana: ingestão de OVOS de T. solium (água/alimentos contaminados ou autoinfecção).", "diagnostico": "Teníase: exame parasitológico de fezes (proglotes/ovos). Cisticercose animal: inspeção post-mortem em abatedouro (coração, masseter, língua, diafragma). Humana: neuroimagem/sorologia.", "notificacao": "Neurocisticercose e surtos são monitorados pela vigilância epidemiológica e inspeção sanitária (MAPA/SIM).", "controle": "Inspeção sanitária de carnes, saneamento básico, não criar suínos soltos com acesso a fezes humanas, cocção adequada ou congelamento da carne.", "pegadinha": "CLÁSSICA IBAM: Comer carne de porco com cisticerco causa TENÍASE, e NÃO cisticercose! A cisticercose humana ocorre pela ingestão acidental dos OVOS de Taenia solium."}, {"id": 9, "nome": "Brucelose", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": true, "agente": "Cocobacilo Gram-negativo intracelular facultativo Brucella abortus (bovinos), B. melitensis (caprinos/ovinos), B. suis (suínos).", "reservatorio": "Bovinos, bubalinos, caprinos, ovinos e suínos.", "transmissao": "Ingestão de leite cru e derivados não pasteurizados (queijo fresco artesanal); contato ocupacional com restos placentários, fetos abortados e secreções (veterinários, magarefes).", "diagnostico": "Animais (PNCEBT): Antígeno Acidificado Tamponado (AAT / Rose Bengal — triagem); 2-Mercaptoetanol (2-ME) ou Fixação de Complemento (FC) — confirmatórios; Teste do Anel em Leite (TAL). Humanos: ELISA/PCR/hemocultura.", "notificacao": "IMEDIATA (MAPA — IN 50/2013 e MS para casos humanos/surtos).", "controle": "PNCEBT: vacinação obrigatória de bezerras (3 a 8 meses) com amostra B19 (ou RB51 sem interferência sorológica), pasteurização do leite, uso de EPI em partos/abatedouros.", "pegadinha": "Vacina B19 é aplicada SOMENTE em fêmeas bovinas/bubalinas de 3 a 8 meses (machos NÃO são vacinados; fêmeas >8 meses podem usar RB51). Leite pasteurizado elimina Brucella."}, {"id": 10, "nome": "Tuberculose Zoonótica", "categoria": "Zoonoses", "altaIncidencia": true, "notificacaoImediata": true, "agente": "Bacilo álcool-ácido resistente (BAAR) Mycobacterium bovis.", "reservatorio": "Bovinos e bubalinos.", "transmissao": "Ingestão de leite cru e derivados não pasteurizados (forma extrapulmonar/ganglionar) e inalação de aerossóis em estábulos/abatedouros.", "diagnostico": "Animais (PNCEBT): Teste Cervical Simples (TCS), Teste da Prega Caudal (TPC — triagem em gado de corte) e Teste Cervical Comparativo (TCC — confirmatório com PPD bovina e aviária). Abatedouro: lesões granulomatosas caseosas/calcificadas.", "notificacao": "IMEDIATA ao Serviço Veterinário Oficial (MAPA — IN 50/2013).", "controle": "PNCEBT: diagnóstico e sacrifício sanitário (abate sanitário) de animais reagentes positivos, pasteurização do leite, controle de trânsito animal (GTA).", "pegadinha": "Na tuberculose bovina NÃO se faz vacinação nem tratamento dos animais positivos — a regra do PNCEBT é marcação a ferro quente ('P' no lado direito da cara) e abate sanitário/eutanásia."}, {"id": 11, "nome": "Hantavirose", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": true, "agente": "Vírus RNA da família Hantaviridae (gênero Orthohantavirus — ex: Araraquara, Juquitiba).", "reservatorio": "Roedores silvestres (sigmodontíneos, como Necromys lasiurus e Oligoryzomys nigripes — rato-do-mato).", "transmissao": "Inalação de aerossóis formados a partir de urina, fezes e saliva secas de roedores silvestres em ambientes fechados (paióis, galpões, casas rurais).", "diagnostico": "ELISA-IgM e RT-PCR.", "notificacao": "IMEDIATA (até 24h) para MS (SINAN).", "controle": "Antes de limpar galpões/paióis fechados, abrir e ventilar por 30 min e umedecer o piso com solução de hipoclorito (NUNCA varrer a seco!), vedar frestas.", "pegadinha": "NUNCA varrer a seco ambientes rurais fechados com fezes de roedores — isso suspende os aerossóis virais. No Brasil predomina a Síndrome Cardiopulmonar por Hantavírus (SCPH)."}, {"id": 12, "nome": "Psitacose / Ornitose", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Bactéria intracelular obrigatória Chlamydia psittaci.", "reservatorio": "Aves (psitacídeos como papagaios, calopsitas, periquitos e columbídeos/pombos).", "transmissao": "Inalação de poeira/aerossóis contaminados com fezes secas, secreções respiratórias ou penas de aves infectadas.", "diagnostico": "PCR, sorologia (IFI/ELISA) pareada.", "notificacao": "Investigação de surtos respiratórios ocupacionais/domésticos.", "controle": "Quarentena de aves recém-adquiridas, limpeza úmida de gaiolas/viveiros, evitar acúmulo de fezes de pombos em forros.", "pegadinha": "Aves portadoras muitas vezes são assintomáticas e eliminam a bactéria de forma intermitente, especialmente sob estresse (transporte, superlotação)."}, {"id": 13, "nome": "Carbúnculo Hemático (Antraz)", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": true, "agente": "Bactéria Gram-positiva formadora de esporos Bacillus anthracis.", "reservatorio": "Solo (esporos sobrevivem por décadas) e herbívoros (bovinos, ovinos, caprinos).", "transmissao": "Cutânea (contato com carcaças/couro/lã — pústula maligna), inalatória (esporos) ou gastrointestinal (carne contaminada).", "diagnostico": "Esfregaço de sangue periférico (ponta de orelha) corado (bacilos encapsulados), PCR.", "notificacao": "IMEDIATA (MAPA — Categoria 1 da IN 50/2013 e MS).", "controle": "NÃO abrir/necropsiar a carcaça (o oxigênio induz esporulação!), incineração ou enterramento profundo com cal virgem, vacinação em áreas endêmicas.", "pegadinha": "Morte súbita em bovinos com sangue escuro/incoagulável saindo pelos orifícios naturais: PROIBIDO realizar necropsia para evitar a esporulação de B. anthracis no ambiente."}, {"id": 14, "nome": "Mormo", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": true, "agente": "Bactéria Burkholderia mallei.", "reservatorio": "Equídeos (cavalos, asininos e muares).", "transmissao": "Contato direto com secreções nasais, pus de nódulos cutâneos ('farcy'), fômites (bebedouros, arreios) ou via aerógena.", "diagnostico": "Triagem: Fixação de Complemento (FC) ou ELISA. Confirmatório: Western Blotting (WB).", "notificacao": "IMEDIATA ao Serviço Veterinário Oficial (MAPA — IN 50/2013).", "controle": "Exigência de exame negativo para trânsito interestadual/eventos (GTA), interdição de propriedade foco e eutanásia/sacrifício sanitário dos positivos.", "pegadinha": "Assim como na Anemia Infecciosa Equina (AIE), equídeos positivos para Mormo não são tratados — são submetidos ao sacrifício sanitário obrigatório."}, {"id": 15, "nome": "Peste", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": true, "agente": "Cocobacilo Gram-negativo Yersinia pestis.", "reservatorio": "Roedores silvestres e sinantrópicos; vetor: pulga Xenopsylla cheopis.", "transmissao": "Picada de pulga infectada (forma bubônica) ou aerossóis respiratórios de pessoa a pessoa (forma pneumônica).", "diagnostico": "Bacterioscopia (coloração bipolar em 'alfinete de segurança'), cultura e sorologia/PCR.", "notificacao": "IMEDIATA (até 24h) para MS (SINAN).", "controle": "Despulização (aplicar inseticida ANTES da desratização para as pulgas não migrarem para humanos!) e vigilância de roedores em áreas focais.", "pegadinha": "Regra de ouro em surto de peste: sempre eliminar as PULGAS antes de eliminar os roedores, senão as pulgas famintas abandonam os ratos mortos e picam humanos!"}, {"id": 16, "nome": "Febre Q", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Bactéria intracelular Coxiella burnetii.", "reservatorio": "Bovinos, ovinos e caprinos (eliminam grandes quantidades na placenta, líquidos fetais, leite, urina e fezes).", "transmissao": "Inalação de aerossóis contaminados durante partos/abortos de ruminantes ou ingestão de leite não pasteurizado.", "diagnostico": "Sorologia (RIFI / ELISA fases I e II) e PCR.", "notificacao": "Notificação ao MAPA (lista de doenças de notificação obrigatória) e investigação de surtos ocupacionais.", "controle": "Pasteurização do leite (a temperatura de pasteurização foi historicamente calibrada para destruir Coxiella burnetii!), manejo higiênico de restos placentários.", "pegadinha": "Coxiella burnetii forma variantes semelhantes a esporos muito resistentes ao calor — foi o microrganismo-referência para definir o binômio tempo/temperatura da pasteurização do leite!"}, {"id": 17, "nome": "Listeriose", "categoria": "DTAs", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Bactéria Gram-positiva Listeria monocytogenes.", "reservatorio": "Ambiente (solo, silagem, água), intestino de animais e humanos, plantas de processamento de alimentos (biofilmes).", "transmissao": "Ingestão de alimentos prontos para consumo refrigerados (queijos moles/frescos, leite não pasteurizado, embutidos fatiados, defumados).", "diagnostico": "Isolamento bacteriano em sangue, líquor ou alimento suspeito.", "notificacao": "Investigação de surtos de DTA (VE/VISA).", "controle": "Pasteurização, higienização rigorosa de fatiadores e ralos (eliminação de biofilmes), evitar queijos não pasteurizados por gestantes.", "pegadinha": "Listeria monocytogenes é PSICRÓFILA (multiplica-se em temperaturas de refrigeração, 2°C a 4°C!) e causa aborto/meningite em gestantes, neonatos e idosos."}, {"id": 18, "nome": "Campilobacteriose", "categoria": "DTAs", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Bactéria microaerófila termotolerante Campylobacter jejuni (e C. coli).", "reservatorio": "Trato gastrointestinal de aves domésticas (frangos) e silvestres, bovinos e suínos.", "transmissao": "Ingestão de carne de aves mal cozida, contaminação cruzada em tábuas/utensílios na cozinha, leite cru ou água não tratada.", "diagnostico": "Coprocultura em meio seletivo sob microaerofilia a 42°C.", "notificacao": "Investigação de surtos de DTA.", "controle": "Cocção completa da carne de frango (>70°C), prevenção de contaminação cruzada entre frango cru e saladas, controle sanitário em abatedouros avícolas.", "pegadinha": "Campylobacter jejuni é o principal agente bacteriano associado como gatilho da Síndrome de Guillain-Barré (polirradiculoneuropatia desmielinizante aguda)."}, {"id": 19, "nome": "Yersiniose", "categoria": "DTAs", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Enterobactéria Yersinia enterocolitica.", "reservatorio": "Suínos (principal reservatório — amígdalas/orofaringe e intestino).", "transmissao": "Ingestão de carne suína crua ou mal cozida, leite não pasteurizado ou água contaminada.", "diagnostico": "Coprocultura (enriquecimento a frio) e isolamento no alimento.", "notificacao": "Investigação de surtos de DTA.", "controle": "Boas práticas no abate de suínos (remoção higiênica da cabeça/amígdalas e reto), cocção completa da carne suína.", "pegadinha": "Assim como Listeria, Yersinia enterocolitica é PSICRÓFILA (cresce em geladeira) e causa adenite mesentérica que simula apendicite aguda ('pseudoapendicite')."}, {"id": 20, "nome": "Hidatidose / Equinococose", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Cestódeo Echinococcus granulosus.", "reservatorio": "Hospedeiro definitivo: CÃO (verme adulto no intestino). Hospedeiros intermediários: ovinos, bovinos, suínos e SER HUMANO (cisto hidático).", "transmissao": "Ingestão de ovos eliminados nas fezes do cão (contato direto com pelos do cão, água ou verduras contaminadas).", "diagnostico": "Animais de abate: inspeção post-mortem (cistos hidáticos no fígado e pulmões). Humanos: ultrassonografia/TC e sorologia (ELISA/Western Blot).", "notificacao": "Notificação de achados em abatedouro (MAPA/SIM) e vigilância epidemiológica.", "controle": "NÃO alimentar cães rurais com vísceras cruas de ovinos/bovinos abatidos, vermifugação periódica de cães com praziquantel, inspeção de carnes.", "pegadinha": "Ciclo pastoral clássico: cão come víscera crua com cisto hidático -> desenvolve o verme adulto -> elimina ovos -> humano/ovino ingere ovos e desenvolve o CISTO HIDÁTICO (fígado/pulmão)."}, {"id": 21, "nome": "Larva Migrans Visceral e Cutânea", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": false, "agente": "LMV: Toxocara canis e Toxocara cati. LMC ('bicho geográfico'): Ancylostoma braziliense e Ancylostoma caninum.", "reservatorio": "Cães e gatos (especialmente filhotes).", "transmissao": "LMV: ingestão de ovos embrionados de Toxocara em solo/areia de praças. LMC: penetração ativa de larvas filarioides (L3) na pele íntegra em praias/areias.", "diagnostico": "LMV: ELISA anti-Toxocara + eosinofilia acentuada. LMC: diagnóstico clínico (trajeto serpiginoso pruriginoso na pele).", "notificacao": "Agravos de interesse em saúde pública ambiental/manejo animal.", "controle": "Vermifugação estratégica de cães e gatos, recolhimento de fezes em vias públicas, cercamento de tanques de areia em escolas/praças.", "pegadinha": "LMV (Toxocara) = transmissão ORAL (ingestão de ovos, pode causar forma ocular). LMC (Ancylostoma) = penetração CUTÂNEA ativa de larvas L3."}, {"id": 22, "nome": "Criptococose", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Levedura encapsulada Cryptococcus neoformans (e C. gattii).", "reservatorio": "Fezes secas de aves, principalmente POMBOS urbanos (ricas em creatinina, que favorece o fungo; o pombo não adoece devido à alta temperatura corporal ~42°C).", "transmissao": "Inalação de leveduras/basidiósporos presentes na poeira de excretas secas de pombos.", "diagnostico": "Exame direto do líquor com Tinta da China (nanquim — evidencia cápsula), pesquisa de antígeno criptocócico (CrAg) e cultura.", "notificacao": "Vigilância de micoses sistêmicas oportunistas.", "controle": "Manejo ambiental de pombos (vedação de vãos, eliminação de abrigo e alimento — NUNCA matar pombos!), umidificação prévia antes de limpar fezes.", "pegadinha": "Pombos são protegidos pela Lei de Crimes Ambientais (Lei 9.605/98): o controle pela Vigilância é estritamente AMBIENTAL (retirada de fontes de alimento e abrigo)."}, {"id": 23, "nome": "Giardíase e Criptosporidiose", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Protozoários Giardia duodenalis (lamblia) e Cryptosporidium parvum.", "reservatorio": "Humanos, bovinos (bezerros), cães e gatos.", "transmissao": "Veiculação hídrica (água contaminada), alimentos crus e transmissão fecal-oral direta.", "diagnostico": "Exame parasitológico de fezes (cistos de Giardia; oocistos de Cryptosporidium corados por Ziehl-Neelsen modificado) ou ELISA coproantígeno.", "notificacao": "Surtos de doenças diarreicas agudas (MDDA/VE).", "controle": "Filtração adequada da água (ETAs), proteção de mananciais contra dejetos animais, higiene das mãos.", "pegadinha": "Oocistos de Cryptosporidium e cistos de Giardia são RESISTENTES à cloração convencional da água — exigem FILTRAÇÃO eficiente (ou fervura/ozônio) para remoção."}, {"id": 24, "nome": "Triquinelose", "categoria": "Zoonoses", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Nematódeo Trichinella spiralis.", "reservatorio": "Suínos domésticos e silvestres (javalis), roedores e carnívoros.", "transmissao": "Ingestão de carne suína ou de caça crua ou mal cozida contendo larvas encistadas na musculatura estriada.", "diagnostico": "Triquinoscopia (compressão muscular) ou digestão artificial enzimática em abatedouro; sorologia ELISA.", "notificacao": "Notificação obrigatória MAPA (IN 50/2013) e vigilância sanitária.", "controle": "Não alimentar suínos com restos crus/lavagem não tratada, controle de roedores em granjas, cocção (>71°C) ou congelamento certificado.", "pegadinha": "Ciclo auto-heteroxeno: o mesmo hospedeiro alberga tanto o verme adulto (no intestino) quanto as larvas encistadas (nos músculos), mas precisa ser ingerido para continuar."}, {"id": 25, "nome": "Intoxicação Estafilocócica", "categoria": "DTAs", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Enterotoxinas de Staphylococcus aureus.", "reservatorio": "Manipuladores de alimentos (fossas nasais, orofaringe, pele, feridas infectadas) e leite de vacas com mastite estafilocócica.", "transmissao": "Ingestão de toxina PRÉ-FORMADA no alimento mantido em temperatura inadequada (bolos recheados, cremes, maionese, queijos, carnes fatiadas).", "diagnostico": "Pesquisa de enterotoxina estafilocócica no alimento e contagem de S. aureus coagulase-positiva.", "notificacao": "Surtos de DTA (notificação imediata de surto à Vigilância Epidemiológica/Sanitária).", "controle": "Higiene rigorosa das mãos, afastamento de manipuladores com lesões cutâneas, refrigeração rápida (≤4°C) de alimentos manipulados.", "pegadinha": "INTOXICAÇÃO clássica: incubação CURTÍSSIMA (1 a 6 horas), vômitos intensos, SEM febre, e a toxina é TERMOESTÁVEL (reaquecer o alimento mata a bactéria, mas NÃO destrói a toxina!)."}, {"id": 26, "nome": "Botulismo Alimentar", "categoria": "DTAs", "altaIncidencia": true, "notificacaoImediata": true, "agente": "Neurotoxinas (A, B, E, F) produzidas pelo bacilo anaeróbio esporulado Clostridium botulinum.", "reservatorio": "Solo, sedimentos aquáticos e intestino de animais (esporos ubíquos).", "transmissao": "Ingestão da toxina PRÉ-FORMADA em conservas vegetais caseiras (palmito, picles), embutidos, carnes curadas ou pescados embalados a vácuo sem acidificação/esterilização.", "diagnostico": "Bioensaio em camundongo (pesquisa de toxina no soro, fezes ou alimento suspeito) e quadro clínico neurológico.", "notificacao": "IMEDIATA (até 24h) — emergência de saúde pública (1 único caso já é considerado surto!).", "controle": "Esterilização comercial (121°C), acidificação (pH < 4,5), descartar latas estufadas/enferrujadas, fervura de conservas caseiras por 15 min antes do consumo.", "pegadinha": "Diferente da toxina estafilocócica, a neurotoxina botulínica é TERMOLÁBIL (inativada a 80°C por 10 min ou fervura), mas os ESPOROS são altamente termorresistentes!"}, {"id": 27, "nome": "Salmonelose (Não-Tifoide)", "categoria": "DTAs", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Bactéria Salmonella enterica (sorovares Enteritidis e Typhimurium).", "reservatorio": "Aves (poedeiras e frangos de corte), suínos, bovinos, répteis e manipuladores portadores.", "transmissao": "INFECÇÃO alimentar pela ingestão de ovos crus/mal cozidos (maionese caseira), carne de aves, leite cru ou contaminação cruzada.", "diagnostico": "Coprocultura e isolamento microbiológico no alimento suspeito.", "notificacao": "Surtos de DTA (VE/VISA).", "controle": "Proibição de uso de ovos crus em preparações sem cocção (RDC 216), cocção completa (>70°C), refrigeração dos ovos, higienização de superfícies.", "pegadinha": "É uma INFECÇÃO alimentar (ingestão do microrganismo vivo que invade a mucosa intestinal), por isso tem incubação mais longa (12–36h) e cursa com FEBRE e diarreia."}, {"id": 28, "nome": "Toxinfecção por Clostridium perfringens", "categoria": "DTAs", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Bacilo Gram-positivo anaeróbio esporulado Clostridium perfringens tipo A.", "reservatorio": "Solo, poeira e trato intestinal de humanos e animais.", "transmissao": "Ingestão de grande número de células vegetativas em carnes cozidas em grandes volumes (ensopados, assados) que sofreram resfriamento lento em temperatura ambiente.", "diagnostico": "Contagem de C. perfringens (>10^5 UFC/g) no alimento/fezes e detecção da enterotoxina nas fezes.", "notificacao": "Surtos de DTA.", "controle": "Resfriamento rápido de alimentos cozidos (de 60°C para 10°C em até 2h, em recipientes rasos) ou manutenção quente acima de 60°C.", "pegadinha": "TOXINFECÇÃO: os esporos resistem ao cozimento, germinam quando a panela esfria lentamente e a enterotoxina é liberada DENTRO do intestino humano durante a esporulação (incubação 8–16h)."}, {"id": 29, "nome": "Intoxicação / Toxinfecção por Bacillus cereus", "categoria": "DTAs", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Bacilo Gram-positivo aeróbio/facultativo formador de esporos Bacillus cereus.", "reservatorio": "Solo, cereais (arroz), grãos, especiarias e ambiente.", "transmissao": "Síndrome Emética: arroz cozido/massas mantidos em temperatura ambiente. Síndrome Diarreica: carnes, molhos, vegetais e sopas mal refrigerados.", "diagnostico": "Contagem de B. cereus (>10^5 UFC/g) no alimento e pesquisa de toxinas.", "notificacao": "Surtos de DTA.", "controle": "Manter arroz e preparações cozidas acima de 60°C ou refrigerar rapidamente abaixo de 4°C.", "pegadinha": "Dupla personalidade clássica na IBAM: Forma EMÉTICA = toxina termoestável pré-formada (cereulida) em ARROZ (1–5h, lembra S. aureus). Forma DIARREICA = enterotoxina termolábil (8–16h, lembra C. perfringens)."}, {"id": 30, "nome": "Escherichiose Entero-hemorrágica (STEC / O157:H7)", "categoria": "DTAs", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Escherichia coli produtora de toxina Shiga (STEC / EHEC — sorotipo O157:H7).", "reservatorio": "Trato gastrointestinal de bovinos sadios (principal reservatório).", "transmissao": "Ingestão de carne bovina moída mal passada (hambúrgueres), leite não pasteurizado, sucos não pasteurizados ou vegetais contaminados com esterco bovino.", "diagnostico": "Coprocultura (ágar MacConkey sorbitol), PCR para genes stx1/stx2 e pesquisa de toxina Shiga.", "notificacao": "Síndrome Hemolítico-Urêmica (SHU) e surtos de DTA.", "controle": "Cocção completa de hambúrgueres e carnes moídas (centro geométrico ≥70°C), boas práticas de abate (evitar contaminação fecal da carcaça), pasteurização.", "pegadinha": "A toxina Shiga pode evoluir para Síndrome Hemolítico-Urêmica (SHU — anemia hemolítica microangiopática, trombocitopenia e insuficiência renal aguda), especialmente em crianças."}, {"id": 31, "nome": "Cólera", "categoria": "DTAs", "altaIncidencia": false, "notificacaoImediata": true, "agente": "Bactéria Vibrio cholerae sorogrupos O1 e O139 (produtores da toxina colérica).", "reservatorio": "Homem (doente ou portador assintomático) e ambientes aquáticos salobros/estuarinos (associado a zooplâncton).", "transmissao": "Ingestão de água contaminada ou pescados/mariscos crus ou mal cozidos.", "diagnostico": "Coprocultura em meio TCBS (colônias amarelas) e sorotipagem.", "notificacao": "IMEDIATA (até 24h) para MS (SINAN).", "controle": "Saneamento básico, cloração da água de abastecimento, cocção de pescados/frutos do mar, higiene pessoal.", "pegadinha": "Diarreia aquosa profusa sem febre ('água de arroz') que leva rapidamente ao choque hipovolêmico por desidratação grave."}, {"id": 32, "nome": "Hepatite A (DTA Viral)", "categoria": "DTAs", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Vírus da Hepatite A (HAV — família Picornaviridae, RNA não envelopado).", "reservatorio": "Ser humano.", "transmissao": "Fecal-oral (água e alimentos contaminados, moluscos bivalves crus, manipuladores de alimentos infectados).", "diagnostico": "Sorologia anti-HAV IgM (infecção aguda).", "notificacao": "Compulsória semanal (MS/SINAN).", "controle": "Saneamento básico, higiene rigorosa de manipuladores de alimentos, vacinação infantil no PNI, cloração adequada da água.", "pegadinha": "Por ser vírus NÃO envelopado, o HAV é resistente ao álcool gel comum — exige lavagem das mãos com água e sabão e desinfecção de superfícies com hipoclorito."}, {"id": 33, "nome": "Dengue", "categoria": "Vetores", "altaIncidencia": true, "notificacaoImediata": false, "agente": "Vírus Dengue (DENV-1, DENV-2, DENV-3, DENV-4 — Flavivirus).", "reservatorio": "Ser humano e mosquito vetor Aedes aegypti (fêmea hematófaga diurna, doméstica, deposita ovos em água limpa/parada).", "transmissao": "Picada da fêmea infectada de Aedes aegypti (transmissão transovariana ocorre no vetor).", "diagnostico": "Até 5º dia: Antígeno NS1 ou RT-PCR. A partir do 6º dia: Sorologia ELISA-IgM.", "notificacao": "Compulsória semanal (óbitos por dengue = notificação IMEDIATA em 24h).", "controle": "Eliminação mecânica de criadouros (visita domiciliar/LIRAa), larvicidas biológicos (Bti), nebulização espacial (UBV) apenas para bloqueio de transmissão.", "pegadinha": "Óbito suspeito por dengue é de notificação IMEDIATA (24h). Sinais de alarme (dor abdominal intensa, vômitos persistentes, sangramento de mucosas, queda abrupta de plaquetas) surgem na defervescência da febre!"}, {"id": 34, "nome": "Febre Amarela", "categoria": "Vetores", "altaIncidencia": true, "notificacaoImediata": true, "agente": "Vírus da Febre Amarela (Flavivirus).", "reservatorio": "Ciclo silvestre: Primatas Não Humanos (PNH — macacos) e mosquitos Haemagogus e Sabethes. Ciclo urbano: ser humano e Aedes aegypti.", "transmissao": "Picada de mosquitos vetores infectados (silvestres na mata; Aedes aegypti no meio urbano).", "diagnostico": "RT-PCR, isolamento viral, ELISA-IgM; em PNH mortos: coleta de vísceras (fígado, baço, rim, coração, pulmão) para imuno-histoquímica e RT-PCR.", "notificacao": "IMEDIATA (até 24h) tanto para casos humanos suspeitos quanto para EPIZOOTIAS em Primatas Não Humanos!", "controle": "Vacinação humana (dose única), vigilância de epizootias em PNH (macacos são SENTINELAS, não vilões!), controle de Aedes aegypti.", "pegadinha": "Macacos NÃO transmitem febre amarela diretamente aos humanos — eles são vítimas/sentinelas do vírus na mata! Encontrar macaco morto exige notificação imediata à Vigilância."}, {"id": 35, "nome": "Chikungunya e Zika", "categoria": "Vetores", "altaIncidencia": false, "notificacaoImediata": false, "agente": "Chikungunya: Alphavirus (CHIKV). Zika: Flavivirus (ZIKV).", "reservatorio": "Ser humano e Aedes aegypti (e Aedes albopictus).", "transmissao": "Picada de Aedes aegypti; Zika também possui transmissão vertical (gestante-feto) e sexual.", "diagnostico": "RT-PCR (fase aguda) e ELISA-IgM.", "notificacao": "Compulsória semanal (Zika em gestante e óbitos por Chikungunya/Zika = IMEDIATA em 24h).", "controle": "Controle vetorial integrado (eliminação de criadouros de Aedes), proteção de gestantes com repelentes.", "pegadinha": "Diferencial clínico: Dengue = febre alta + mialgia/dor retro-orbitária; Chikungunya = poliartralgia/artrite intensa e debilitante; Zika = exantema pruriginoso precoce + febre baixa/ausente + conjuntivite."}, {"id": 36, "nome": "Doença de Chagas (Aguda / Oral)", "categoria": "Vetores", "altaIncidencia": true, "notificacaoImediata": true, "agente": "Protozoário flagelado Trypanosoma cruzi.", "reservatorio": "Marsupiais (gambás — Didelphis), tatus, roedores, cães, gatos e vetores triatomíneos ('barbeiros' — Triatoma, Panstrongylus, Rhodnius).", "transmissao": "1) ORAL (principal causa de surtos agudos atuais — caldo de cana, açaí contaminados com barbeiros triturados ou fezes); 2) Vetorial (fezes do barbeiro após picada); 3) Vertical/transfusional.", "diagnostico": "Fase aguda: exame parasitológico direto a fresco/gota espessa (tripomastigotas no sangue). Fase crônica: sorologia (2 testes distintos: ELISA + IFI/HAI).", "notificacao": "Doença de Chagas AGUDA = notificação IMEDIATA (até 24h) para MS!", "controle": "Boas práticas na manipulação de caldo de cana e açaí (higienização, telas, pasteurização/branqueamento do açaí), vigilância entomológica.", "pegadinha": "Atualmente no Brasil, a transmissão ORAL (caldo de cana e açaí) é a principal responsável pelos surtos de Doença de Chagas Aguda — tema favorito da Vigilância Sanitária!"}, {"id": 37, "nome": "Escorpionismo (Acidentes por Escorpiões)", "categoria": "Vetores", "altaIncidencia": true, "notificacaoImediata": true, "agente": "Peçonha de escorpiões do gênero Tityus — principal: Tityus serrulatus (escorpião-amarelo).", "reservatorio": "Sinantrópico urbano: redes de esgoto, galerias pluviais, entulhos, pilhas de tijolos/madeira, cemitérios.", "transmissao": "Picada acidental (neurotoxina de ação rápida — dor intensa imediata, sudorese, vômitos, risco de edema pulmonar/choque em crianças).", "diagnostico": "Clínico-epidemiológico (identificação do animal quando capturado).", "notificacao": "Acidente por animal peçonhento = notificação IMEDIATA (até 24h) ao SINAN.", "controle": "Manejo ambiental (vedar ralos e frestas, eliminar baratas — principal alimento do escorpião!, limpar entulhos), busca ativa noturna com luz UV.", "pegadinha": "NÃO se recomenda pulverização química indiscriminada contra escorpiões: inseticidas desalojam os escorpiões de seus abrigos, aumentando o risco de picadas! O foco é controle de baratas e vedação."}, {"id": 38, "nome": "Controle Integrado de Roedores Sinantrópicos", "categoria": "Vetores", "altaIncidencia": true, "notificacaoImediata": false, "agente": "3 espécies principais: Rattus norvegicus (ratazana de esgoto), Rattus rattus (rato de telhado) e Mus musculus (camundongo).", "reservatorio": "Transmitem leptospirose, peste, hantavirose (silvestres), salmonelose, tifo murino.", "transmissao": "Urina, fezes, saliva, pulgas e contaminação de alimentos armazenados.", "diagnostico": "Inspeção de sinais de infestação: trilhas, manchas de gordura (sebo), roeduras e formato das fezes (ratazana: cápsula pontas rombas ~20mm; rato telhado: fusiforme ~12mm; camundongo: grão arroz ~5mm).", "notificacao": "Vigilância ambiental / Controle de Zoonoses.", "controle": "1º ANTIRRATIZAÇÃO (medidas preventivas: eliminar água, alimento e abrigo — A.A.A.) + 2º DESRATIZAÇÃO (raticidas anticoagulantes em porta-iscas seguros).", "pegadinha": "Antirratização = medidas PREVENTIVAS ambientais (cortar Água, Alimento e Abrigo). Desratização = medidas CORRETIVAS/eliminatórias (raticidas). Nunca usar raticida sem antes corrigir o ambiente!"}];
+  const QUESTIONS = [{"agravoId": 1, "categoria": "Zoonoses", "pergunta": "Um cão domiciliado, sadio e vacinado, morde superficialmente o braço de uma pessoa em Matão e permanece sob observação. Qual a conduta preconizada pelo Ministério da Saúde em relação ao animal e à profilaxia?", "opcoes": ["Observar o cão por 10 dias; se permanecer sadio, encerrar o caso sem necessidade de vacina/soro humano.", "Realizar eutanásia imediata do cão para envio do encéfalo à Imunofluorescência Direta (IFD).", "Observar o cão por 30 dias e aplicar soro antirrábico imediatamente no paciente.", "Vacinar o cão no dia da mordedura e dispensar qualquer observação clínica."], "correta": 0, "explicacao": "Cães e gatos sadios e passíveis de observação são acompanhados por 10 dias (período máximo de eliminação viral na saliva antes do óbito). Se o animal permanecer vivo e sadio ao fim dos 10 dias, descarta-se o risco de transmissão da raiva."}, {"agravoId": 2, "categoria": "Zoonoses", "pergunta": "Após enchentes em área urbana, um trabalhador apresenta febre, mialgia intensa nas panturrilhas, icterícia rubínica e insuficiência renal (Síndrome de Weil). Qual o principal reservatório urbano e o exame padrão-ouro na fase tardia?", "opcoes": ["Rattus norvegicus (ratazana de esgoto) e Soroaglutinação Microscópica (MAT).", "Rattus rattus e Intradermorreação de Montenegro.", "Mus musculus e Imunofluorescência Direta de escarro.", "Cão doméstico e Teste Rápido Imunocromatográfico DPP."], "correta": 0, "explicacao": "Na leptospirose urbana, a ratazana de esgoto (Rattus norvegicus) é o principal reservatório de Leptospira interrogans sorovar Icterohaemorrhagiae. Após o 7º dia, o diagnóstico sorológico de referência é a Soroaglutinação Microscópica (MAT)."}, {"agravoId": 3, "categoria": "Zoonoses", "pergunta": "Sobre a Leishmaniose Visceral (Calazar) no meio urbano, assinale a alternativa CORRETA segundo as diretrizes do Ministério da Saúde:", "opcoes": ["O cão doméstico é o principal reservatório urbano, mas a transmissão ao homem depende obrigatoriamente da picada da fêmea de Lutzomyia longipalpis.", "O cão transmite diretamente a forma amastigota ao ser humano por meio de lambedura ou mordedura.", "A triagem sorológica canina oficial é feita por ELISA e a confirmação pelo Teste Rápido DPP.", "O vetor Aedes aegypti é o responsável pela transmissão em áreas periurbanas."], "correta": 0, "explicacao": "Pegadinha clássica: o cão é o principal reservatório urbano de Leishmania infantum, mas NÃO transmite diretamente ao homem — precisa do flebotomíneo (Lutzomyia longipalpis). Além disso, na triagem canina usa-se primeiro o DPP e confirma-se com ELISA!"}, {"agravoId": 4, "categoria": "Zoonoses", "pergunta": "Em relação à Leishmaniose Tegumentar Americana (LTA), qual é o papel epidemiológico do cão doméstico?", "opcoes": ["É hospedeiro acidental, não sendo considerado reservatório mantenedor do ciclo nem havendo indicação de eutanásia canina para controle da LTA.", "É o principal reservatório doméstico, exigindo inquérito sorológico censitário e eutanásia.", "É o hospedeiro definitivo do parasito, eliminando cistos nas fezes.", "Não é suscetível à infecção por Leishmania braziliensis."], "correta": 0, "explicacao": "Diferente da Leishmaniose Visceral, na LTA os reservatórios são animais silvestres (roedores, marsupiais). O cão é apenas hospedeiro acidental e NÃO se indica eutanásia de cães sororreagentes para controle de LTA."}, {"agravoId": 5, "categoria": "Zoonoses", "pergunta": "Sobre a Febre Maculosa Brasileira no interior de São Paulo, assinale a afirmação correta:", "opcoes": ["É transmitida pelo carrapato Amblyomma sculptum, tem a capivara como importante hospedeiro amplificador e exige início imediato de doxiciclina na suspeita.", "É causada por vírus transmitido pelo mosquito Haemagogus e exige confirmação laboratorial antes do tratamento.", "É de notificação mensal e apresenta baixa letalidade mesmo sem antibioticoterapia.", "É transmitida instantaneamente no primeiro segundo em que o carrapato encosta na pele."], "correta": 0, "explicacao": "A Rickettsia rickettsii é transmitida pelo Amblyomma sculptum (carrapato-estrela), que precisa ficar fixado por ~4–6h. A notificação é IMEDIATA (24h) e a doxiciclina deve ser iniciada imediatamente na suspeita!"}, {"agravoId": 6, "categoria": "Zoonoses", "pergunta": "Qual a destinação sanitária obrigatória recomendada para a carcaça de um gato que veio a óbito com diagnóstico de Esporotricose (Sporothrix brasiliensis)?", "opcoes": ["Incineração ou cremação, nunca devendo ser enterrada no solo.", "Enterramento raso no quintal com cobertura de terra comum.", "Descarte em saco plástico comum na coleta domiciliar.", "Necropsia aberta a campo para coleta de órgãos."], "correta": 0, "explicacao": "O Sporothrix spp. é um fungo geofílico/dimórfico que sobrevive e se multiplica no solo e na matéria orgânica. Portanto, carcaças devem ser incineradas/cremadas para não contaminar o ambiente."}, {"agravoId": 7, "categoria": "Zoonoses", "pergunta": "Sobre o ciclo biológico de Toxoplasma gondii e a prevenção da toxoplasmose, é correto afirmar que:", "opcoes": ["O gato elimina oocistos não esporulados nas fezes, que levam de 1 a 5 dias no ambiente para esporular e se tornarem infectantes.", "O simples ato de acariciar o pelo do gato é a principal via de transmissão para gestantes.", "Os oocistos eliminados nas fezes do gato já saem esporulados e imediatamente infectantes.", "O cão é o hospedeiro definitivo alternativo quando convive com felinos."], "correta": 0, "explicacao": "Felídeos são os únicos hospedeiros definitivos e eliminam oocistos NÃO esporulados. A limpeza diária da caixa de areia (antes de 24h) impede a esporulação. Carne crua/mal passada e vegetais/água contaminados são as principais vias."}, {"agravoId": 8, "categoria": "Zoonoses", "pergunta": "Como o ser humano adquire a CISTICERCOSE humana no complexo teníase-cisticercose?", "opcoes": ["Pela ingestão acidental de ovos viáveis de Taenia solium presentes em água, alimentos contaminados ou por autoinfecção.", "Pela ingestão de carne suína crua ou mal passada contendo Cysticercus cellulosae.", "Pela ingestão de carne bovina mal passada contendo Cysticercus bovis.", "Pela picada de vetores hematófagos em áreas rurais sem saneamento."], "correta": 0, "explicacao": "Pegadinha clássica: ingerir carne com cisticerco causa TENÍASE (verme adulto no intestino). A CISTICERCOSE humana ocorre quando o homem ingere os OVOS de Taenia solium (assumindo o papel de hospedeiro intermediário)."}, {"agravoId": 9, "categoria": "Zoonoses", "pergunta": "De acordo com o Programa Nacional de Controle e Erradicação da Brucelose e da Tuberculose Animal (PNCEBT), qual é a regra para vacinação contra brucelose?", "opcoes": ["Vacinação obrigatória de fêmeas bovinas e bubalinas entre 3 e 8 meses de idade com amostra B19 (ou RB51).", "Vacinação obrigatória de machos e fêmeas adultos a cada 12 meses.", "Vacinação exclusiva de touros reprodutores acima de 24 meses com B19.", "A vacinação é proibida em todo o território nacional."], "correta": 0, "explicacao": "No PNCEBT, apenas fêmeas bovinas e bubalinas de 3 a 8 meses são obrigatoriamente vacinadas (dose única) com B19 (ou RB51, que não induz anticorpos aglutinantes)."}, {"agravoId": 10, "categoria": "Zoonoses", "pergunta": "Qual a conduta sanitária obrigatória prevista pelo PNCEBT para um bovino reagente positivo no teste diagnóstico confirmatório de Tuberculose (Mycobacterium bovis)?", "opcoes": ["Marcação a ferro quente ('P' no lado direito da face), isolamento e abate sanitário / eutanásia.", "Tratamento com isoniazida e rifampicina por 6 meses na propriedade.", "Vacinação de reforço e liberação para produção de leite cru.", "Repetição do teste após 1 ano sem restrição de trânsito."], "correta": 0, "explicacao": "Não se trata nem se vacina bovinos com tuberculose. Animais positivos são marcados com 'P' no lado direito da cara, isolados e encaminhados ao abate sanitário (em estabelecimento com inspeção) ou eutanasiados."}, {"agravoId": 11, "categoria": "Zoonoses", "pergunta": "Antes de limpar um paiol ou galpão rural fechado onde há sinais de fezes de roedores silvestres, qual medida previne a Hantavirose?", "opcoes": ["Abrir e ventilar o ambiente por pelo menos 30 minutos e umedecer o piso com solução de hipoclorito antes de limpar, nunca varrendo a seco.", "Varrer vigorosamente a seco com vassoura de piaçava para remover toda a poeira rapidamente.", "Usar aspirador de pó comum sem filtro HEPA antes de abrir as janelas.", "Aplicar apenas repelente cutâneo e realizar a limpeza com o galpão fechado."], "correta": 0, "explicacao": "A transmissão do Orthohantavirus ocorre pela inalação de aerossóis de excretas secas de roedores silvestres. Varrer a seco suspende partículas virais; deve-se ventilar e umedecer com hipoclorito antes."}, {"agravoId": 13, "categoria": "Zoonoses", "pergunta": "Diante da suspeita de morte súbita de bovino por Carbúnculo Hemático (Bacillus anthracis), com sangue escuro e incoagulável pelos orifícios naturais, o veterinário deve:", "opcoes": ["Não realizar necropsia da carcaça, notificar imediatamente o Serviço Veterinário Oficial e incinerar ou enterrar profundamente com cal virgem.", "Abrir imediatamente a carcaça a campo para coletar fragmentos de fígado e baço.", "Enviar a carcaça para graxaria comum para aproveitamento industrial.", "Aguardar 7 dias para observar se outros animais adoecem antes de notificar."], "correta": 0, "explicacao": "Bacillus anthracis esporula em contato com o oxigênio atmosférico, contaminando o solo por décadas. Por isso, a necropsia é estritamente PROIBIDA na suspeita de antraz!"}, {"agravoId": 15, "categoria": "Zoonoses", "pergunta": "Em uma área de foco de Peste (Yersinia pestis), qual deve ser a sequência correta das ações de controle vetorial e de reservatórios?", "opcoes": ["Realizar primeiro a despulização (eliminação das pulgas) e somente depois a desratização.", "Realizar primeiro a desratização com raticida de ação rápida e depois aplicar inseticida.", "Eliminar exclusivamente os roedores silvestres sem controle de pulgas.", "Aplicar raticida anticoagulante diretamente nos ninhos sem monitoramento."], "correta": 0, "explicacao": "Se os roedores forem mortos primeiro, as pulgas (Xenopsylla cheopis) abandonam os cadáveres frios e migram para humanos em busca de sangue, desencadeando surto humano. Sempre despulizar antes!"}, {"agravoId": 17, "categoria": "DTAs", "pergunta": "Qual bactéria causadora de DTA possui capacidade psicrotrófica/psicrófila (multiplica-se mesmo em temperaturas de refrigeração de 2°C a 4°C) e representa grave risco de aborto e meningite em gestantes?", "opcoes": ["Listeria monocytogenes", "Clostridium perfringens", "Staphylococcus aureus", "Vibrio cholerae"], "correta": 0, "explicacao": "Listeria monocytogenes (e Yersinia enterocolitica) multiplica-se sob refrigeração e forma biofilmes em fatiadores e plantas de laticínios/embutidos, causando listeriose invasiva em gestantes e imunossuprimidos."}, {"agravoId": 18, "categoria": "DTAs", "pergunta": "A ingestão de carne de frango mal cozida ou contaminação cruzada em tábuas de corte está fortemente associada a uma enterite bacteriana que é o principal gatilho infeccioso da Síndrome de Guillain-Barré. Trata-se de:", "opcoes": ["Campylobacter jejuni", "Bacillus cereus", "Clostridium botulinum", "Brucella abortus"], "correta": 0, "explicacao": "Campylobacter jejuni tem nas aves seu principal reservatório e é o patógeno alimentar mais associado ao desencadeamento pós-infeccioso da Síndrome de Guillain-Barré."}, {"agravoId": 22, "categoria": "Zoonoses", "pergunta": "Sobre a Criptococose e o controle de pombos urbanos (Columba livia) pela Vigilância Sanitária/Zoonoses, assinale a correta:", "opcoes": ["O controle deve ser ambiental (retirada de abrigo e alimento e vedação de vãos), pois os pombos são protegidos pela Lei de Crimes Ambientais e não podem ser exterminados.", "Deve-se realizar a eutanásia química em massa dos pombos em praças públicas.", "As fezes secas devem ser varridas a seco diariamente para evitar umidade.", "O agente Cryptococcus neoformans é transmitido pela picada de ácaros de pombos."], "correta": 0, "explicacao": "A inalação de poeira de fezes secas de pombos transmite Cryptococcus neoformans. Por serem fauna protegida (Lei 9.605/98), o manejo é estritamente ambiental (vedar acesso/abrigo e eliminar oferta de alimento)."}, {"agravoId": 23, "categoria": "Zoonoses", "pergunta": "Por que surtos hídricos por Cryptosporidium parvum e Giardia duodenalis podem ocorrer mesmo em sistemas de água que utilizam apenas cloração?", "opcoes": ["Porque seus oocistos e cistos são resistentes às concentrações habituais de cloro, exigindo filtração eficiente.", "Porque o cloro estimula a multiplicação desses protozoários na rede.", "Porque são vírus envelopados imunes a qualquer tratamento físico.", "Porque são transmitidos exclusivamente por mosquitos."], "correta": 0, "explicacao": "Oocistos de Cryptosporidium e cistos de Giardia possuem parede resistente ao cloro convencional, tornando a etapa de FILTRAÇÃO nas ETAs (ou fervura) indispensável."}, {"agravoId": 25, "categoria": "DTAs", "pergunta": "Em uma festa, 25 pessoas apresentaram náuseas e vômitos intensos apenas 2 horas após comerem bolo recheado com creme, sem febre. O alimento havia sido reaquecido antes de servir. O agente mais provável é:", "opcoes": ["Staphylococcus aureus (intoxicação por enterotoxina termoestável pré-formada).", "Salmonella Enteritidis (infecção intestinal invasiva).", "Clostridium botulinum (neurotoxina termoestável).", "Taenia solium (cisticercose aguda)."], "correta": 0, "explicacao": "Incubação curtíssima (1–6h), vômitos intensos, ausência de febre e resistência ao reaquecimento definem a intoxicação estafilocócica (enterotoxina termoestável de S. aureus)."}, {"agravoId": 26, "categoria": "DTAs", "pergunta": "Sobre o Botulismo Alimentar, qual característica diferencia a neurotoxina botulínica dos esporos de Clostridium botulinum?", "opcoes": ["A neurotoxina é termolábil (inativada por fervura), enquanto os esporos são altamente termorresistentes e germinam em anaerobiose.", "A neurotoxina é termoestável e resiste à autoclavagem a 121°C.", "A doença é uma infecção lenta com período de incubação médio de 30 dias.", "A notificação ao SINAN só é obrigatória quando há mais de 10 casos no mesmo município."], "correta": 0, "explicacao": "No botulismo alimentar, a neurotoxina pré-formada é TERMOLÁBIL (destruída pela fervura), mas os esporos sobrevivem ao cozimento comum. Além disso, 1 único caso suspeito já exige notificação IMEDIATA!"}, {"agravoId": 28, "categoria": "DTAs", "pergunta": "Um grande caldeirão de carne cozida foi deixado esfriando lentamente em temperatura ambiente durante a tarde. Após 12 horas do consumo, os comensais tiveram cólicas abdominais e diarreia sem vômitos. Trata-se tipicamente de:", "opcoes": ["Toxinfecção por Clostridium perfringens (esporos germinaram no resfriamento lento e produziram enterotoxina no intestino).", "Intoxicação estafilocócica por toxina termoestável.", "Botulismo por neurotoxina bloqueadora de acetilcolina.", "Hepatite A por vírus termoestável."], "correta": 0, "explicacao": "Clostridium perfringens é o clássico da 'panela grande resfriada lentamente': esporos sobrevivem à cocção, multiplicam-se entre 15°C e 50°C e liberam enterotoxina durante a esporulação no intestino (8–16h)."}, {"agravoId": 29, "categoria": "DTAs", "pergunta": "Qual bactéria causadora de DTA apresenta duas síndromes distintas: uma EMÉTICA (incubação 1–5h, associada a arroz cozido, por toxina termoestável) e outra DIARREICA (incubação 8–16h, por enterotoxina termolábil)?", "opcoes": ["Bacillus cereus", "Brucella melitensis", "Leptospira interrogans", "Coxiella burnetii"], "correta": 0, "explicacao": "Bacillus cereus possui a toxina emética cereulida (termoestável, típica de arroz cozido fora de refrigeração) e a enterotoxina diarreica (termolábil, típica de carnes e molhos)."}, {"agravoId": 30, "categoria": "DTAs", "pergunta": "O consumo de hambúrguer bovino mal passado contaminado por Escherichia coli O157:H7 (STEC) pode evoluir para qual complicação grave mediada pela toxina Shiga?", "opcoes": ["Síndrome Hemolítico-Urêmica (SHU), caracterizada por anemia hemolítica, trombocitopenia e insuficiência renal aguda.", "Paralisia flácida descendente por bloqueio pré-sináptico.", "Granuloma caseoso pulmonar crônico.", "Encefalite espongiforme transmissível."], "correta": 0, "explicacao": "E. coli O157:H7 (STEC/EHEC) tem os bovinos como reservatório e produz toxina Shiga, podendo causar colite hemorrágica e Síndrome Hemolítico-Urêmica (SHU)."}, {"agravoId": 33, "categoria": "Vetores", "pergunta": "Sobre o diagnóstico laboratorial e a vigilância da Dengue no SUS, assinale a alternativa CORRETA:", "opcoes": ["Até o 5º dia de sintomas solicita-se pesquisa de antígeno NS1 ou RT-PCR; a partir do 6º dia utiliza-se sorologia ELISA-IgM.", "A sorologia ELISA-IgM deve ser colhida obrigatoriamente nas primeiras 24 horas de febre.", "Apenas casos graves com choque devem ser notificados ao SINAN.", "Os sinais de alarme da dengue ocorrem exclusivamente no 1º dia de febre alta."], "correta": 0, "explicacao": "Janela diagnóstica da Dengue: viremia/antigenemia até o 5º dia (NS1 / RT-PCR) e resposta humoral a partir do 6º dia (ELISA-IgM). Óbitos suspeitos são de notificação IMEDIATA (24h)."}, {"agravoId": 34, "categoria": "Vetores", "pergunta": "Ao encontrar primatas não humanos (macacos) mortos em área de mata próxima a Matão, qual a interpretação epidemiológica e conduta correta da Vigilância?", "opcoes": ["Notificação IMEDIATA (24h) de epizootia suspeita de Febre Amarela, pois os macacos atuam como sentinelas da circulação viral silvestre.", "Extermínio preventivo dos bandos de macacos da região para proteger a população humana.", "Desconsiderar o achado, pois macacos não são suscetíveis ao vírus amarílico.", "Aguardar a ocorrência do primeiro caso humano para notificar."], "correta": 0, "explicacao": "Primatas não humanos são SENTINELAS epidemiológicas (não transmitem diretamente ao homem, que é picado pelos mosquitos Haemagogus/Sabethes). Epizootia em PNH exige notificação IMEDIATA!"}, {"agravoId": 36, "categoria": "Vetores", "pergunta": "Atualmente no Brasil, qual é a principal via responsável pelos surtos agudos de Doença de Chagas (Trypanosoma cruzi) acompanhados pela Vigilância Sanitária e Epidemiológica?", "opcoes": ["Via oral, pela ingestão de alimentos como caldo de cana e açaí contaminados com triatomíneos infectados ou suas fezes.", "Via respiratória por aerossóis em estábulos.", "Mordedura direta de marsupiais domésticos.", "Picada de Aedes albopictus em ambiente urbano."], "correta": 0, "explicacao": "Embora o barbeiro (triatomíneo) seja o vetor clássico, a transmissão ORAL (açaí e caldo de cana sem boas práticas de higiene/processamento) tornou-se a principal causa de surtos de Doença de Chagas Aguda no Brasil."}, {"agravoId": 37, "categoria": "Vetores", "pergunta": "Por que a Vigilância em Saúde NÃO recomenda a pulverização química indiscriminada com inseticidas comuns para o controle de escorpiões (Tityus serrulatus)?", "opcoes": ["Porque os inseticidas não atingem eficazmente os escorpiões em seus abrigos e provocam desalojamento, aumentando o risco de acidentes com humanos.", "Porque o veneno torna o escorpião-amarelo mais fértil por reprodução sexuada.", "Porque Tityus serrulatus é benéfico e não possui peçonha de interesse médico.", "Porque os escorpiões vivem exclusivamente na copa das árvores."], "correta": 0, "explicacao": "Tityus serrulatus reproduz-se por partenogênese e esconde-se em redes de esgoto/frestas. Inseticidas apenas os desaloja para dentro das residências. O controle eficaz é manejo ambiental, vedação de ralos e combate às baratas."}, {"agravoId": 38, "categoria": "Vetores", "pergunta": "No manejo integrado de roedores sinantrópicos, qual a diferença conceitual entre ANTIRRATIZAÇÃO e DESRATIZAÇÃO?", "opcoes": ["Antirratização consiste nas medidas preventivas ambientais (eliminar água, alimento e abrigo); desratização consiste nas medidas corretivas de eliminação (raticidas).", "Antirratização é o uso de raticidas anticoagulantes; desratização é a limpeza de terrenos.", "Ambas são sinônimos de aplicação aérea de inseticidas organofosforados.", "Antirratização aplica-se apenas a silvestres e desratização apenas a camundongos."], "correta": 0, "explicacao": "Conceito clássico de controle de vetores: Antirratização = prevenção ambiental (cortar os 3 'As': Água, Alimento e Abrigo). Desratização = eliminação direta (química/mecânica) dos roedores existentes."}, {"agravoId": 100, "categoria": "SUS & Legislação", "pergunta": "De acordo com a Lei Federal nº 8.080/1990, quais são os três princípios DOUTRINÁRIOS (éticos/filosóficos) fundamentais do SUS?", "opcoes": ["Universalidade, Equidade e Integralidade.", "Descentralização, Regionalização e Hierarquização.", "Participação da comunidade, Licitação e Privatização.", "Centralização federal, Coparticipação financeira e Seletividade."], "correta": 0, "explicacao": "Memorize para a IBAM (Peso 3!): Doutrinários = Universalidade, Equidade e Integralidade. Organizativos = Descentralização, Regionalização, Hierarquização e Participação da Comunidade."}, {"agravoId": 101, "categoria": "SUS & Legislação", "pergunta": "Segundo a Lei Federal nº 8.142/1990, qual a diferença entre Conferência de Saúde e Conselho de Saúde?", "opcoes": ["Conferência reúne-se a cada 4 anos para avaliar e propor diretrizes; Conselho é permanente, deliberativo e paritário (50% usuários).", "Conselho reúne-se a cada 4 anos com caráter apenas consultivo; Conferência é mensal.", "Ambos são compostos exclusivamente por gestores municipais e prestadores privados.", "O Conselho de Saúde não possui poder deliberativo sobre o Fundo Municipal de Saúde."], "correta": 0, "explicacao": "Lei 8.142/90: Conferência = a cada 4 anos (avalia e propõe diretrizes). Conselho = permanente e deliberativo, com composição paritária: 50% usuários, 25% trabalhadores da saúde e 25% gestores/prestadores."}, {"agravoId": 102, "categoria": "Vigilância & BPF", "pergunta": "De acordo com as Boas Práticas de Fabricação (RDC 216/ANVISA), qual é a Zona de Perigo de temperatura para multiplicação microbiana em alimentos e qual a temperatura mínima no centro geométrico para cocção segura?", "opcoes": ["Zona de Perigo: 5°C a 60°C; Cocção segura: mínimo de 70°C no centro geométrico.", "Zona de Perigo: -18°C a 0°C; Cocção segura: 45°C.", "Zona de Perigo: 60°C a 100°C; Cocção segura: 55°C.", "Zona de Perigo: 0°C a 4°C; Cocção segura: 60°C."], "correta": 0, "explicacao": "Números de ouro da Vigilância Sanitária de Alimentos: Zona de Perigo = 5°C a 60°C. Manutenção quente > 60°C (por até 6h). Refrigeração ≤ 4°C (ou ≤ 5°C conforme norma). Cocção ≥ 70°C!"}];
+
+  // State
+  let currentFilter = 'all';
+  let searchQuery = '';
+  let recallMode = false;
+  let starredIds = new Set(JSON.parse(localStorage.getItem('matao_starred') || '[]'));
+  let missedQuestionIndices = new Set(JSON.parse(localStorage.getItem('matao_missed') || '[]'));
+
+  // Theme Toggle
+  const btnTheme = document.getElementById('btnTheme');
+  if (localStorage.getItem('matao_theme') === 'dark') {
+    document.body.classList.add('dark');
+    btnTheme.textContent = '☀️ Claro';
+  }
+  btnTheme.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    localStorage.setItem('matao_theme', isDark ? 'dark' : 'light');
+    btnTheme.textContent = isDark ? '☀️ Claro' : '🌙 Tema';
+  });
+
+  // Navigation Tabs (Desktop & Mobile Sync)
+  function switchTab(tabName) {
+    document.querySelectorAll('.nav-tab, .bnav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.view-section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === 'tab-' + tabName);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-tab, .bnav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // Render Agravos Cards
+  const cardsGrid = document.getElementById('cardsGrid');
+  const starCountEl = document.getElementById('starCount');
+  const visibleCountEl = document.getElementById('visibleCount');
+
+  function updateStarCount() {
+    starCountEl.textContent = starredIds.size;
+  }
+
+  function toggleStar(id) {
+    if (starredIds.has(id)) starredIds.delete(id);
+    else starredIds.add(id);
+    localStorage.setItem('matao_starred', JSON.stringify([...starredIds]));
+    updateStarCount();
+    renderCards();
+  }
+
+  function renderCards() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = AGRAVOS.filter(item => {
+      if (currentFilter === 'Zoonoses' && item.categoria !== 'Zoonoses') return false;
+      if (currentFilter === 'DTAs' && item.categoria !== 'DTAs') return false;
+      if (currentFilter === 'Vetores' && item.categoria !== 'Vetores') return false;
+      if (currentFilter === 'alta' && !item.altaIncidencia) return false;
+      if (currentFilter === 'imediata' && !item.notificacaoImediata) return false;
+      if (currentFilter === 'starred' && !starredIds.has(item.id)) return false;
+
+      if (!q) return true;
+      const haystack = [
+        item.nome, item.categoria, item.agente, item.reservatorio,
+        item.transmissao, item.diagnostico, item.notificacao, item.controle, item.pegadinha
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+
+    visibleCountEl.textContent = `${filtered.length} exibidos`;
+    updateStarCount();
+
+    if (filtered.length === 0) {
+      cardsGrid.innerHTML = `<div class="controls-card" style="grid-column:1/-1; text-align:center; padding:28px;">
+        <strong>Nenhum agravo encontrado com esse filtro.</strong>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">Tente limpar a busca ou selecionar "Todos (38)".</p>
+      </div>`;
+      return;
+    }
+
+    cardsGrid.innerHTML = filtered.map(item => {
+      const isStarred = starredIds.has(item.id);
+      const hiddenCls = recallMode ? 'hidden-recall' : '';
+      return `
+        <article class="agravo-card">
+          <div class="card-top">
+            <div class="card-title-group">
+              <span class="card-num">Agravo #${String(item.id).padStart(2, '0')} • ${item.categoria}</span>
+              <h3 class="card-title">${item.nome}</h3>
+              <div class="badges">
+                <span class="badge badge-cat">${item.categoria}</span>
+                ${item.altaIncidencia ? '<span class="badge badge-hot">🔥 Alta Incidência</span>' : ''}
+                ${item.notificacaoImediata ? '<span class="badge badge-imm">🚨 Notificação Imediata</span>' : ''}
+              </div>
+            </div>
+            <button class="star-btn ${isStarred ? 'starred' : ''}" onclick="toggleStar(${item.id})" title="Favoritar para revisão rápida">
+              ${isStarred ? '⭐' : '☆'}
+            </button>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">🦠 Agente Etiológico</span>
+            <div class="field-val ${hiddenCls}" onclick="this.classList.remove('hidden-recall')">${item.agente}</div>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">🐾 Reservatório / Vetor</span>
+            <div class="field-val ${hiddenCls}" onclick="this.classList.remove('hidden-recall')">${item.reservatorio}</div>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">🔄 Transmissão</span>
+            <div class="field-val ${hiddenCls}" onclick="this.classList.remove('hidden-recall')">${item.transmissao}</div>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">🔬 Diagnóstico</span>
+            <div class="field-val ${hiddenCls}" onclick="this.classList.remove('hidden-recall')">${item.diagnostico}</div>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">📋 Notificação & Controle</span>
+            <div class="field-val ${hiddenCls}" onclick="this.classList.remove('hidden-recall')"><strong>${item.notificacao}</strong> — ${item.controle}</div>
+          </div>
+
+          <div class="trap-box">
+            <strong>🎯 Pegadinha Clássica IBAM</strong>
+            ${item.pegadinha}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderCards();
+  });
+
+  document.querySelectorAll('#filterChips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      renderCards();
+    });
+  });
+
+  const btnRecall = document.getElementById('btnRecall');
+  btnRecall.addEventListener('click', () => {
+    recallMode = !recallMode;
+    document.body.classList.toggle('recall-mode', recallMode);
+    btnRecall.classList.toggle('active', recallMode);
+    btnRecall.textContent = recallMode ? '👁️ Memorização Ativa (Toque nos campos)' : '👁️ Modo Memorização Ativa';
+    renderCards();
+  });
+
+  // GAME ENGINE
+  let gameMode = 'sprint';
+  let sessionQuestions = [];
+  let qIndex = 0;
+  let score = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  let answered = false;
+
+  const gameArena = document.getElementById('gameArena');
+  const missedBadge = document.getElementById('missedBadge');
+
+  function updateMissedBadge() {
+    missedBadge.textContent = `Erros salvos para treino: ${missedQuestionIndices.size}`;
+  }
+
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startGame(mode) {
+    gameMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+
+    const indexed = QUESTIONS.map((q, idx) => ({ ...q, origIdx: idx }));
+    if (mode === 'sprint') {
+      sessionQuestions = shuffle(indexed).slice(0, 10);
+    } else if (mode === 'full') {
+      sessionQuestions = shuffle(indexed);
+    } else if (mode === 'adaptive') {
+      const missedList = indexed.filter(q => missedQuestionIndices.has(q.origIdx));
+      const others = shuffle(indexed.filter(q => !missedQuestionIndices.has(q.origIdx)));
+      sessionQuestions = [...shuffle(missedList), ...others].slice(0, 12);
+    } else if (mode === 'dtas') {
+      const filtered = indexed.filter(q => q.categoria === 'DTAs' || q.categoria === 'Vetores' || q.categoria === 'Vigilância & BPF');
+      sessionQuestions = shuffle(filtered);
+    }
+
+    qIndex = 0;
+    score = 0;
+    streak = 0;
+    bestStreak = 0;
+    answered = false;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    updateMissedBadge();
+    if (qIndex >= sessionQuestions.length) {
+      renderSummary();
+      return;
+    }
+
+    const q = sessionQuestions[qIndex];
+    const pct = Math.round((qIndex / sessionQuestions.length) * 100);
+    const letters = ['A', 'B', 'C', 'D'];
+
+    // Shuffle options while preserving correct index
+    const optPairs = q.opcoes.map((txt, i) => ({ txt, isCorrect: i === q.correta }));
+    const shuffledOpts = shuffle(optPairs);
+
+    gameArena.innerHTML = `
+      <div class="hud-bar">
+        <div class="hud-stats">
+          <span>Questão ${qIndex + 1}/${sessionQuestions.length}</span>
+          <span>✅ Acertos: ${score}</span>
+          <span>🔥 Sequência: ${streak}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="q-meta">
+          <span class="badge badge-cat">${q.categoria}</span>
+          <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Estilo Banca IBAM</span>
+        </div>
+        <div class="q-text">${q.pergunta}</div>
+        <div class="options-list" id="optionsList">
+          ${shuffledOpts.map((opt, idx) => `
+            <button class="opt-btn" data-correct="${opt.isCorrect}" onclick="handleAnswer(this, ${q.origIdx})">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${opt.txt}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="feedback-panel" id="feedbackPanel">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <p style="font-size:0.88rem; color:var(--text-muted);">${q.explicacao}</p>
+          <button class="primary-action-btn" onclick="nextQuestion()">
+            ${qIndex + 1 < sessionQuestions.length ? 'Próxima Questão ➜' : 'Ver Resultado Final 🏆'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.handleAnswer = function(btnEl, origIdx) {
+    if (answered) return;
+    answered = true;
+
+    const isRight = btnEl.dataset.correct === 'true';
+    const allBtns = document.querySelectorAll('#optionsList .opt-btn');
+
+    allBtns.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.correct === 'true') b.classList.add('correct');
+    });
+
+    const fbPanel = document.getElementById('feedbackPanel');
+    const fbTitle = document.getElementById('feedbackTitle');
+
+    if (isRight) {
+      score++;
+      streak++;
+      if (streak > bestStreak) bestStreak = streak;
+      missedQuestionIndices.delete(origIdx);
+      fbTitle.textContent = '✅ Excelente! Resposta correta!';
+      fbTitle.style.color = 'var(--success)';
+    } else {
+      btnEl.classList.add('wrong');
+      streak = 0;
+      missedQuestionIndices.add(origIdx);
+      fbTitle.textContent = '❌ Atenção na pegadinha IBAM!';
+      fbTitle.style.color = 'var(--danger)';
+    }
+
+    localStorage.setItem('matao_missed', JSON.stringify([...missedQuestionIndices]));
+    updateMissedBadge();
+    fbPanel.classList.add('show');
+  };
+
+  window.nextQuestion = function() {
+    qIndex++;
+    answered = false;
+    renderQuestion();
+  };
+
+  function renderSummary() {
+    const total = sessionQuestions.length;
+    const acc = Math.round((score / total) * 100);
+    let msg = 'Ótimo ritmo para a reta final!';
+    if (acc >= 85) msg = 'Desempenho de 1º lugar! Você está afiadíssimo na banca IBAM.';
+    else if (acc < 65) msg = 'Vale revisar os cards marcados e refazer os erros antes da prova.';
+
+    gameArena.innerHTML = `
+      <div class="quiz-card summary-box">
+        <span class="badge badge-hot">Rodada Concluída</span>
+        <div class="score-big">${score} / ${total} (${acc}%)</div>
+        <p style="font-weight:700; font-size:1rem;">${msg}</p>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">Maior sequência de acertos: 🔥 ${bestStreak}</p>
+        <div class="summary-actions">
+          <button class="primary-action-btn" style="width:auto; padding:12px 20px;" onclick="startGame(gameMode)">🔄 Jogar Novamente</button>
+          ${missedQuestionIndices.size > 0 ? `<button class="sec-btn" onclick="startGame('adaptive')">🧠 Treinar Erros (${missedQuestionIndices.size})</button>` : ''}
+          <button class="sec-btn" onclick="switchTab('fichas')">📚 Revisar Fichas</button>
+        </div>
+      </div>
+    `;
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => startGame(btn.dataset.mode));
+  });
+
+  // Init
+  renderCards();
+  startGame('sprint');
+</script>
+</body>
+</html>
