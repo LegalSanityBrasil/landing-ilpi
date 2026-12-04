@@ -68,6 +68,15 @@
     body.dark .nota-banca p { color: var(--gold-text); }
     body.dark .badge-alta { background: #2b1416; color: #fca5a5; }
     body.dark .badge-media { background: #2a2210; color: #fbbf24; }
+    body.dark .ficha-tag { background: var(--surface-alt); border-color: #334155; color: var(--text-muted); }
+    body.dark .ficha-tag.tag-notif { background: #2b1416; border-color: #7f1d1d; color: #fca5a5; }
+    body.dark .ficha-tag.tag-mapa { background: #1e1b4b; border-color: #3730a3; color: #c7d2fe; }
+    body.dark .ficha-tag.tag-eut { background: #2a1a0d; border-color: #9a3412; color: #fdba74; }
+    body.dark .ficha-tag.tag-zoo { background: #0d2a20; border-color: #14532d; color: #6ee7b7; }
+    body.dark .ficha-tag.tag-dta { background: #2a2210; border-color: #7c5a12; color: #fbbf24; }
+    body.dark .ficha-tag.tag-vet { background: #0c2233; border-color: #0369a1; color: #7dd3fc; }
+    body.dark .ficha-tag.tag-emerg { background: #2a0f1e; border-color: #9d174d; color: #f9a8d4; }
+    body.dark .ficha-tag.tag-poa { background: #1e1b3a; border-color: #5b21b6; color: #c4b5fd; }
     body.dark .tag-gold { background: #0d2a20; color: #6ee7b7; }
     body.dark .tag-screen { background: #1b2a44; color: #9ec5fe; }
     body.dark .tag-trap { background: #2a2210; color: #fbbf24; }
@@ -380,6 +389,33 @@
       background: var(--primary-light);
       color: var(--primary);
     }
+
+    .ficha-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 3px;
+    }
+
+    .ficha-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .ficha-tag.tag-notif { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .ficha-tag.tag-mapa { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+    .ficha-tag.tag-eut { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+    .ficha-tag.tag-zoo { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .ficha-tag.tag-dta { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+    .ficha-tag.tag-vet { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; }
+    .ficha-tag.tag-emerg { background: #fdf2f8; border-color: #fbcfe8; color: #be185d; }
+    .ficha-tag.tag-poa { background: #f5f3ff; border-color: #ddd6fe; color: #6d28d9; }
 
     .badge-alta {
       padding: 3px 9px;
@@ -737,6 +773,145 @@
       display: block;
     }
 
+    /* ======================= TAGS DE FICHAS ======================= */
+    .tag-filter-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tag-filter-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .tag-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tag-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .tag-pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .ficha-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tag-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .tag-chip.tag-notif { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .tag-chip.tag-mapa { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .tag-chip.tag-eut { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+    .tag-chip.tag-zoo { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .tag-chip.tag-dta { background: #fefce8; color: #854d0e; border-color: #fde68a; }
+    body.dark .tag-chip { background: var(--surface-alt); border-color: var(--border-strong); color: var(--text-muted); }
+
+    /* ======================= NOTIFICAÇÃO ======================= */
+    .table-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0 10px;
+      padding-left: 2px;
+    }
+
+    .notif-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .legend-card {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .legend-card h4 { font-size: 0.9rem; margin-bottom: 5px; }
+    .legend-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+    .legend-red { border-left: 5px solid #dc2626; }
+    .legend-amber { border-left: 5px solid #d97706; }
+    .legend-blue { border-left: 5px solid #2563eb; }
+    .legend-red h4 { color: #b91c1c; }
+    .legend-amber h4 { color: #b45309; }
+    .legend-blue h4 { color: #1d4ed8; }
+    body.dark .legend-red h4 { color: #fca5a5; }
+    body.dark .legend-amber h4 { color: #fbbf24; }
+    body.dark .legend-blue h4 { color: #93c5fd; }
+
+    .notif-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .notif-imediata { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .notif-semanal { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .notif-especial { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    body.dark .notif-imediata { background: #2b1416; color: #fca5a5; border-color: #7f1d1d; }
+    body.dark .notif-semanal { background: #2a2210; color: #fbbf24; border-color: #7c5a12; }
+    body.dark .notif-especial { background: #1b2a44; color: #9ec5fe; border-color: #1e40af; }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .cat-1 { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .cat-2 { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+    .cat-3 { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .cat-4 { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    body.dark .cat-1 { background: #2b1416; color: #fca5a5; border-color: #7f1d1d; }
+    body.dark .cat-2 { background: #2a1a10; color: #fdba74; border-color: #7c2d12; }
+    body.dark .cat-3 { background: #1b2a44; color: #9ec5fe; border-color: #1e40af; }
+    body.dark .cat-4 { background: #0d2a20; color: #6ee7b7; border-color: #14532d; }
+
+    .exception-box {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .exception-box h4 { color: var(--gold-text); font-size: 0.95rem; margin-bottom: 8px; }
+    .exception-box ul { margin-left: 18px; }
+    .exception-box li { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 5px; }
+    .exception-box strong { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .notif-legend { grid-template-columns: 1fr; }
+    }
+
     /* ======================= RESPONSIVIDADE ======================= */
     @media (max-width: 1024px) {
       main { padding: 0 16px; }
@@ -785,6 +960,10 @@
       .sec-block li { font-size: 0.89rem; }
       .diag-subnav { gap: 6px; }
       .diag-pill { font-size: 0.75rem; padding: 5px 9px; }
+      .tag-pill { font-size: 0.72rem; padding: 4px 9px; }
+      .tag-chip { font-size: 0.68rem; }
+      .ficha-tag { font-size: 0.62rem; padding: 2px 6px; }
+      .ficha-tags { gap: 4px; }
     }
   </style>
 </head>
@@ -830,6 +1009,24 @@
         <button class="pill" data-cat="Matemática" onclick="setFichaCat('Matemática', this)">📐 Matemática (5%)</button>
         <button class="pill" data-cat="Informática" onclick="setFichaCat('Informática', this)">💻 Informática (5%)</button>
       </div>
+      <div class="tag-filter-wrap">
+        <span class="tag-filter-label">🏷️ Filtrar fichas por tag (combina com a matéria selecionada acima):</span>
+        <div class="pills-row" id="tagPills">
+          <button class="tag-pill active" data-tag="ALL" onclick="setFichaTag('ALL', this)">Todas as tags</button>
+          <button class="tag-pill" data-tag="Notificação compulsória" onclick="setFichaTag('Notificação compulsória', this)">📢 Notificação compulsória</button>
+          <button class="tag-pill" data-tag="Notificação animal (MAPA)" onclick="setFichaTag('Notificação animal (MAPA)', this)">🐾 Notificação animal (MAPA)</button>
+          <button class="tag-pill" data-tag="MAPA Cat. 1" onclick="setFichaTag('MAPA Cat. 1', this)">Cat. 1</button>
+          <button class="tag-pill" data-tag="MAPA Cat. 2" onclick="setFichaTag('MAPA Cat. 2', this)">Cat. 2</button>
+          <button class="tag-pill" data-tag="MAPA Cat. 3" onclick="setFichaTag('MAPA Cat. 3', this)">Cat. 3</button>
+          <button class="tag-pill" data-tag="MAPA Cat. 4" onclick="setFichaTag('MAPA Cat. 4', this)">Cat. 4</button>
+          <button class="tag-pill" data-tag="Eutanásia/abate obrigatório" onclick="setFichaTag('Eutanásia/abate obrigatório', this)">🔪 Eutanásia/abate</button>
+          <button class="tag-pill" data-tag="Zoonose" onclick="setFichaTag('Zoonose', this)">🦠 Zoonose</button>
+          <button class="tag-pill" data-tag="DTA" onclick="setFichaTag('DTA', this)">🍽️ DTA</button>
+          <button class="tag-pill" data-tag="Vetor" onclick="setFichaTag('Vetor', this)">🦟 Vetor</button>
+          <button class="tag-pill" data-tag="Emergente/reemergente" onclick="setFichaTag('Emergente/reemergente', this)">⚠️ Emergente/reemergente</button>
+          <button class="tag-pill" data-tag="Inspeção de POA" onclick="setFichaTag('Inspeção de POA', this)">🥩 Inspeção de POA</button>
+        </div>
+      </div>
     </div>
 
     <div class="results-info">
@@ -850,7 +1047,7 @@
         <button class="diag-pill active" onclick="switchDiagSub('zoonoses', this)">🦠 38 Zoonoses &amp; Agravos (Triagem vs. Padrão-Ouro)</button>
         <button class="diag-pill" onclick="switchDiagSub('dtas', this)">🍽️ DTAs: Infecção vs. Intoxicação &amp; Toxinas</button>
         <button class="diag-pill" onclick="switchDiagSub('poa', this)">🥩 Parâmetros POA, Temperaturas &amp; RIISPOA</button>
-        <button class="diag-pill" onclick="switchDiagSub('notificacao', this)">📢 Notificação Compulsória (24h vs. Semanal)</button>
+        <button class="diag-pill" onclick="switchDiagSub('notificacao', this)">📢 Notificação Compulsória: Humana (24h × Semanal) &amp; Animal (MAPA)</button>
         <button class="diag-pill" onclick="switchDiagSub('sus_etica', this)">⚖️ Quadro Comparativo SUS &amp; Ética CFMV</button>
         <button class="diag-pill" onclick="switchDiagSub('flash', this)">🧠 Memorização Ativa (Diagnóstico Relâmpago)</button>
       </div>
@@ -909,6 +1106,22 @@
     </div>
 
     <div id="diag-notificacao" class="diag-section">
+      <div class="notif-legend">
+        <div class="legend-card legend-red">
+          <h4>🚨 IMEDIATA (até 24 horas)</h4>
+          <p>Risco de surto, doença erradicada/emergente, óbito, gestante, evento sentinela ou <strong>Evento de Saúde Pública (ESP)</strong>. Comunicação ao MS, SES e SMS (ou apenas SES/SMS, conforme o agravo).</p>
+        </div>
+        <div class="legend-card legend-amber">
+          <h4>📅 SEMANAL</h4>
+          <p>Doenças endêmicas e agravos de rotina. Vai para a SMS (e SES/MS quando indicado). <strong>Se houver surto, óbito ou ESP, a regra muda: vira IMEDIATA.</strong></p>
+        </div>
+        <div class="legend-card legend-blue">
+          <h4>🐾 ANIMAL — MAPA/SVO</h4>
+          <p><strong>Cat. 1 e 2:</strong> suspeita já é de notificação imediata. <strong>Cat. 3:</strong> imediata somente após confirmação. <strong>Cat. 4:</strong> mensal, de casos confirmados. Use o <strong>e-SISBRAVET</strong>.</p>
+        </div>
+      </div>
+
+      <div class="table-title">👤 Lista Nacional Humana — Portaria GM/MS nº 217/2023 e atualizações (2024)</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -916,11 +1129,38 @@
               <th>Agravo / Evento de Saúde Pública</th>
               <th>Periodicidade</th>
               <th>Esfera de Comunicação</th>
-              <th>Observação Epidemiológica / Conduta</th>
+              <th>Observação Epidemiológica / Pegadinha</th>
             </tr>
           </thead>
           <tbody id="tbodyNotif"></tbody>
         </table>
+      </div>
+
+      <div class="table-title">🐾 Lista Animal — IN MAPA nº 50/2013 (notificação ao Serviço Veterinário Oficial)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Doença / Evento Animal</th>
+              <th>Categoria MAPA</th>
+              <th>Prazo / Tipo de Notificação</th>
+              <th>Espécies e Conduta Sanitária</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAnimalNotif"></tbody>
+        </table>
+      </div>
+
+      <div class="exception-box">
+        <h4>⚠️ Exceções e confusões que mais derrubam candidato</h4>
+        <ul>
+          <li><strong>Acidente por animal potencialmente transmissor da raiva</strong> é <strong>SEMANAL</strong> (SMS). Quem é <strong>IMEDIATA</strong> é a <strong>raiva humana</strong>. No animal, a raiva é <strong>MAPA Cat. 2</strong> (suspeita = imediata).</li>
+          <li><strong>Leptospirose</strong> é <strong>SEMANAL</strong> na lista humana (SMS), mas no animal é <strong>MAPA Cat. 4</strong> (mensal). Só vira imediata se houver óbito ou surto.</li>
+          <li><strong>Não estão na lista humana nacional</strong>, embora sejam zoonoses: esporotricose, febre Q, criptococose, hidatidose/equinococose, larva migrans, fasciolose, dermatofitoses, escabiose, dirofilariose, erliquiose e a maioria das DTAs. Elas são notificadas no <strong>animal (MAPA)</strong> ou apenas quando geram <strong>surto/ESP</strong>.</li>
+          <li><strong>Epizootias e mortes de animais sentinela</strong> (primatas não humanos, aves, equídeos, suínos) são <strong>notificação imediata</strong>, mesmo sem caso humano — é o chamado <strong>evento sentinela</strong>.</li>
+          <li><strong>Suspeita de doença da Lista 1 (erradicada/nunca registrada)</strong> é imediata; não espere confirmação laboratorial. Já a <strong>Cat. 3</strong> só é imediata <strong>após confirmação</strong>; a <strong>Cat. 4</strong> é <strong>mensal</strong>.</li>
+          <li><strong>Surto de DTA</strong> (Salmonella, Staphylococcus, Listeria, E. coli, Bacillus cereus etc.) não é notificação individual: entra como <strong>Evento de Saúde Pública (ESP) — imediata</strong>.</li>
+        </ul>
       </div>
     </div>
 
@@ -1847,6 +2087,277 @@ const FICHAS = [
     quizTopic: "DTA B. cereus"
   },
   {
+    id: "ESP-44",
+    cat: "Específicos",
+    prev: "Alta Prevalência",
+    title: "44. Febre Aftosa: Picornavírus, 7 Sorotipos, PNEFA e Sacrifício",
+    conceito: [
+      "<strong>Agente:</strong> vírus RNA do gênero <em>Aphthovirus</em> (família Picornaviridae), com <strong>7 sorotipos</strong> (A, O, C, SAT1, SAT2, SAT3 e Ásia 1) e <strong>sem proteção cruzada</strong> entre eles — por isso a vacina precisa conter os sorotipos circulantes.",
+      "<strong>Espécies suscetíveis:</strong> <strong>bovinos, bubalinos, ovinos, caprinos e suínos</strong>. Equídeos são <strong>refratários</strong>; o homem raramente se infecta (quadro gripal leve).",
+      "<strong>Transmissão:</strong> altamente contagiosa por contato direto, <strong>aerossóis</strong>, fômites, sêmen, leite e produtos cárneos; o vírus sobrevive em couro, roupas, veículos e ambientes por dias.",
+      "<strong>Clínica:</strong> febre, sialorreia intensa, <strong>vesículas/aftas</strong> na língua, gengiva, lábios, tetos e espaço interdigital, que se rompem formando erosões; claudicação, anorexia, queda de produção, aborto e <strong>miocardite fatal em leitões</strong>.",
+      "<strong>Diagnóstico:</strong> coleta de epitélio ou líquido vesicular para <strong>RT-PCR, isolamento viral e ELISA de antígeno</strong>; sorologia (ELISA/VN) para inquéritos. Amostra deve ser enviada ao laboratório oficial com cadeia de frio.",
+      "<strong>Conduta sanitária:</strong> <strong>notificação imediata</strong>, isolamento e interdição da propriedade, <strong>sacrifício</strong> dos animais suscetíveis, destruição/enterro das carcaças, desinfecção, vazio sanitário e <strong>embargo</strong> do trânsito. O PNEFA coordena a erradicação.",
+      "<strong>Diferenciais:</strong> estomatite vesicular (equídeos também adoecem), doença vesicular suína, língua azul, ectima contagioso e estomatite papular. <strong>Nunca abrir a boca do animal com a mão sem luva</strong> — o vírus é muito contagioso."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>Categoria 2</strong>: suspeita é de notificação imediata ao Serviço Veterinário Oficial (e-SISBRAVET).",
+      "Programa Nacional de Erradicação da Febre Aftosa (PNEFA/MAPA) e Regulamento do Trânsito de Animais."
+    ],
+    notaBanca: "Pegadinhas: (1) <strong>equídeos NÃO adoecem</strong> de aftosa — se houver vesícula em equídeo, pense em <strong>estomatite vesicular</strong>; (2) são <strong>7 sorotipos sem proteção cruzada</strong>; (3) a medida de erradicação é <strong>sacrifício + interdição + desinfecção</strong>, não apenas vacinação; (4) aftosa é <strong>MAPA Cat. 2</strong> (suspeita = imediata).",
+    quizTopic: "Febre Aftosa"
+  },
+  {
+    id: "ESP-45",
+    cat: "Específicos",
+    prev: "Alta Prevalência",
+    title: "45. Doença de Newcastle: APMV-1, Cepas Velogênicas e Abate Sanitário",
+    conceito: [
+      "<strong>Agente:</strong> <em>Avian orthoavulavirus 1</em> (APMV-1), família Paramyxoviridae. As cepas são classificadas em <strong>velogênicas</strong> (alta virulência — viscerotrópica ou neurotrópica), <strong>mesogênicas</strong> e <strong>lentogênicas</strong> (usadas em vacinas).",
+      "<strong>Espécies:</strong> galinhas, perus, faisões, pombos e aves silvestres. O homem pode desenvolver <strong>conjuntivite</strong> passageira por contato com aves infectadas (zoonose ocupacional leve).",
+      "<strong>Transmissão:</strong> aerossóis respiratórios, fezes, secreções, fômites, ovos e <strong>vacinas vivas mal aplicadas</strong>. A disseminação em granjas é rápida.",
+      "<strong>Clínica:</strong> sinais respiratórios (espirros, coriza, estertores), <strong>sinais neurológicos</strong> (torcicolo, opistótono, paralisia de asas/pernas), diarreia esverdeada, edema de cabeça, queda abrupta de postura e ovos deformados; alta mortalidade nas cepas velogênicas.",
+      "<strong>Diagnóstico:</strong> isolamento viral, <strong>RT-PCR</strong> e inibição da hemaglutinação (HI); amostras de traqueia, cloaca, fezes e órgãos. A confirmação e a tipificação são feitas em laboratório oficial.",
+      "<strong>Conduta:</strong> <strong>notificação imediata</strong>, interdição da granja, <strong>abate sanitário</strong> do plantel, destruição de carcaças, vazio sanitário, desinfecção e vigilância de raio. O <strong>PNSA</strong> coordena as ações.",
+      "<strong>Diferenciais:</strong> influenza aviária (também notificação imediata e sinais semelhantes), laringotraqueíte infecciosa, bronquite infecciosa, coriza aviária e doença de Marek (neurológica, mas sem sinais respiratórios típicos)."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>Categoria 2</strong>: suspeita é de notificação imediata.",
+      "Programa Nacional de Sanidade Avícola (PNSA/MAPA) e normas de biossegurança avícola."
+    ],
+    notaBanca: "A banca troca Newcastle por influenza aviária: as duas são <strong>notificação imediata</strong> e causam sinais respiratórios/neurológicos. O diferencial clássico de Newcastle é o <strong>torcicolo</strong> e a <strong>paralisia</strong>; a confirmação é por <strong>RT-PCR/isolamento</strong>. Medida de controle: <strong>abate sanitário + vazio sanitário</strong>.",
+    quizTopic: "Newcastle"
+  },
+  {
+    id: "ESP-46",
+    cat: "Específicos",
+    prev: "Alta Prevalência",
+    title: "46. Peste Suína Clássica × Peste Suína Africana: Comparativo Matador",
+    conceito: [
+      "<strong>Peste Suína Clássica (PSC):</strong> vírus RNA do gênero <em>Pestivirus</em> (Flaviviridae). Acomete suínos e javalis. Transmissão direta, aerossóis, fômites, sêmen e <strong>vertical</strong>. <strong>Existe vacina</strong> e ela é usada em programas de controle.",
+      "<strong>Peste Suína Africana (PSA):</strong> vírus DNA do gênero <em>Asfivirus</em> (Asfarviridae). Acomete suínos e javalis. Transmissão por contato, fômites, <strong>carrapatos Ornithodoros</strong> e produtos cárneos contaminados. <strong>Não existe vacina</strong> eficaz e <strong>não é zoonose</strong>.",
+      "<strong>Clínica comum às duas:</strong> febre alta, anorexia, apatia, hemorragias cutâneas (orelhas, abdome, membros), cianose, diarreia, aborto e alta letalidade — especialmente em leitões. São <strong>indistinguíveis clinicamente</strong>; o diagnóstico laboratorial é obrigatório.",
+      "<strong>Diagnóstico:</strong> RT-PCR (PSC) e PCR (PSA), isolamento viral, ELISA e imunofluorescência; amostras de sangue, linfonodos, baço e tonsilas. Notificar a suspeita antes do resultado.",
+      "<strong>Conduta:</strong> <strong>notificação imediata</strong>, interdição, <strong>sacrifício</strong> do plantel, destruição de carcaças, desinfecção e embargo. A PSA é <strong>MAPA Cat. 1</strong> (doença nunca registrada/erradicada) e a PSC é <strong>MAPA Cat. 2</strong>.",
+      "<strong>Diferenciais:</strong> erisipela suína (bactéria <em>Erysipelothrix</em>, responde a penicilina), PRRS (respiratório/reprodutivo), circovirose e intoxicação por warfarina. A presença de <strong>hemorragia + alta mortalidade + não resposta a antibiótico</strong> levanta a suspeita."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>PSA: Categoria 1</strong>; <strong>PSC: Categoria 2</strong>. Suspeita = notificação imediata ao SVO.",
+      "Programa Nacional de Sanidade Suídea (PNSS/MAPA) e normas de trânsito de suínos."
+    ],
+    notaBanca: "Decoreba: <strong>PSC tem vacina; PSA não tem</strong>. <strong>PSA é Cat. 1</strong> (nunca registrada/erradicada) e <strong>PSC é Cat. 2</strong>. As duas são <strong>notificação imediata</strong> e exigem <strong>sacrifício</strong>. Não caia na pegadinha de dizer que PSA é zoonose — <strong>não é</strong>.",
+    quizTopic: "Peste Suína"
+  },
+  {
+    id: "ESP-47",
+    cat: "Específicos",
+    prev: "Média Prevalência",
+    title: "47. Estomatite Vesicular, Doença de Aujeszky e Outras Vesiculares",
+    conceito: [
+      "<strong>Estomatite vesicular (VE):</strong> <em>Vesiculovirus</em> (Rhabdoviridae). Acomete <strong>bovinos, equídeos e suínos</strong>; causa vesículas na boca, língua, tetos e patas. É <strong>zoonose leve</strong> (síndrome gripal) e o grande <strong>diferencial de febre aftosa</strong> — a aftosa não acomete equídeos.",
+      "<strong>Doença de Aujeszky (pseudorraiva):</strong> <em>Suid herpesvirus 1</em>. Acomete principalmente <strong>suínos</strong> (hospedeiro natural e reservatório), mas é fatal em cães, gatos, bovinos e ovinos. Sinais: <strong>prurido intenso</strong>, salivação, convulsões, ataxia e paralisia; alta letalidade em leitões. O vírus permanece <strong>latente</strong> em animais recuperados.",
+      "<strong>Doença vesicular suína:</strong> <em>Senecavirus A</em> (Picornaviridae), <strong>MAPA Cat. 1</strong>. Vesículas nos cascos e focinho, com alta morbidade em suínos; é um dos principais diferenciais de aftosa.",
+      "<strong>Diagnóstico:</strong> RT-PCR e isolamento viral a partir de vesículas, líquido vesicular, sangue e tecidos; sorologia (ELISA, VN) para Aujeszky. A suspeita de qualquer vesicular exige <strong>notificação imediata</strong> e investigação oficial.",
+      "<strong>Conduta:</strong> interdição, colheita de amostras, sacrifício/abate sanitário conforme a doença, desinfecção e vigilância. Aujeszky: sacrifício dos positivos e controle de trânsito; VE: controle de vetores e isolamento.",
+      "<strong>Diferenciais:</strong> febre aftosa, língua azul, ectima contagioso, estomatite papular e intoxicação por substâncias cáusticas. A presença de <strong>vesículas em equídeos</strong> praticamente afasta aftosa e aponta para <strong>estomatite vesicular</strong>."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>estomatite vesicular e Aujeszky: Categoria 2</strong>; <strong>doença vesicular suína: Categoria 1</strong>. Suspeita = imediata.",
+      "Programa Nacional de Sanidade Suídea (PNSS) e normas de vigilância de doenças vesiculares."
+    ],
+    notaBanca: "A pegadinha é o <strong>equídeo com vesícula</strong>: aftosa não acomete equídeo, então pense em <strong>estomatite vesicular</strong>. Aujeszky causa <strong>prurido intenso</strong> e é fatal em cães/gatos, mas o suíno é o reservatório. Todas são de <strong>notificação imediata</strong>.",
+    quizTopic: "Estomatite Vesicular"
+  },
+  {
+    id: "ESP-48",
+    cat: "Específicos",
+    prev: "Média Prevalência",
+    title: "48. Encefalomielites Equinas e Febre do Nilo Ocidental: Arbovírus Zoonóticos",
+    conceito: [
+      "<strong>Encefalomielite equina do leste (EEE), do oeste (EEO) e venezuelana (EEV):</strong> vírus RNA do gênero <em>Alphavirus</em> (Togaviridae), transmitidos por <strong>mosquitos</strong> (Culex, Aedes). Aves e roedores atuam como reservatórios; equídeos e humanos são hospedeiros acidentais.",
+      "<strong>Febre do Nilo Ocidental (FNO):</strong> <em>Flavivirus</em> (Flaviviridae), transmitido por <strong>Culex</strong>. Aves silvestres são o reservatório; equídeos e humanos podem desenvolver <strong>encefalite</strong>. É <strong>MAPA Cat. 1</strong> (nunca registrada/erradicada) e notificação imediata.",
+      "<strong>Clínica:</strong> febre, anorexia, ataxia, paresia, paralisia, tremores, cegueira, alteração de comportamento e morte. A EEV pode causar doença grave em humanos, com risco de surto ocupacional em laboratório.",
+      "<strong>Diagnóstico:</strong> sorologia (IgM e <strong>PRNT</strong> para diferenciação), RT-PCR e isolamento viral; amostras de soro e <strong>SNC</strong> (encéfalo). A coleta de SNC deve seguir biossegurança.",
+      "<strong>Conduta:</strong> <strong>notificação imediata</strong>, controle de mosquitos, drenagem de criadouros, proteção individual, vacinação de equídeos (EEE/EEO/EEV) e vigilância de aves sentinela. Não há tratamento antiviral específico; o manejo é de suporte.",
+      "<strong>Diferenciais:</strong> raiva (sinais neurológicos, mas sem sazonalidade de mosquitos e com histórico de mordedura), EEB (bovina), mieloencefalite protozoária equina (<em>Sarcocystis neurona</em>), herpesvírus equino 1 (EHV-1) e intoxicação por plantas."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>EEE/EEO: Categoria 2</strong>; <strong>EEV e Febre do Nilo Ocidental: Categoria 1</strong>. Suspeita = notificação imediata.",
+      "Portaria GM/MS nº 217/2023 — <strong>Febre do Nilo Ocidental e outras arboviroses: notificação imediata</strong>."
+    ],
+    notaBanca: "A banca cobra o <strong>vetor</strong>: encefalomielites e FNO são transmitidas por <strong>mosquitos</strong>, não por carrapato. A FNO é <strong>Cat. 1</strong> e a EEE/EEO são <strong>Cat. 2</strong>. Todas são <strong>notificação imediata</strong> e zoonoses. Não confunda com raiva, que também é neurológica.",
+    quizTopic: "Encefalomielite"
+  },
+  {
+    id: "ESP-49",
+    cat: "Específicos",
+    prev: "Média Prevalência",
+    title: "49. Scrapie, EEB e EETs: Príons, SRM e Abate Sanitário",
+    conceito: [
+      "<strong>Scrapie:</strong> encefalopatia espongiforme transmissível (EET) de <strong>ovinos e caprinos</strong>, causada por <strong>príon</strong> (proteína PrPsc resistente). Transmissão horizontal e vertical, incluindo placenta e ambiente contaminado. Sinais: <strong>prurido intenso</strong> (esfrega-se contra cercas), ataxia, tremores, emagrecimento e morte. <strong>Não há evidência de zoonose</strong>.",
+      "<strong>EEB (doença da vaca louca):</strong> EET de <strong>bovinos</strong>, causada por príon. A principal via de disseminação histórica foi a <strong>farinha de carne e ossos</strong> na alimentação de ruminantes (hoje proibida). Sinais neurológicos: hiperestesia, ataxia, incapacidade de levantar, emagrecimento. É <strong>zoonótica</strong> (variante da DCJ em humanos).",
+      "<strong>SRM (material especificado de risco):</strong> encéfalo, medula espinhal, olhos, amígdalas, baço e íleo distal de bovinos — devem ser removidos e destruídos no abate, conforme a idade e o país de origem.",
+      "<strong>Diagnóstico:</strong> histopatologia (espongiforme), <strong>imunohistoquímica</strong>, Western blot e PMCA em tecido nervoso; não há teste sorológico in vivo de rotina. A confirmação é laboratorial oficial.",
+      "<strong>Conduta:</strong> <strong>notificação imediata</strong> da suspeita, interdição, abate sanitário do animal/rebando afetado, destruição de carcaças e SRM, rastreamento de alimentos e vigilância. Scrapie é <strong>MAPA Cat. 2</strong>; EEB também é <strong>Cat. 2</strong>.",
+      "<strong>Diferenciais:</strong> raiva, listeriose (microabscessos no tronco encefálico), cetose nervosa, hipocalcemia, intoxicação por plantas e mieloencefalite. A idade avançada e o curso crônico favorecem EET."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>Scrapie e EEB: Categoria 2</strong>. Suspeita = notificação imediata.",
+      "Programa Nacional de Prevenção e Vigilância da EEB e normas de proibição de proteínas de ruminantes na alimentação de ruminantes."
+    ],
+    notaBanca: "Não confunda: <strong>scrapie</strong> = ovinos/caprinos, <strong>prurido</strong>, <strong>não zoonótica</strong>; <strong>EEB</strong> = bovinos, <strong>zoonótica</strong> (vCJD), ligada à <strong>farinha de carne e ossos</strong>. As duas são <strong>príon</strong>, <strong>Cat. 2</strong> e exigem <strong>abate sanitário</strong>.",
+    quizTopic: "Scrapie"
+  },
+  {
+    id: "ESP-50",
+    cat: "Específicos",
+    prev: "Média Prevalência",
+    title: "50. Micoplasmoses e Salmoneloses Aviárias: PNSA, Transmissão Vertical e Cat. 3",
+    conceito: [
+      "<strong>Micoplasmose respiratória (M. gallisepticum):</strong> doença respiratória crônica das galinhas e perus; espirros, coriza, sinusite, estertores, queda de postura e ovos de casca fina. Transmissão <strong>vertical (ovo)</strong> e horizontal por aerossóis.",
+      "<strong>Micoplasmose sinovial (M. synoviae):</strong> sinovite infecciosa; inchaço de articulações e tendões, claudicação e queda de desempenho; também transmissão vertical.",
+      "<strong>Salmonelose aviária:</strong> <em>S. Gallinarum</em> (tifo aviário) e <em>S. Pullorum</em> (pulorose) são específicas de aves e causam diarreia branca, alta mortalidade em pintinhos e queda de postura; <em>S. Enteritidis</em> e <em>S. Typhimurium</em> têm importância <strong>zoonótica</strong> por ovos e carne.",
+      "<strong>Diagnóstico:</strong> isolamento e sorologia (ELISA, HI, aglutinação) para micoplasmas; cultura e sorotipagem para Salmonella. O PNSA define amostragem e critérios de saneamento por categoria de estabelecimento.",
+      "<strong>Conduta:</strong> <strong>MAPA Cat. 3</strong> — a notificação é <strong>imediata somente após a confirmação</strong>. Medidas: abate de plantéis positivos, vazio sanitário, desinfecção, controle de trânsito de aves e ovos férteis e biossegurança rigorosa.",
+      "<strong>Diferenciais:</strong> bronquite infecciosa, laringotraqueíte, coriza aviária (<em>Avibacterium paragallinarum</em>), Newcastle e influenza aviária (estas duas são <strong>Cat. 1/2</strong> e de notificação imediata na suspeita)."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>Categoria 3</strong>: notificação imediata apenas de casos confirmados.",
+      "Programa Nacional de Sanidade Avícola (PNSA/MAPA) e normas de certificação sanitária de plantéis."
+    ],
+    notaBanca: "A pegadinha é a <strong>categoria</strong>: micoplasmose e salmonelose aviárias são <strong>Cat. 3</strong> — notifica <strong>depois da confirmação</strong>, diferente de Newcastle/influenza (Cat. 1/2, suspeita = imediata). Outra: <strong>transmissão vertical</strong> pelo ovo é a marca do PNSA.",
+    quizTopic: "Micoplasmose"
+  },
+  {
+    id: "ESP-51",
+    cat: "Específicos",
+    prev: "Média Prevalência",
+    title: "51. Agalaxia Contagiosa e Linfadenite Caseosa: Ovinos e Caprinos",
+    conceito: [
+      "<strong>Agalaxia contagiosa:</strong> <em>Mycoplasma agalactiae</em>. Acomete ovinos e caprinos; causa <strong>mastite</strong> com queda/cessação da produção de leite (agalaxia), artrite, ceratoconjuntivite e aborto. Transmissão pelo <strong>leite</strong>, ordenha, contato direto e fômites. É <strong>MAPA Cat. 3</strong>.",
+      "<strong>Linfadenite caseosa:</strong> <em>Corynebacterium pseudotuberculosis</em>. Abscessos caseosos em linfonodos superficiais (parotídeo, pré-escapular, poplíteo), emagrecimento e queda de produção. Transmissão por <strong>feridas</strong>, fômites, ordenha e contato; a bactéria sobrevive no ambiente. É <strong>MAPA Cat. 4</strong> (mensal).",
+      "<strong>Diagnóstico:</strong> cultura e PCR do leite, secreção mamária, líquido articular ou pus; sorologia para agalaxia. Na linfadenite, o achado de <strong>pus caseoso</strong> no linfonodo é sugestivo, mas a cultura confirma.",
+      "<strong>Conduta:</strong> agalaxia — notificação após confirmação, isolamento, descarte do leite, tratamento/abate de animais crônicos e desinfecção da ordenha. Linfadenite — drenagem cirúrgica dos abscessos, higiene, vacinação e descarte de animais com lesões extensas.",
+      "<strong>Diferenciais:</strong> mastite bacteriana comum (Staphylococcus, Streptococcus), artrite por outros agentes, pseudotuberculose e abscessos por <em>Trueperella pyogenes</em>. A agalaxia é a principal causa infecciosa de <strong>mastite com agalaxia em pequenos ruminantes</strong>."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>Agalaxia contagiosa: Categoria 3</strong>; <strong>Linfadenite caseosa: Categoria 4</strong>.",
+      "Normas de sanidade de ovinos e caprinos do órgão estadual de defesa agropecuária."
+    ],
+    notaBanca: "A banca troca as categorias: <strong>agalaxia = Cat. 3</strong> (imediata após confirmação) e <strong>linfadenite caseosa = Cat. 4</strong> (mensal). Agalaxia é <strong>Mycoplasma agalactiae</strong> e cursa com <strong>mastite + agalaxia + artrite + ceratoconjuntivite</strong>; linfadenite é <strong>Corynebacterium pseudotuberculosis</strong> com <strong>abscessos caseosos</strong>.",
+    quizTopic: "Agalaxia"
+  },
+  {
+    id: "ESP-52",
+    cat: "Específicos",
+    prev: "Alta Prevalência",
+    title: "52. Tristeza Parasitária Bovina: Anaplasmose e Babesiose",
+    conceito: [
+      "<strong>Agentes:</strong> <em>Anaplasma marginale</em> (bactéria intracelular, riquétsia) e <em>Babesia bovis</em> / <em>Babesia bigemina</em> (protozoários intraeritrocitários).",
+      "<strong>Vetor e transmissão:</strong> carrapato <em>Rhipicephalus microplus</em> (carrapato-do-boi). Em <em>Babesia</em>, há transmissão <strong>transovariana</strong> no carrapato; em <em>Anaplasma</em>, transmissão iatrogênica por agulhas, tatuagens e instrumentos contaminados também é relevante.",
+      "<strong>Clínica:</strong> febre alta, anorexia, anemia, icterícia, hemoglobinúria ('urina escura'), aborto, perda de produção e morte. <em>B. bovis</em> tende a ser mais grave, com <strong>sequestro de hemácias na microvasculatura</strong> e sinais neurológicos.",
+      "<strong>Diagnóstico:</strong> esfregaço de sangue periférico (corpúsculos de inclusão), PCR e sorologia; necropsia com palidez/icterícia e baço aumentado. Amostras de sangue devem ser colhidas antes do tratamento.",
+      "<strong>Tratamento:</strong> <strong>imidocarb</strong> (Babesia) e <strong>oxitetraciclina</strong> (Anaplasma), com suporte, transfusão e controle de carrapatos. Evitar estresse e movimentação de animais doentes.",
+      "<strong>Controle:</strong> carrapaticidas com rotação de princípios ativos, vacinação com cepas atenuadas (quando disponível), manejo de pastagem e quarentena de animais introduzidos. É <strong>MAPA Cat. 4</strong> (mensal)."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>Anaplasmose e babesiose bovinas: Categoria 4</strong> (notificação mensal de casos confirmados).",
+      "Normas de controle de carrapatos e trânsito de bovinos."
+    ],
+    notaBanca: "A tristeza parasitária é transmitida pelo <strong>carrapato</strong>, não por mosquito. <strong>Babesia</strong> causa hemoglobinúria e é tratada com <strong>imidocarb</strong>; <strong>Anaplasma</strong> responde a <strong>oxitetraciclina</strong>. É <strong>Cat. 4</strong> (mensal) e <strong>não é zoonose</strong>. Não confunda com leptospirose (também causa urina escura).",
+    quizTopic: "Tristeza Parasitária"
+  },
+  {
+    id: "ESP-53",
+    cat: "Específicos",
+    prev: "Alta Prevalência",
+    title: "53. Clostridioses de Produção: Carbúnculo Sintomático, Enterotoxemia, Tétano e Botulismo",
+    conceito: [
+      "<strong>Carbúnculo sintomático (manqueira):</strong> <em>Clostridium chauvoei</em>. Acomete bovinos jovens (6 meses a 2 anos); esporos ingeridos do solo germinam em músculos após trauma. Sinais: febre, claudicação, <strong>miosite enfisematosa</strong> (crepitação), edema e morte súbita. <strong>MAPA Cat. 4</strong>.",
+      "<strong>Enterotoxemia:</strong> <em>Clostridium perfringens</em> tipos B, C e D; toxinas produzidas no intestino. Acomete cordeiros, cabritos e bezerros em crescimento, especialmente com mudança brusca de dieta. Sinais: dor abdominal, diarreia (pode ser hemorrágica), convulsões e morte. <strong>Cat. 4</strong>.",
+      "<strong>Tétano:</strong> <em>Clostridium tetani</em>; toxina tetanospasmina. Porta de entrada: feridas, coto umbilical, castração e cirurgias. Sinais: rigidez, trismo, espasmos, opistótono e morte. Prevenção: <strong>toxoide tetânico</strong> e soro/immunoglobulina nos casos. <strong>Cat. 4</strong>.",
+      "<strong>Botulismo:</strong> <em>Clostridium botulinum</em>; toxina pré-formada em conservas, carcaças e água contaminada. Sinais: <strong>paralisia flácida</strong> ascendente, disfagia, sialorreia e morte por parada respiratória. Tratamento: antitoxina e suporte. <strong>Cat. 4</strong>.",
+      "<strong>Diagnóstico:</strong> clínico-epidemiológico e necropsia; cultura, PCR e pesquisa de toxina. No carbúnculo sintomático, o achado de músculo enfisematoso com odor butírico é típico; <strong>não confundir com antraz</strong>.",
+      "<strong>Controle:</strong> vacinação sistemática dos rebanhos (polivalentes), manejo de feridas, higiene de ordenha/castração, descarte adequado de carcaças e evitar alimentos contaminados. <strong>Todas são Cat. 4</strong>, exceto o antraz (Cat. 2)."
+    ],
+    legislacao: [
+      "IN MAPA nº 50/2013 — <strong>carbúnculo sintomático, enterotoxemia, tétano e botulismo: Categoria 4</strong> (mensal).",
+      "Normas de vacinação e sanidade de ruminantes do órgão estadual de defesa agropecuária."
+    ],
+    notaBanca: "A pegadinha é separar os 'carbúnculos': <strong>carbúnculo sintomático</strong> = <em>Clostridium chauvoei</em>, <strong>Cat. 4</strong>, músculo enfisematoso, não abre carcaça por precaução; <strong>carbúnculo hemático/antraz</strong> = <em>Bacillus anthracis</em>, <strong>Cat. 2</strong>, esporos no solo, <strong>nunca abrir a carcaça</strong>. Botulismo = <strong>paralisia flácida</strong>; tétano = <strong>rigidez/trismo</strong>.",
+    quizTopic: "Clostridioses"
+  },
+  {
+    id: "ESP-54",
+    cat: "Específicos",
+    prev: "Alta Prevalência",
+    title: "54. Inspeção Post Mortem de Carcaças: Linhas, Linfonodos e Critérios de Condenação",
+    conceito: [
+      "<strong>Conceito (RIISPOA, art. 126):</strong> inspeção post mortem é o exame da <strong>carcaça, das partes da carcaça, das cavidades, dos órgãos, dos tecidos e dos linfonodos</strong>, realizado por <strong>visualização, palpação, olfação e incisão</strong>, quando necessário, e demais procedimentos definidos em normas específicas por espécie.",
+      "<strong>Correspondência e sincronismo (art. 127):</strong> todos os órgãos e partes devem ser examinados logo após a remoção, garantindo a <strong>correspondência entre carcaça, cabeça e vísceras</strong>. A linha de inspeção deve manter o sincronismo: cada carcaça é rastreada até seus órgãos e linfonodos.",
+      "<strong>Locais de eleição na linha:</strong> cabeça (língua, músculos masseteres, linfonodos submandibulares e parotídeos), pulmões e linfonodos brônquicos, coração, fígado e linfonodos hepáticos, baço, rins, intestinos e linfonodos mesentéricos, além dos linfonodos da carcaça (pré-escapulares, pré-crurais, poplíteos e ilíacos).",
+      "<strong>Linfonodos — mnemônico de prova:</strong> <strong>submandibular</strong> (cabeça), <strong>parotídeo</strong> (cabeça), <strong>retrofaríngeo</strong> (garganta), <strong>pré-escapular</strong> (quarto dianteiro), <strong>pré-crural</strong> (perna), <strong>poplíteo</strong> (jarrete), <strong>ilíaco</strong> (pelve) e <strong>mesentérico</strong> (intestino). Linfonodo aumentado, caseoso ou hemorrágico muda o julgamento da carcaça.",
+      "<strong>Condenação total (carcaça inteira):</strong> <strong>caquexia</strong> (art. 139), <strong>septicemia, piemia, toxemia ou viremia</strong> (art. 137), <strong>icterícia generalizada</strong>, <strong>hemorragias sistêmicas</strong> (art. 144), <strong>abscessos múltiplos/disseminados com repercussão geral</strong> (art. 134) e lesões generalizadas de tuberculose (art. 171).",
+      "<strong>Condenação parcial:</strong> lesão localizada e encapsulada permite condenar apenas a <strong>área atingida</strong> e liberar o restante da carcaça, desde que não haja repercussão sistêmica. É o raciocínio cobrado em abscessos únicos, cistos localizados e lesões discretas.",
+      "<strong>Cisticercose bovina (art. 185):</strong> infecção <strong>intensa</strong> = <strong>≥ 8 cistos</strong>, sendo <strong>≥ 4 em locais de eleição</strong> (músculos da mastigação, língua, coração, diafragma e pilares, esôfago e fígado) <strong>+ ≥ 4 no quarto dianteiro ou traseiro</strong> após incisões no DIF. Infecção <strong>leve/moderada</strong> = <strong>aproveitamento condicional pelo frio (-10°C por 10 dias)</strong> ou pelo calor, após remover e condenar as áreas atingidas.",
+      "<strong>Tuberculose bovina (art. 171):</strong> condena quando há lesão em músculos, ossos, articulações ou linfonodos que drenam essas partes; lesões caseosas em tórax/abdome; lesões miliares, múltiplas progressivas ou generalizadas; animal febril ou caquético. <strong>Lesão discreta, localizada e calcificada em um único órgão/linfonodo</strong>: libera a carcaça após condenar a área. <strong>Reagente positivo sem lesão</strong>: esterilização pelo calor (art. 171, §3º).",
+      "<strong>Mormo (art. 189):</strong> constatadas lesões indicativas, o abate é <strong>prontamente interrompido</strong>; locais, equipamentos e utensílios são higienizados; funcionários expostos são encaminhados ao serviço médico; e são condenadas as carcaças, peles, cascos, órgãos e conteúdo que tiveram contato.",
+      "<strong>Outras condenações cobradas:</strong> <strong>fasciolose</strong> (art. 152) condena carcaça e órgãos só com <strong>caquexia ou icterícia</strong>; <strong>cisto hidático</strong> (art. 155) condena com caquexia; <strong>anemia infecciosa equina</strong> (art. 188) condena quando há lesões, mas sorologia positiva sem lesão sistêmica pode liberar; <strong>mastite</strong> (art. 162) condena quando há comprometimento sistêmico."
+    ],
+    legislacao: [
+      "Decreto nº 9.013/2017 (RIISPOA), arts. 126, 127, 134, 137, 139, 144, 152, 155, 162, 171, 185, 188 e 189, com alterações do Decreto nº 10.468/2020.",
+      "Manual de Inspeção de Bovinos e Bubalinos do DIPOA/MAPA (procedimentos de linha e DIF)."
+    ],
+    notaBanca: "A banca cobra o <strong>critério</strong>: lesão <strong>localizada</strong> condena a área; lesão <strong>sistêmica/generalizada</strong> condena a carcaça inteira. Em <strong>cisticercose</strong>, grave <strong>≥ 8 cistos (4 + 4)</strong>; leve/moderada vai para <strong>frio a -10°C por 10 dias</strong>. Em <strong>tuberculose</strong>, reagente sem lesão = <strong>esterilização pelo calor</strong>, não condenação automática. Em <strong>mormo</strong>, condena tudo que teve contato e interrompe o abate.",
+    quizTopic: "Inspeção de Carcaça"
+  },
+  {
+    id: "ESP-55",
+    cat: "Específicos",
+    prev: "Alta Prevalência",
+    title: "55. Produtos Cárneos: Presunto × Apresuntado, Embutidos e Defeitos da Carne",
+    conceito: [
+      "<strong>Presunto (RIISPOA, art. 301):</strong> produto cárneo obtido <strong>exclusivamente do pernil suíno</strong>, curado, defumado ou não, desossado ou não, com adição ou não de ingredientes e submetido a processo tecnológico adequado. É <strong>peça inteira</strong> do pernil.",
+      "<strong>Apresuntado (art. 302):</strong> produto cárneo obtido a partir de <strong>recortes ou cortes das massas musculares dos membros anteriores ou posteriores de suínos</strong>, transformados em <strong>massa</strong>, condimentados, com adição de ingredientes e submetidos a processo térmico específico. Não é peça inteira: é massa reconstituída.",
+      "<strong>Parâmetros do presunto cozido (Portaria SDA nº 765/2023):</strong> <strong>proteína mínima 16%</strong>, <strong>carboidratos máximo 2%</strong> e <strong>relação umidade/proteína máximo 4,8</strong>. A norma elevou o mínimo de proteína de 14% para 16% e reduziu a relação U/P de 5,35 para 4,8.",
+      "<strong>Parâmetros do apresuntado (Portaria SDA nº 701/2022):</strong> <strong>amido máximo 2%</strong>, <strong>carboidratos totais máximo 5%</strong> e limites de umidade definidos no RTIQ. Excesso de amido/água é fraude por adição de ingredientes não declarados.",
+      "<strong>Outros produtos cárneos (RIISPOA):</strong> <strong>linguiça</strong> (art. 297) = carne cominuída, condimentada, embutida em envoltório natural ou artificial; <strong>mortadela</strong> (art. 299) e <strong>salsicha</strong> (art. 300) = emulsão de carnes; <strong>fiambre</strong> (art. 303) = massa de carne, não necessariamente pernil; <strong>salame</strong> (art. 304) = curado, fermentado, maturado e dessecado; <strong>copa</strong> (art. 306) = corte íntegro da nuca/sobrepaleta suína.",
+      "<strong>Defeitos da carne:</strong> <strong>PSE</strong> (Pale, Soft, Exudative) = pálida, mole e exsudativa, por queda brusca de pH em suínos estressados; <strong>DFD</strong> (Dark, Firm, Dry) = escura, firme e seca, por depleção prévia de glicogênio e pH final alto (> 6,0), com menor vida de prateleira.",
+      "<strong>Conservação e aditivos:</strong> o <strong>nitrito de sódio/potássio</strong> dá cor rosada e inibe <em>Clostridium botulinum</em>, mas pode formar <strong>nitrosaminas</strong>; a cura deve seguir limites legais. A <strong>salga</strong> condicional usa salmoura ≥ 24°Be, peças ≤ 3,5 cm, por ≥ 21 dias.",
+      "<strong>Rótulo e identidade:</strong> presunto de outras espécies só pode ser comercializado com <strong>declaração na denominação de venda</strong>. Produto com carne mecanicamente separada, amido ou água em excesso deve declarar os ingredientes; a fraude é infração sanitária."
+    ],
+    legislacao: [
+      "Decreto nº 9.013/2017 (RIISPOA), arts. 297 a 306 (definições de produtos cárneos).",
+      "Portaria SDA/MAPA nº 765/2023 (RTIQ do presunto) e Portaria SDA/MAPA nº 701/2022 (RTIQ do apresuntado).",
+      "RDC ANVISA nº 216/2004 e normas de rotulagem de alimentos."
+    ],
+    notaBanca: "Decoreba matadora: <strong>presunto = pernil suíno inteiro</strong>; <strong>apresuntado = massa de recortes/cortes dos membros</strong>. Presunto cozido: <strong>16% de proteína</strong> e <strong>U/P ≤ 4,8</strong>; apresuntado: <strong>amido ≤ 2%</strong> e <strong>carboidratos ≤ 5%</strong>. Não confunda <strong>fiambre</strong> (massa de carne) com <strong>presunto</strong> (pernil). <strong>PSE</strong> = pH cai rápido; <strong>DFD</strong> = pH alto e carne escura.",
+    quizTopic: "Presunto e Apresuntado"
+  },
+  {
+    id: "ESP-56",
+    cat: "Específicos",
+    prev: "Média Prevalência",
+    title: "56. PNCRC, LMR e Contaminantes: Resíduos de Medicamentos e Segurança Química dos Alimentos",
+    conceito: [
+      "<strong>PNCRC (Plano Nacional de Controle de Resíduos e Contaminantes):</strong> programa do <strong>MAPA</strong> que monitora, por amostragem, resíduos de <strong>medicamentos veterinários, agrotóxicos e contaminantes</strong> em carnes, leite, mel, pescado, ovos e outros produtos de origem animal. É um programa de <strong>gerenciamento de risco</strong>.",
+      "<strong>LMR (Limite Máximo de Resíduo):</strong> concentração máxima de resíduo admitida no alimento, definida com base em avaliação de risco. O produtor deve respeitar o <strong>período de carência</strong> (tempo entre a última aplicação e o abate/ordenha). Resíduo acima do LMR ou uso de substância proibida gera <strong>infração sanitária</strong> e risco à saúde.",
+      "<strong>Substâncias proibidas em animais de produção:</strong> <strong>cloranfenicol</strong>, <strong>nitrofuranos</strong> e <strong>clenbuterol</strong> são proibidos (resíduo zero). O uso de <strong>hormônios como promotores de crescimento</strong> é vedado na produção animal brasileira, salvo exceções regulamentadas. A fiscalização é do MAPA, com apoio dos serviços estaduais.",
+      "<strong>Antimicrobianos e resistência:</strong> o uso indiscriminado de antibióticos em produção animal seleciona bactérias resistentes (RAM) e deixa resíduos no alimento. O uso deve ser prescrito por médico-veterinário, com registro, identificação do animal e respeito à carência.",
+      "<strong>Contaminantes inorgânicos (ANVISA):</strong> a <strong>RDC nº 722/2022</strong> e a <strong>IN nº 160/2022</strong> fixam limites máximos de <strong>chumbo, cádmio, arsênio, mercúrio e estanho</strong> por categoria de alimento (arroz, peixes, açúcares, nozes, entre outros). O objetivo é reduzir a exposição crônica a metais pesados.",
+      "<strong>Micotoxinas:</strong> <strong>aflatoxina B1</strong> em amendoim, milho e castanhas e <strong>aflatoxina M1</strong> em leite e derivados. A M1 resulta da ingestão de ração contaminada pela vaca e <strong>não é destruída pela pasteurização</strong>; o controle é preventivo, na origem da ração.",
+      "<strong>Competências — não confunda:</strong> <strong>PNCRC</strong> é do <strong>MAPA</strong> e foca produtos de origem animal; <strong>RDC 722/2022 e IN 160/2022</strong> são da <strong>ANVISA</strong> e focam alimentos em geral. A <strong>Vigilância Sanitária Municipal</strong> atua no comércio varejista e serviços de alimentação.",
+      "<strong>Conduta do médico-veterinário:</strong> orientar produtores sobre carência e uso racional, notificar suspeitas de intoxicação, fiscalizar estabelecimentos sob sua competência e encaminhar amostras oficiais ao laboratório credenciado. O laudo exige exame presencial e não pode ser assinado sem inspeção."
+    ],
+    legislacao: [
+      "PNCRC/MAPA — Manual Instrutivo do Plano Nacional de Controle de Resíduos e Contaminantes.",
+      "RDC ANVISA nº 722/2022 e IN ANVISA nº 160/2022 (limites de contaminantes inorgânicos em alimentos).",
+      "RDC ANVISA nº 328/2019 (LMR de medicamentos veterinários) e normas de uso de antimicrobianos em produção animal."
+    ],
+    notaBanca: "A banca troca as siglas: <strong>PNCRC = MAPA</strong> (POA); <strong>RDC 722/IN 160 = ANVISA</strong> (alimentos em geral). <strong>Cloranfenicol, nitrofuranos e clenbuterol</strong> são proibidos (resíduo zero). Respeitar a <strong>carência</strong> é a regra de ouro; resíduo acima do <strong>LMR</strong> é infração. <strong>Aflatoxina M1</strong> no leite não sai na pasteurização.",
+    quizTopic: "PNCRC"
+  },
+  {
     id: "SUS-01",
     cat: "SUS",
     prev: "Alta Prevalência",
@@ -2172,20 +2683,157 @@ const POA_DATA = [
   { produto: "Zona de Perigo & Serviços de Alimentação (RDC 216/04)", parametro: "Zona de perigo: 5°C a 60°C. Quentes: > 60°C (máx. 6h). Frios/Refrigerados: < 5°C. Cocção centro geométrico: ≥ 70°C.", objetivo: "Impedir multiplicação bacteriana em cozinhas, restaurantes e varejo.", trap: "Descongelamento NUNCA em temperatura ambiente! Apenas sob refrigeração (< 5°C) ou micro-ondas." },
   { produto: "Carnes — Rigor Mortis, PSE e DFD", parametro: "pH normal pós-rigor: 5,5 a 5,8. PSE: queda brusca de pH (< 5,8 na 1ª hora) com carcaça quente. DFD: pH final alto (> 6,0).", objetivo: "Qualidade tecnológica e microbiológica da carne.", trap: "Carne DFD (estresse crônico/jejum prolongado) tem pH alto → estraga mais rápido (alta atividade de água e crescimento bacteriano)." },
   { produto: "Pescado Fresco (RIISPOA)", parametro: "Mantido sob gelo fundente (próximo a 0°C / até 2°C). Bases Voláteis Totais (BVT) < 30 mg N/100g.", objetivo: "Manter frescor e prevenir formação de histamina (escombrídeos: atum, sardinha, cavalinha).", trap: "Histamina (intoxicação escombroide) NÃO é destruída pelo cozimento! Forma-se por descarboxilação da histidina quando o peixe fica sem gelo." },
-  { produto: "Ovos e Mel (RIISPOA)", parametro: "Ovos: câmara de ar ≤ 6 mm (fresco); lavagem apenas antes da quebra industrial. Mel: umidade ≤ 20%; HMF (hidroximetilfurfural) ≤ 60 mg/kg.", objetivo: "Evitar penetração de Salmonella pela casca do ovo e detectar aquecimento/adulteração do mel.", trap: "HMF elevado no mel indica superaquecimento ou envelhecimento/adulteração." }
+  { produto: "Ovos e Mel (RIISPOA)", parametro: "Ovos: câmara de ar ≤ 6 mm (fresco); lavagem apenas antes da quebra industrial. Mel: umidade ≤ 20%; HMF (hidroximetilfurfural) ≤ 60 mg/kg.", objetivo: "Evitar penetração de Salmonella pela casca do ovo e detectar aquecimento/adulteração do mel.", trap: "HMF elevado no mel indica superaquecimento ou envelhecimento/adulteração." },
+  { produto: "Presunto × Apresuntado (RIISPOA arts. 301-302)", parametro: "Presunto: produto obtido EXCLUSIVAMENTE do pernil suíno, curado, defumado ou não, desossado ou não. Apresuntado: recortes/cortes das massas musculares dos membros anteriores ou posteriores de suínos, transformados em massa, condimentados e submetidos a processo térmico.", objetivo: "Diferenciar identidade do produto: peça inteira do pernil × massa de recortes.", trap: "Presunto é peça inteira do pernil; apresuntado é massa de recortes. Presunto de outra espécie só pode ser vendido com declaração no rótulo." },
+  { produto: "Presunto — parâmetros físico-químicos (Portaria SDA 765/2023)", parametro: "Presunto cozido: proteína mínima 16%, carboidratos máximo 2% e relação umidade/proteína máximo 4,8. Apresuntado (Portaria 701/2022): amido máximo 2% e carboidratos totais máximo 5%.", objetivo: "Coibir fraude por adição excessiva de água, amido e gordura.", trap: "A banca troca os números: presunto cozido = 16% de proteína e U/P ≤ 4,8; apresuntado = amido ≤ 2% e carboidratos ≤ 5%." },
+  { produto: "Inspeção post mortem — linhas e linfonodos (RIISPOA art. 126)", parametro: "Exame da carcaça, partes, cavidades, órgãos, tecidos e LINFONODOS por visualização, palpação, olfação e incisão. Deve haver correspondência entre carcaça, cabeça e vísceras e sincronismo nas linhas.", objetivo: "Detectar lesões, abscessos, parasitos e alterações sistêmicas antes da liberação.", trap: "Não é só 'olhar': palpação, olfação e incisão fazem parte. Cabeça, língua, masseteres e linfonodos são locais de eleição." },
+  { produto: "Condenação total × parcial (RIISPOA arts. 134, 137, 139 e 144)", parametro: "Condenação TOTAL: caquexia (art. 139), septicemia/piemia/toxemia/viremia (art. 137), icterícia generalizada, hemorragias sistêmicas (art. 144) e abscessos múltiplos com repercussão geral (art. 134). Lesão localizada: condena-se a área atingida e libera-se o restante.", objetivo: "Retirar da cadeia alimentar apenas o que oferece risco sanitário.", trap: "Lesão localizada = condena a área; lesão sistêmica/generalizada = condena a carcaça inteira. Não condenar tudo por um abscesso único e encapsulado." },
+  { produto: "Cisticercose bovina — julgamento (RIISPOA art. 185)", parametro: "Infecção INTENSA (≥ 8 cistos: ≥ 4 em locais de eleição + ≥ 4 no quarto dianteiro/traseiro após DIF) = condenação total. Infecção leve/moderada = aproveitamento condicional pelo frio (-10°C por 10 dias) ou pelo calor, após remover e condenar as áreas atingidas.", objetivo: "Inativar Cysticercus bovis e interromper o ciclo da Taenia saginata.", trap: "Não é 'condena tudo': só a infecção intensa condena; leve/moderada vai para tratamento condicional. O frio é -10°C por 10 dias." },
+  { produto: "Tuberculose bovina — julgamento (RIISPOA art. 171)", parametro: "CONDENA quando há lesões em músculos, ossos, articulações ou linfonodos que drenam essas partes; lesões caseosas em tórax/abdome; lesões miliares, múltiplas progressivas ou generalizadas; animal febril ou caquético. Lesão discreta, localizada e calcificada em um único órgão/linfonodo: libera após condenar a área.", objetivo: "Evitar Mycobacterium bovis na carne e no leite.", trap: "Animal reagente positivo ao teste, sem lesão, vai para ESTERILIZAÇÃO PELO CALOR — não é condenação automática (art. 171, §3º)." },
+  { produto: "Fasciolose e cisto hidático — condenação (RIISPOA arts. 152 e 155)", parametro: "Fasciola hepatica: condenam-se carcaça e órgãos quando houver caquexia ou icterícia; fígado com lesão discreta pode ser liberado após remover a área atingida. Cisto hidático: condenam-se carcaça e órgãos quando houver caquexia.", objetivo: "Retirar órgãos parasitados e reduzir contaminação ambiental.", trap: "Fasciolose nem sempre condena a carcaça: só com caquexia ou icterícia. O hospedeiro intermediário é o caramujo Lymnaea." },
+  { produto: "Aproveitamento condicional — tratamentos (RIISPOA art. 172)", parametro: "FRIO: -10°C por 10 dias. SAL: salmoura ≥ 24°Be, peças ≤ 3,5 cm de espessura, por ≥ 21 dias. CALOR: 76,6°C por 30 min; fusão a ≥ 121°C; ou esterilização com F0 ≥ 3 min.", objetivo: "Destinar carcaças condicionais com inativação do agente envolvido.", trap: "São três vias — frio, sal e calor. Grave os números: -10°C/10 dias; 24°Be/21 dias; 76,6°C/30 min." },
+  { produto: "PNCRC — resíduos de medicamentos veterinários", parametro: "O PNCRC/MAPA monitora resíduos de medicamentos veterinários, agrotóxicos e contaminantes em produtos de origem animal. LMR = Limite Máximo de Resíduo; o período de carência deve ser respeitado antes do abate/ordenha.", objetivo: "Garantir segurança química dos alimentos e rastreabilidade do uso de produtos veterinários.", trap: "Cloranfenicol, nitrofuranos e clenbuterol são PROIBIDOS em animais de produção (resíduo zero). Não confundir LMR com 'zero'." },
+  { produto: "Contaminantes inorgânicos — RDC ANVISA 722/2022 e IN 160/2022", parametro: "A ANVISA fixa limites máximos de chumbo, cádmio, arsênio, mercúrio e estanho por categoria de alimento (ex.: arroz, peixes, açúcares, nozes).", objetivo: "Reduzir a exposição crônica a metais pesados.", trap: "Não confunda as competências: PNCRC é do MAPA (POA); RDC 722/IN 160 são da ANVISA (alimentos em geral)." },
+  { produto: "Micotoxinas — aflatoxinas (vigilância ANVISA)", parametro: "Aflatoxina B1 em amendoim, milho e castanhas; aflatoxina M1 em leite e derivados. Limites máximos definidos pela ANVISA; monitoramento por amostragem.", objetivo: "Prevenir hepatotoxicidade e câncer hepático por exposição crônica.", trap: "Aflatoxina M1 no leite vem da ração contaminada consumida pela vaca; não é destruída por pasteurização." }
 ];
 
 const NOTIF_DATA = [
-  { agr: "Raiva Humana e Acidente por Animal Potencialmente Transmissor da Raiva", per: "IMEDIATA (até 24 horas)", esf: "Raiva Humana: MS, SES e SMS. Acidente antirrábico: SMS.", obs: "Exige investigação imediata do animal agressor e bloqueio de foco." },
-  { agr: "Febre Maculosa e outras Rickettsioses", per: "IMEDIATA (até 24 horas)", esf: "MS, SES e SMS", obs: "Iniciar antibioticoterapia (doxiciclina) imediatamente na suspeita clínica." },
-  { agr: "Hantavirose", per: "IMEDIATA (até 24 horas)", esf: "MS, SES e SMS", obs: "Investigar local provável de infecção (paióis, áreas rurais, roedores silvestres)." },
-  { agr: "Febre Amarela e Epizootias / Morte de Primatas Não Humanos (PNH)", per: "IMEDIATA (até 24 horas)", esf: "MS, SES e SMS", obs: "Morte de macacos é evento sentinela prioritário para vacinação humana." },
-  { agr: "Botulismo e Cólera", per: "IMEDIATA (até 24 horas)", esf: "MS, SES e SMS", obs: "Emergências de saúde pública com risco de surto alimentar/hídrico." },
-  { agr: "Peste, Tularemia, Antraz (Carbúnculo) e Influenza Humana por novo subtipo", per: "IMEDIATA (até 24 horas)", esf: "MS, SES e SMS", obs: "Zoonoses de altíssimo impacto epidêmico e biossegurança." },
-  { agr: "Leptospirose", per: "SEMANAL (Imediata se óbito ou surto)", esf: "SMS (e SES/MS se óbito)", obs: "Vigilância ambiental e bloqueio em áreas de enchente." },
-  { agr: "Leishmaniose Visceral e Leishmaniose Tegumentar Americana", per: "SEMANAL", esf: "SMS", obs: "Inquérito canino, controle vetorial e manejo ambiental no município." },
-  { agr: "Acidente por Animais Peçonhentos (Escorpião, Serpente, Aranha)", per: "SEMANAL (Imediata se óbito)", esf: "SMS", obs: "Escorpionismo é prioridade urbana em municípios paulistas." },
-  { agr: "Toxoplasmose Gestacional e Congênita", per: "SEMANAL", esf: "SMS", obs: "Rastreamento pré-natal e prevenção de transmissão vertical." }
+  // ===== LISTA NACIONAL HUMANA — PORTARIA GM/MS Nº 217/2023 + ATUALIZAÇÕES =====
+  { agr: "Acidente de trabalho com exposição a material biológico", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Quimioprofilaxia anti-HIV idealmente em até 2 horas (máximo 72h); notificação semanal." },
+  { agr: "Acidente por animal peçonhento (escorpião, serpente, aranha)", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Soro específico conforme gravidade; escorpionismo é prioridade urbana em municípios paulistas." },
+  { agr: "Acidente por animal potencialmente transmissor da raiva", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Cão/gato sadio: observar 10 dias. Silvestre ou irregular: profilaxia imediata. Quem é IMEDIATA é a raiva humana." },
+  { agr: "Botulismo", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Toxina pré-formada; antitoxina botulínica e suporte ventilatório. Não confundir com intoxicação por agrotóxico." },
+  { agr: "Cólera", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Diarreia aquosa 'água de arroz'; reidratação rápida; risco de epidemia." },
+  { agr: "Coqueluche", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SES e SMS", obs: "Tosse comprida; grave em menores de 6 meses; macrolídeo e quimioprofilaxia de contactantes." },
+  { agr: "Covid-19", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "SRAG ou síndrome gripal suspeita; notificação imediata." },
+  { agr: "Dengue — casos", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "NS1/PCR até o 5º dia; IgM a partir do 6º. Óbito suspeito é IMEDIATA." },
+  { agr: "Dengue — óbitos", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Morte suspeita de dengue = notificação imediata." },
+  { agr: "Difteria", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SES e SMS", obs: "Pseudomembrana cinzenta; antitoxina + penicilina ou eritromicina." },
+  { agr: "Doença de Chagas aguda", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SES e SMS", obs: "Via alimentar (açaí e caldo de cana) é a principal em surtos recentes." },
+  { agr: "Doença de Chagas crônica", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Cardiopatia chagásica, megaesôfago e megacólon." },
+  { agr: "Doença de Creutzfeldt-Jakob (DCJ)", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Príon humano; não confundir com EEB (bovina)." },
+  { agr: "Doença falciforme", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Triagem neonatal; crise vaso-oclusiva." },
+  { agr: "Doença invasiva por Haemophilus influenzae", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SES e SMS", obs: "Meningite e epiglotite; vacina Hib." },
+  { agr: "Doença meningocócica e outras meningites", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SES e SMS", obs: "Quimioprofilaxia dos contactantes; isolamento respiratório." },
+  { agr: "Antraz pneumônico, tularemia e varíola (suspeita de disseminação intencional)", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Cenário de bioterrorismo; o antraz cutâneo comum não entra nesta linha." },
+  { agr: "Febres hemorrágicas emergentes/reemergentes (Arenavírus, Ebola, Marburg, Lassa, febre purpúrica brasileira)", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Isolamento rigoroso e EPI; risco de transmissão nosocomial." },
+  { agr: "Zika — doença aguda", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Exantema, artralgia e conjuntivite; arbovirose pelo Aedes." },
+  { agr: "Zika em gestante", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SES e SMS", obs: "Risco de microcefalia e síndrome congênita." },
+  { agr: "Óbito com suspeita de Zika", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Morte suspeita é imediata." },
+  { agr: "Síndrome congênita associada à infecção pelo Zika", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Microcefalia, alterações oculares e auditivas." },
+  { agr: "Esquistossomose", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Cercárias penetram na pele; Biomphalaria; praziquantel." },
+  { agr: "Evento de Saúde Pública (ESP) que se constitua ameaça à saúde pública", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Surto, epidemia ou evento incomum: transforma qualquer agravo em notificação imediata." },
+  { agr: "Eventos adversos graves ou óbitos pós-vacinação", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Investigar e notificar; não interromper a vacinação sem avaliação." },
+  { agr: "Febre amarela", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Epizootia/morte de primatas não humanos é evento sentinela prioritário." },
+  { agr: "Chikungunya — casos", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Artralgia intensa e prolongada; Aedes." },
+  { agr: "Chikungunya em áreas sem transmissão", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Caso autóctone ou importado em área indene." },
+  { agr: "Óbito com suspeita de Chikungunya", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Morte suspeita é imediata." },
+  { agr: "Febre do Nilo Ocidental e outras arboviroses de importância em saúde pública", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Culex; aves e equídeos; zoonose com potencial neurológico." },
+  { agr: "Febre maculosa e outras riquetsioses", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Doxiciclina imediatamente na suspeita; carrapato-estrela e capivaras." },
+  { agr: "Febre tifoide", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SES e SMS", obs: "Salmonella Typhi; água e alimentos contaminados." },
+  { agr: "Hanseníase", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Avaliação de contactantes; poliquimioterapia (PQT)." },
+  { agr: "Hantavirose", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Aerossóis de urina/fezes de roedores silvestres; não é a ratazana urbana." },
+  { agr: "Hepatites virais", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Hepatites A, B, C, D e E; notificação semanal." },
+  { agr: "Hepatite B em gestante, parturiente ou puérpera e criança exposta ao risco vertical", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Inclusão pela Portaria GM/MS nº 5.201/2024; profilaxia da transmissão vertical." },
+  { agr: "HIV/AIDS", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Infecção pelo HIV ou aids; testagem e vínculo ao cuidado." },
+  { agr: "HIV em gestante, parturiente ou puérpera e criança exposta ao risco vertical", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Profilaxia da transmissão vertical e acompanhamento do recém-nascido." },
+  { agr: "HTLV", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Vírus linfotrópico de células T humanas." },
+  { agr: "HTLV em gestante, parturiente ou puérpera e criança exposta ao risco vertical", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Evitar amamentação quando indicado; acompanhamento." },
+  { agr: "Influenza humana produzida por novo subtipo viral", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "H5, H7 ou novo subtipo; potencial pandêmico." },
+  { agr: "Intoxicação exógena (agrotóxicos, medicamentos, metais, gases)", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Inclui nexo ocupacional; notificação semanal." },
+  { agr: "Leishmaniose tegumentar americana (LTA)", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Vetor flebotomíneo; cão é hospedeiro acidental, não reservatório principal." },
+  { agr: "Leishmaniose visceral (LVC)", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Cão é reservatório urbano; triagem DPP e confirmação ELISA." },
+  { agr: "Leptospirose", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Imediata se óbito ou surto; MAT é o padrão-ouro sorológico." },
+  { agr: "Malária na região amazônica", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Endêmica na Amazônia Legal; gota espessa." },
+  { agr: "Malária na região extra-amazônica", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Caso autóctone ou importado fora da Amazônia; investigar fonte." },
+  { agr: "Monkeypox (mpox)", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Lesões cutâneas e contato próximo; isolamento." },
+  { agr: "Óbito infantil", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Investigação obrigatória; vigilância do óbito." },
+  { agr: "Óbito materno", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Morte de mulher durante gestação, parto ou puerpério." },
+  { agr: "Peste", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Pulga de roedor; forma pneumônica exige isolamento e transmissão por gotículas." },
+  { agr: "Poliomielite por poliovírus selvagem", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Paralisia flácida aguda também é imediata." },
+  { agr: "Raiva humana", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Letalidade próxima de 100%; profilaxia pós-exposição e bloqueio de foco." },
+  { agr: "Síndrome da rubéola congênita", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Catarata, surdez e cardiopatia congênita." },
+  { agr: "Sarampo", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Exantema + febre + tosse/coriza/conjuntivite; bloqueio vacinal." },
+  { agr: "Rubéola", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Doença exantemática; risco na gestação." },
+  { agr: "Sífilis adquirida, congênita e em gestante", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "VDRL e teste treponêmico; penicilina benzatina." },
+  { agr: "Síndrome da paralisia flácida aguda", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Vigilância da poliomielite; investigar poliovírus." },
+  { agr: "Síndrome inflamatória multissistêmica em adultos (SIM-A) associada à covid-19", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Quadro inflamatório sistêmico pós-covid." },
+  { agr: "Síndrome inflamatória multissistêmica pediátrica (SIM-P) associada à covid-19", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Febre, rash, acometimento cardíaco e gastrointestinal." },
+  { agr: "Síndrome respiratória aguda grave (SRAG) associada a coronavírus", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "SARS-CoV, MERS-CoV e SARS-CoV-2; notificação imediata." },
+  { agr: "Síndrome gripal suspeita de covid-19", per: "IMEDIATA (24h)", nivel: "imediata", esf: "MS, SES e SMS", obs: "Notificação imediata conforme vigilância vigente." },
+  { agr: "Tétano acidental", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Ferida contaminada; toxoide + imunoglobulina conforme esquema." },
+  { agr: "Tétano neonatal", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Coto umbilical; mãe não vacinada ou parto inseguro." },
+  { agr: "Toxoplasmose gestacional e congênita", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "IgM/IgG e avidez; evitar oocistos de gato e carne crua." },
+  { agr: "Tuberculose", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Baciloscopia, cultura e TRM-TB; acompanhamento dos contactantes." },
+  { agr: "Varicela — caso grave internado ou óbito", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SES e SMS", obs: "Só a forma grave internada ou o óbito entram como imediata." },
+  { agr: "Violência doméstica e/ou outras violências", per: "SEMANAL", nivel: "semanal", esf: "SMS", obs: "Notificação semanal; não depende de boletim de ocorrência." },
+  { agr: "Violência sexual e tentativa de suicídio", per: "IMEDIATA (24h)", nivel: "imediata", esf: "SMS", obs: "Notificação imediata; acolhimento e profilaxias." }
+];
+
+const ANIMAL_NOTIF_DATA = [
+  // ===== CATEGORIA 1 — ERRADICADAS OU NUNCA REGISTRADAS: SUSPEITA = IMEDIATA =====
+  { doenca: "Brucelose por Brucella melitensis", cat: 1, prazo: "Imediata (suspeita)", esp: "Ovinos e caprinos", obs: "Zoonose grave; leite cru e derivados. Nunca registrada no Brasil." },
+  { doenca: "Febre do Nilo Ocidental", cat: 1, prazo: "Imediata (suspeita)", esp: "Equídeos e aves", obs: "Arbovirose transmitida por Culex; zoonose com potencial neurológico." },
+  { doenca: "Peste suína africana", cat: 1, prazo: "Imediata (suspeita)", esp: "Suínos", obs: "Não é zoonose; altamente contagiosa, letalidade pode chegar a 100%. Sacrifício e embargo." },
+  { doenca: "Peste bovina", cat: 1, prazo: "Imediata (suspeita)", esp: "Bovinos", obs: "Erradicada; diferencial importante de febre aftosa." },
+  { doenca: "Pleuropneumonia contagiosa bovina", cat: 1, prazo: "Imediata (suspeita)", esp: "Bovinos", obs: "Mycoplasma mycoides; pneumonia e pleurite." },
+  { doenca: "Dermatose nodular contagiosa", cat: 1, prazo: "Imediata (suspeita)", esp: "Bovinos", obs: "Nódulos cutâneos; capripoxvírus." },
+  { doenca: "Peste dos pequenos ruminantes (PPR)", cat: 1, prazo: "Imediata (suspeita)", esp: "Ovinos e caprinos", obs: "Febre, estomatite, diarreia e pneumonia." },
+  { doenca: "Varíola ovina e varíola caprina", cat: 1, prazo: "Imediata (suspeita)", esp: "Ovinos e caprinos", obs: "Lesões cutâneas; diferencial de ectima contagioso." },
+  { doenca: "Influenza aviária", cat: 1, prazo: "Imediata (suspeita)", esp: "Aves", obs: "H5 e H7 de alta patogenicidade; zoonose; abate e biossegurança." },
+  { doenca: "Doença de Nipah", cat: 1, prazo: "Imediata (suspeita)", esp: "Suínos", obs: "Zoonose grave; morcegos frugívoros como reservatórios." },
+  { doenca: "Doença vesicular suína", cat: 1, prazo: "Imediata (suspeita)", esp: "Suínos", obs: "Vesículas; diferencial de febre aftosa." },
+  { doenca: "Arterite viral equina", cat: 1, prazo: "Imediata (suspeita)", esp: "Equídeos", obs: "Aborto, vasculite e edema; transmissão respiratória e venérea." },
+  { doenca: "Peste equina", cat: 1, prazo: "Imediata (suspeita)", esp: "Equídeos", obs: "Culicoides; alta letalidade; nunca registrada no Brasil." },
+  { doenca: "Encefalomielite equina venezuelana", cat: 1, prazo: "Imediata (suspeita)", esp: "Equídeos", obs: "Zoonose; mosquitos; risco de surto." },
+  { doenca: "Doença hemorrágica do coelho", cat: 1, prazo: "Imediata (suspeita)", esp: "Coelhos", obs: "Calicivírus; alta mortalidade." },
+  { doenca: "Triquinelose", cat: 1, prazo: "Imediata (suspeita)", esp: "Suínos e silvestres", obs: "Trichinella; zoonose veiculada por carne crua." },
+  { doenca: "Tularemia", cat: 1, prazo: "Imediata (suspeita)", esp: "Múltiplas espécies", obs: "Francisella tularensis; zoonose e agente de bioterrorismo." },
+
+  // ===== CATEGORIA 2 — PRESENTES NO PAÍS, ALTO RISCO: SUSPEITA = IMEDIATA =====
+  { doenca: "Febre aftosa", cat: 2, prazo: "Imediata (suspeita)", esp: "Bovinos, bubalinos, ovinos, caprinos e suínos", obs: "Vesículas na boca, patas e tetos; sacrifício, embargo e PNEFA." },
+  { doenca: "Doença de Newcastle", cat: 2, prazo: "Imediata (suspeita)", esp: "Aves", obs: "APMV-1; sinais respiratórios e neurológicos (torcicolo); abate e PNSA." },
+  { doenca: "Raiva", cat: 2, prazo: "Imediata (suspeita)", esp: "Mamíferos", obs: "Zoonose letal; notificação humana é feita em paralelo (raiva humana = imediata)." },
+  { doenca: "Antraz (carbúnculo hemático)", cat: 2, prazo: "Imediata (suspeita)", esp: "Ruminantes e equídeos", obs: "Bacillus anthracis; NÃO abrir a carcaça (risco de esporulação)." },
+  { doenca: "Estomatite vesicular", cat: 2, prazo: "Imediata (suspeita)", esp: "Bovinos, equídeos e suínos", obs: "Vesículas; diferencial de aftosa; zoonose leve em humanos." },
+  { doenca: "Doença de Aujeszky", cat: 2, prazo: "Imediata (suspeita)", esp: "Suínos", obs: "Herpesvírus; prurido intenso e sinais neurológicos; sacrifício." },
+  { doenca: "Anemia infecciosa equina (AIE)", cat: 2, prazo: "Imediata (suspeita)", esp: "Equídeos", obs: "Incurável; teste de Coggins; eutanásia/sacrifício e controle de insetos." },
+  { doenca: "Mormo", cat: 2, prazo: "Imediata (suspeita)", esp: "Equídeos", obs: "Burkholderia mallei; zoonose; eutanásia dos positivos." },
+  { doenca: "Encefalopatia espongiforme bovina (EEB)", cat: 2, prazo: "Imediata (suspeita)", esp: "Bovinos", obs: "Príon; proibição de farinha de carne e ossos; abate e destruição de SRM." },
+  { doenca: "Scrapie", cat: 2, prazo: "Imediata (suspeita)", esp: "Ovinos e caprinos", obs: "Príon; não há evidência de zoonose; abate do rebanho afetado." },
+  { doenca: "Peste suína clássica", cat: 2, prazo: "Imediata (suspeita)", esp: "Suínos", obs: "Vírus; hemorragias e alta letalidade; sacrifício e embargo." },
+  { doenca: "Língua azul", cat: 2, prazo: "Imediata (suspeita)", esp: "Ruminantes", obs: "Culicoides; edema, cianose e ulcerações." },
+  { doenca: "Encefalomielite equina do leste e do oeste", cat: 2, prazo: "Imediata (suspeita)", esp: "Equídeos", obs: "Zoonoses transmitidas por mosquitos; vacinação e controle vetorial." },
+
+  // ===== CATEGORIA 3 — PRESENTES NO PAÍS: IMEDIATA APÓS CONFIRMAÇÃO =====
+  { doenca: "Brucelose por Brucella abortus", cat: 3, prazo: "Imediata após confirmação", esp: "Bovinos e bubalinos", obs: "PNCEBT; vacinação de bezerras (B19/RB51); abate de positivos." },
+  { doenca: "Tuberculose bovina", cat: 3, prazo: "Imediata após confirmação", esp: "Bovinos e bubalinos", obs: "PNCEBT; teste tuberculínico; abate sanitário e vigilância de contactantes." },
+  { doenca: "Febre Q", cat: 3, prazo: "Imediata após confirmação", esp: "Ruminantes", obs: "Coxiella burnetii; aerossóis no parto e aborto; zoonose ocupacional." },
+  { doenca: "Paratuberculose", cat: 3, prazo: "Imediata após confirmação", esp: "Ruminantes", obs: "Mycobacterium avium subsp. paratuberculosis; diarreia crônica e emagrecimento." },
+  { doenca: "Agalaxia contagiosa", cat: 3, prazo: "Imediata após confirmação", esp: "Ovinos e caprinos", obs: "Mycoplasma agalactiae; mastite, artrite, aborto e ceratoconjuntivite." },
+  { doenca: "Micoplasmose aviária (M. gallisepticum, M. synoviae, M. meleagridis)", cat: 3, prazo: "Imediata após confirmação", esp: "Aves", obs: "PNSA; transmissão vertical; sorologia e abate de plantéis positivos." },
+  { doenca: "Salmonelose aviária (S. gallinarum, S. pullorum, S. enteritidis, S. typhimurium)", cat: 3, prazo: "Imediata após confirmação", esp: "Aves", obs: "PNSA; transmissão vertical; risco de zoonose por ovos e carne." },
+  { doenca: "Clamidiose aviária", cat: 3, prazo: "Imediata após confirmação", esp: "Aves", obs: "Chlamydia psittaci; zoonose (psitacose/orbitose) por aerossóis." },
+  { doenca: "Brucelose por Brucella suis", cat: 3, prazo: "Imediata após confirmação", esp: "Suínos", obs: "Zoonose; contato com animais e produtos contaminados." },
+  { doenca: "Mixomatose", cat: 3, prazo: "Imediata após confirmação", esp: "Coelhos", obs: "Poxvírus; edema palpebral e genital; alta mortalidade." },
+
+  // ===== CATEGORIA 4 — NOTIFICAÇÃO MENSAL DE CASOS CONFIRMADOS =====
+  { doenca: "Botulismo animal", cat: 4, prazo: "Mensal (confirmados)", esp: "Múltiplas espécies", obs: "Clostridium botulinum; toxina em conservas e carcaças; paralisia flácida." },
+  { doenca: "Leptospirose animal", cat: 4, prazo: "Mensal (confirmados)", esp: "Múltiplas espécies", obs: "Zoonose; urina de roedores e água contaminada; vacinação." },
+  { doenca: "Cisticercose suína", cat: 4, prazo: "Mensal (confirmados)", esp: "Suínos", obs: "Taenia solium; inspeção de carcaça; elo da neurocisticercose humana." },
+  { doenca: "Equinococose/hidatidose", cat: 4, prazo: "Mensal (confirmados)", esp: "Múltiplas espécies", obs: "Echinococcus granulosus; cães e ovinos; cisto hidático." },
+  { doenca: "Fasciolose hepática", cat: 4, prazo: "Mensal (confirmados)", esp: "Ruminantes", obs: "Fasciola hepatica; caramujo Lymnaea; plantas aquáticas." },
+  { doenca: "Toxoplasmose animal", cat: 4, prazo: "Mensal (confirmados)", esp: "Múltiplas espécies", obs: "Toxoplasma gondii; gatos eliminam oocistos; risco na gestação." },
+  { doenca: "Leishmaniose animal", cat: 4, prazo: "Mensal (confirmados)", esp: "Cães e silvestres", obs: "Lutzomyia; cão reservatório urbano da LVC; DPP + ELISA." },
+  { doenca: "Tétano", cat: 4, prazo: "Mensal (confirmados)", esp: "Múltiplas espécies", obs: "Clostridium tetani; feridas contaminadas; vacinação e soro." },
+  { doenca: "Listeriose", cat: 4, prazo: "Mensal (confirmados)", esp: "Múltiplas espécies", obs: "Listeria monocytogenes; silagem mal conservada; zoonose alimentar." },
+  { doenca: "Salmonelose intestinal", cat: 4, prazo: "Mensal (confirmados)", esp: "Múltiplas espécies", obs: "Salmonella; zoonose fecal-oral; higiene e cozimento." },
+  { doenca: "Miíase por Cochliomyia hominivorax", cat: 4, prazo: "Mensal (confirmados)", esp: "Múltiplas espécies", obs: "Mosca varejeira; feridas e umbilico de neonatos." },
+  { doenca: "Anaplasmose bovina", cat: 4, prazo: "Mensal (confirmados)", esp: "Bovinos", obs: "Anaplasma marginale; carrapato Rhipicephalus; tristeza parasitária." },
+  { doenca: "Babesiose bovina", cat: 4, prazo: "Mensal (confirmados)", esp: "Bovinos", obs: "Babesia bovis/bigemina; carrapato; hemólise e febre." },
+  { doenca: "Carbúnculo sintomático (manqueira)", cat: 4, prazo: "Mensal (confirmados)", esp: "Bovinos", obs: "Clostridium chauvoei; miosite enfisematosa; vacinação." },
+  { doenca: "Enterotoxemia (Clostridium perfringens)", cat: 4, prazo: "Mensal (confirmados)", esp: "Ruminantes", obs: "Toxina; animais em crescimento; vacinação das matrizes." },
+  { doenca: "Ectima contagioso", cat: 4, prazo: "Mensal (confirmados)", esp: "Ovinos e caprinos", obs: "Parapoxvírus; lesões labiais; zoonose ocupacional." }
 ];
 
 const SUS_ETICA_DATA = [
@@ -3064,10 +3712,407 @@ const QUIZ_QUESTIONS = [
     ],
     ans: 1,
     exp: "Correta: B. A PNVS foi aprovada pela Resolução CNS nº 588/2018 e integra as vigilâncias sanitária, epidemiológica, ambiental e de saúde do trabalhador. Fonte: Resolução CNS nº 588/2018 e Ministério da Saúde."
+  },
+  {
+    cat: "Específicos",
+    topic: "Inspeção de Carcaça",
+    stem: "(Estilo IBAM) Em uma carcaça bovina, o inspetor encontra 10 cistos de Cysticercus bovis, sendo 5 em locais de eleição e 5 no quarto traseiro após incisões no DIF. A destinação correta é:",
+    options: [
+      "A) Liberação imediata para consumo.",
+      "B) Condenação total da carcaça.",
+      "C) Aproveitamento condicional pelo frio a -10°C por 10 dias.",
+      "D) Esterilização pelo calor a 76,6°C por 30 minutos."
+    ],
+    ans: 1,
+    exp: "Correta: B. Infecção intensa por Cysticercus bovis = pelo menos 8 cistos, sendo 4 ou mais em locais de eleição e 4 ou mais no quarto dianteiro/traseiro após DIF; nesse caso, condenação total (RIISPOA, art. 185). Infecções leves/moderadas é que vão para aproveitamento condicional pelo frio (-10°C/10 dias) ou calor. Fonte: Decreto nº 9.013/2017 (RIISPOA)."
+  },
+  {
+    cat: "Específicos",
+    topic: "Inspeção de Carcaça",
+    stem: "(Estilo IBAM) Um bovino reagente positivo no teste de tuberculose é abatido e não apresenta lesões no exame post mortem. Segundo o RIISPOA, a carcaça deve ser:",
+    options: [
+      "A) Condenada totalmente.",
+      "B) Liberada imediatamente para consumo.",
+      "C) Destinada à esterilização pelo calor.",
+      "D) Submetida apenas à salga."
+    ],
+    ans: 2,
+    exp: "Correta: C. O art. 171, §3º, do RIISPOA determina que carcaças de animais reagentes positivos ao teste de tuberculose sejam destinadas à esterilização pelo calor, desde que não se enquadrem nas hipóteses de condenação total. Reagente sem lesão não é condenação automática. Fonte: Decreto nº 9.013/2017 (RIISPOA)."
+  },
+  {
+    cat: "Específicos",
+    topic: "Inspeção de Carcaça",
+    stem: "(Estilo IBAM) Durante a inspeção post mortem, são constatadas lesões indicativas de mormo. A conduta correta é:",
+    options: [
+      "A) Condenar apenas o pulmão e liberar a carcaça.",
+      "B) Interromper o abate, higienizar locais/equipamentos e condenar carcaça, peles, cascos, órgãos e conteúdo que tiveram contato.",
+      "C) Liberar a carcaça após cozimento doméstico.",
+      "D) Condenar somente a cabeça e liberar o restante."
+    ],
+    ans: 1,
+    exp: "Correta: B. O art. 189 do RIISPOA determina interrupção imediata do abate, higienização de locais/equipamentos/utensílios, encaminhamento dos funcionários expostos ao serviço médico e condenação de todas as carcaças, partes, peles, cascos, órgãos e conteúdo que tiveram contato. Fonte: Decreto nº 9.013/2017 (RIISPOA)."
+  },
+  {
+    cat: "Específicos",
+    topic: "Inspeção de Carcaça",
+    stem: "(Estilo IBAM) Um fígado apresenta Fasciola hepatica, mas a carcaça não mostra caquexia nem icterícia. A conduta é:",
+    options: [
+      "A) Condenar a carcaça inteira.",
+      "B) Condenar o fígado e liberar a carcaça.",
+      "C) Liberar o fígado após lavagem.",
+      "D) Destinar tudo à esterilização pelo calor."
+    ],
+    ans: 1,
+    exp: "Correta: B. O art. 152 do RIISPOA determina condenação de carcaça e órgãos de animais parasitados por Fasciola hepatica apenas quando houver caquexia ou icterícia. Sem essas alterações, condena-se o órgão atingido e libera-se a carcaça. Fonte: Decreto nº 9.013/2017 (RIISPOA)."
+  },
+  {
+    cat: "Específicos",
+    topic: "Presunto e Apresuntado",
+    stem: "(Estilo IBAM) A diferença correta entre presunto e apresuntado é:",
+    options: [
+      "A) Presunto é massa de recortes; apresuntado é o pernil inteiro.",
+      "B) Presunto é obtido exclusivamente do pernil suíno; apresuntado é obtido de recortes ou cortes das massas musculares dos membros, transformados em massa.",
+      "C) Ambos são emulsões de carne.",
+      "D) Apresuntado é necessariamente de carne de aves."
+    ],
+    ans: 1,
+    exp: "Correta: B. O RIISPOA define presunto como produto obtido exclusivamente do pernil suíno (art. 301) e apresuntado como produto obtido de recortes ou cortes das massas musculares dos membros anteriores ou posteriores de suínos, transformados em massa (art. 302). Fonte: Decreto nº 9.013/2017 (RIISPOA)."
+  },
+  {
+    cat: "Específicos",
+    topic: "Presunto e Apresuntado",
+    stem: "(Estilo IBAM) Segundo a Portaria SDA/MAPA nº 765/2023, o presunto cozido deve apresentar:",
+    options: [
+      "A) Proteína mínima de 14% e relação umidade/proteína máxima de 5,35.",
+      "B) Proteína mínima de 16%, carboidratos máximo de 2% e relação umidade/proteína máxima de 4,8.",
+      "C) Amido máximo de 2% e carboidratos totais máximo de 5%.",
+      "D) Proteína máxima de 16% e relação umidade/proteína mínima de 4,8."
+    ],
+    ans: 1,
+    exp: "Correta: B. A Portaria SDA/MAPA nº 765/2023 elevou o mínimo de proteína do presunto cozido de 14% para 16%, limitou carboidratos a 2% e reduziu a relação umidade/proteína máxima de 5,35 para 4,8. Amido ≤ 2% e carboidratos ≤ 5% são parâmetros do apresuntado (Portaria 701/2022). Fonte: MAPA."
+  },
+  {
+    cat: "Específicos",
+    topic: "Presunto e Apresuntado",
+    stem: "(Estilo IBAM) O apresuntado, conforme a Portaria SDA/MAPA nº 701/2022, tem como parâmetros:",
+    options: [
+      "A) Amido máximo de 2% e carboidratos totais máximo de 5%.",
+      "B) Amido máximo de 5% e carboidratos totais máximo de 2%.",
+      "C) Proteína mínima de 16% e umidade/proteína máxima de 4,8.",
+      "D) Ausência total de carboidratos."
+    ],
+    ans: 0,
+    exp: "Correta: A. O RTIQ do apresuntado (Portaria SDA/MAPA nº 701/2022) define amido máximo de 2% e carboidratos totais máximo de 5%, entre outros parâmetros físico-químicos. Os valores de 16% de proteína e U/P ≤ 4,8 são do presunto cozido. Fonte: MAPA."
+  },
+  {
+    cat: "Específicos",
+    topic: "Presunto e Apresuntado",
+    stem: "(Estilo IBAM) O produto cárneo obtido de carne suína e toucinho, curado, fermentado, maturado e dessecado é denominado:",
+    options: [
+      "A) Mortadela.",
+      "B) Salsicha.",
+      "C) Salame.",
+      "D) Fiambre."
+    ],
+    ans: 2,
+    exp: "Correta: C. O salame é definido no RIISPOA (art. 304) como produto cárneo obtido de carne suína e toucinho, com adição ou não de carne bovina ou outros ingredientes, condimentado, embutido, curado, fermentado, maturado, defumado ou não, e dessecado. Mortadela e salsicha são emulsões; fiambre é massa de carne. Fonte: Decreto nº 9.013/2017 (RIISPOA)."
+  },
+  {
+    cat: "Específicos",
+    topic: "PNCRC",
+    stem: "(Estilo IBAM) Qual substância é proibida em animais de produção no Brasil, com resíduo zero nos alimentos?",
+    options: [
+      "A) Ivermectina.",
+      "B) Cloranfenicol.",
+      "C) Oxitetraciclina.",
+      "D) Penicilina benzatina."
+    ],
+    ans: 1,
+    exp: "Correta: B. Cloranfenicol, nitrofuranos e clenbuterol são proibidos em animais de produção no Brasil, com política de resíduo zero. Ivermectina, oxitetraciclina e penicilina são permitidas com LMR e respeito à carência. Fonte: PNCRC/MAPA e RDC ANVISA nº 328/2019."
+  },
+  {
+    cat: "Específicos",
+    topic: "PNCRC",
+    stem: "(Estilo IBAM) A presença de resíduo de medicamento veterinário acima do Limite Máximo de Resíduo (LMR) em carne indica:",
+    options: [
+      "A) Que o alimento é sempre seguro para consumo.",
+      "B) Infração sanitária e risco à saúde, geralmente por não respeito ao período de carência.",
+      "C) Que o animal deve receber mais antibiótico.",
+      "D) Que o produto é necessariamente orgânico."
+    ],
+    ans: 1,
+    exp: "Correta: B. O LMR é a concentração máxima admitida no alimento. Resíduo acima do LMR configura infração sanitária e risco à saúde, frequentemente por uso inadequado ou não cumprimento do período de carência entre a última aplicação e o abate/ordenha. Fonte: PNCRC/MAPA."
+  },
+  {
+    cat: "Específicos",
+    topic: "PNCRC",
+    stem: "(Estilo IBAM) A RDC ANVISA nº 722/2022 e a IN nº 160/2022 estabelecem:",
+    options: [
+      "A) Limites máximos de contaminantes inorgânicos (chumbo, cádmio, arsênio, mercúrio e estanho) em alimentos.",
+      "B) O calendário de vacinação de bovinos.",
+      "C) A notificação compulsória da raiva.",
+      "D) As linhas de inspeção de carcaça bovina."
+    ],
+    ans: 0,
+    exp: "Correta: A. A RDC ANVISA nº 722/2022 e a IN nº 160/2022 fixam limites máximos de contaminantes inorgânicos por categoria de alimento. Não confundir com o PNCRC, que é do MAPA e foca produtos de origem animal. Fonte: ANVISA."
+  },
+  {
+    cat: "Específicos",
+    topic: "Febre Aftosa",
+    stem: "(Estilo IBAM) Um equídeo apresenta vesículas na boca, tetos e patas. A principal suspeita é:",
+    options: [
+      "A) Febre aftosa.",
+      "B) Estomatite vesicular.",
+      "C) Doença de Newcastle.",
+      "D) Raiva."
+    ],
+    ans: 1,
+    exp: "Correta: B. A febre aftosa não acomete equídeos; vesículas em equídeos apontam para estomatite vesicular (Vesiculovirus, Rhabdoviridae). A aftosa acomete bovinos, bubalinos, ovinos, caprinos e suínos. Fonte: MAPA/IN nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Newcastle",
+    stem: "(Estilo IBAM) Confirmada a doença de Newcastle em uma granja, a medida sanitária central é:",
+    options: [
+      "A) Apenas vacinação de reforço.",
+      "B) Abate sanitário do plantel, destruição de carcaças, vazio sanitário e desinfecção.",
+      "C) Antibioticoterapia por 7 dias.",
+      "D) Isolamento dos animais por 48 horas."
+    ],
+    ans: 1,
+    exp: "Correta: B. A Newcastle é de notificação imediata e o controle envolve abate sanitário do plantel, destruição de carcaças, vazio sanitário, desinfecção e vigilância de raio, sob coordenação do PNSA. Não há tratamento antibiótico. Fonte: PNSA/MAPA e IN nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Peste Suína",
+    stem: "(Estilo IBAM) Sobre a peste suína clássica (PSC) e a peste suína africana (PSA), é correto afirmar:",
+    options: [
+      "A) A PSC tem vacina disponível; a PSA não tem vacina eficaz.",
+      "B) A PSA tem vacina eficaz; a PSC não tem.",
+      "C) As duas são zoonoses graves.",
+      "D) As duas são de Categoria 4 no MAPA."
+    ],
+    ans: 0,
+    exp: "Correta: A. A PSC (Pestivirus) tem vacina e é MAPA Categoria 2; a PSA (Asfivirus) não tem vacina eficaz, é MAPA Categoria 1 e não é zoonose. As duas exigem notificação imediata e sacrifício. Fonte: IN MAPA nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Estomatite Vesicular",
+    stem: "(Estilo IBAM) A estomatite vesicular é causada por:",
+    options: [
+      "A) Aphthovirus (Picornaviridae).",
+      "B) Vesiculovirus (Rhabdoviridae).",
+      "C) Pestivirus (Flaviviridae).",
+      "D) Asfivirus (Asfarviridae)."
+    ],
+    ans: 1,
+    exp: "Correta: B. A estomatite vesicular é causada por Vesiculovirus, da família Rhabdoviridae. Aphthovirus causa febre aftosa; Pestivirus causa peste suína clássica; Asfivirus causa peste suína africana. Fonte: MAPA/IN nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Encefalomielite",
+    stem: "(Estilo IBAM) As encefalomielites equinas e a febre do Nilo Ocidental são transmitidas por:",
+    options: [
+      "A) Carrapatos.",
+      "B) Mosquitos.",
+      "C) Moscas hematófagas.",
+      "D) Pulgas."
+    ],
+    ans: 1,
+    exp: "Correta: B. As encefalomielites equinas (Alphavirus) e a febre do Nilo Ocidental (Flavivirus) são arboviroses transmitidas por mosquitos (Culex, Aedes), com aves e roedores como reservatórios. Fonte: MAPA e Ministério da Saúde."
+  },
+  {
+    cat: "Específicos",
+    topic: "Scrapie",
+    stem: "(Estilo IBAM) O scrapie é uma encefalopatia espongiforme transmissível que acomete:",
+    options: [
+      "A) Bovinos e é zoonótica.",
+      "B) Ovinos e caprinos e não tem evidência de zoonose.",
+      "C) Suínos e é zoonótica.",
+      "D) Equídeos e é transmitida por carrapatos."
+    ],
+    ans: 1,
+    exp: "Correta: B. O scrapie é uma EET de ovinos e caprinos causada por príon, com prurido intenso e curso crônico; não há evidência de zoonose. A EEB, sim, é zoonótica e acomete bovinos. Fonte: MAPA/IN nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Micoplasmose",
+    stem: "(Estilo IBAM) A micoplasmose aviária, segundo a IN MAPA nº 50/2013, é classificada como:",
+    options: [
+      "A) Categoria 1 — notificação imediata na suspeita.",
+      "B) Categoria 2 — notificação imediata na suspeita.",
+      "C) Categoria 3 — notificação imediata após confirmação.",
+      "D) Categoria 4 — notificação mensal."
+    ],
+    ans: 2,
+    exp: "Correta: C. Micoplasmoses e salmoneloses aviárias são Categoria 3: a notificação é imediata somente após a confirmação. Newcastle e influenza aviária são Categoria 1/2 e exigem notificação imediata já na suspeita. Fonte: IN MAPA nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Agalaxia",
+    stem: "(Estilo IBAM) A agalaxia contagiosa de ovinos e caprinos é causada por:",
+    options: [
+      "A) Corynebacterium pseudotuberculosis.",
+      "B) Mycoplasma agalactiae.",
+      "C) Staphylococcus aureus.",
+      "D) Brucella abortus."
+    ],
+    ans: 1,
+    exp: "Correta: B. A agalaxia contagiosa é causada por Mycoplasma agalactiae e cursa com mastite, queda/cessação da produção de leite, artrite, ceratoconjuntivite e aborto. Corynebacterium pseudotuberculosis causa linfadenite caseosa. Fonte: MAPA/IN nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Tristeza Parasitária",
+    stem: "(Estilo IBAM) Na babesiose bovina, o tratamento de escolha é:",
+    options: [
+      "A) Oxitetraciclina.",
+      "B) Imidocarb.",
+      "C) Penicilina benzatina.",
+      "D) Ivermectina."
+    ],
+    ans: 1,
+    exp: "Correta: B. O imidocarb é o tratamento de escolha para Babesia bovis/bigemina; a oxitetraciclina é usada para Anaplasma marginale. O vetor é o carrapato Rhipicephalus microplus. Fonte: literatura veterinária e MAPA."
+  },
+  {
+    cat: "Específicos",
+    topic: "Clostridioses",
+    stem: "(Estilo IBAM) O carbúnculo sintomático (manqueira) dos bovinos é causado por:",
+    options: [
+      "A) Bacillus anthracis.",
+      "B) Clostridium chauvoei.",
+      "C) Clostridium tetani.",
+      "D) Clostridium botulinum."
+    ],
+    ans: 1,
+    exp: "Correta: B. O carbúnculo sintomático é causado por Clostridium chauvoei e cursa com miosite enfisematosa, crepitação e morte súbita em bovinos jovens. Bacillus anthracis causa carbúnculo hemático/antraz (MAPA Cat. 2); C. tetani causa tétano; C. botulinum causa botulismo. Fonte: MAPA/IN nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Notificação MAPA",
+    stem: "(Estilo IBAM) Segundo a IN MAPA nº 50/2013, a Categoria 1 corresponde a:",
+    options: [
+      "A) Doenças presentes no país, com notificação mensal de casos confirmados.",
+      "B) Doenças erradicadas ou nunca registradas no país, cuja suspeita exige notificação imediata.",
+      "C) Doenças presentes no país, com notificação imediata apenas após confirmação.",
+      "D) Doenças de notificação apenas semanal.",
+    ],
+    ans: 1,
+    exp: "Correta: B. Categoria 1 = doenças erradicadas ou nunca registradas no país; a suspeita é de notificação imediata. Categoria 2 = presentes no país de alto risco, suspeita imediata; Categoria 3 = presentes, imediata após confirmação; Categoria 4 = notificação mensal de casos confirmados. Fonte: IN MAPA nº 50/2013."
+  },
+  {
+    cat: "Específicos",
+    topic: "Notificação humana",
+    stem: "(Estilo IBAM) Na Portaria GM/MS nº 217/2023, a raiva humana e o acidente por animal potencialmente transmissor da raiva são, respectivamente, de notificação:",
+    options: [
+      "A) Semanal e imediata.",
+      "B) Imediata e semanal.",
+      "C) Ambas imediatas.",
+      "D) Ambas semanais."
+    ],
+    ans: 1,
+    exp: "Correta: B. A raiva humana é de notificação imediata (24 horas); o acidente por animal potencialmente transmissor da raiva é de notificação semanal. Atenção: se houver óbito ou surto, o evento transforma-se em notificação imediata. Fonte: Portaria GM/MS nº 217/2023."
+  },
+  {
+    cat: "Específicos",
+    topic: "Notificação humana",
+    stem: "(Estilo IBAM) O botulismo humano, segundo a Portaria GM/MS nº 217/2023, é de notificação:",
+    options: [
+      "A) Semanal.",
+      "B) Imediata (24 horas).",
+      "C) Mensal.",
+      "D) Anual."
+    ],
+    ans: 1,
+    exp: "Correta: B. O botulismo é de notificação imediata (24 horas), assim como cólera, coqueluche, difteria, febre amarela, febre maculosa, hantavirose, peste, poliomielite, sarampo, rubéola, SRAG e varicela grave. Fonte: Portaria GM/MS nº 217/2023."
+  },
+  {
+    cat: "Específicos",
+    topic: "Notificação MAPA",
+    stem: "(Estilo IBAM) A febre aftosa e a peste suína africana são, respectivamente, classificadas no MAPA como:",
+    options: [
+      "A) Categoria 2 e Categoria 1.",
+      "B) Categoria 1 e Categoria 2.",
+      "C) Ambas Categoria 1.",
+      "D) Ambas Categoria 2."
+    ],
+    ans: 0,
+    exp: "Correta: A. A febre aftosa é Categoria 2 (presente no país, alto risco, suspeita = imediata); a peste suína africana é Categoria 1 (nunca registrada/erradicada, suspeita = imediata). As duas exigem sacrifício e embargo. Fonte: IN MAPA nº 50/2013."
   }
 ];
 
+// Tags estruturadas por ficha — usadas pelo filtro rápido da aba "Fichas".
+// Uma ficha pode ter várias tags; o filtro combina com a matéria (AND).
+const FICHA_TAGS = {
+  "ESP-02": ["Zoonose", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 2", "Eutanásia/abate obrigatório"],
+  "ESP-03": ["Zoonose", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 4", "Vetor"],
+  "ESP-04": ["Zoonose", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-05": ["Zoonose", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 4", "Vetor", "Emergente/reemergente"],
+  "ESP-06": ["DTA", "Zoonose", "Notificação compulsória"],
+  "ESP-07": ["Inspeção de POA"],
+  "ESP-08": ["Zoonose"],
+  "ESP-10": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 3", "Eutanásia/abate obrigatório"],
+  "ESP-11": ["Zoonose", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 3", "Eutanásia/abate obrigatório"],
+  "ESP-12": ["Zoonose", "DTA", "Notificação animal (MAPA)", "MAPA Cat. 4", "Inspeção de POA"],
+  "ESP-13": ["Zoonose", "Notificação compulsória", "Vetor", "Emergente/reemergente"],
+  "ESP-14": ["Notificação compulsória", "Vetor", "Emergente/reemergente"],
+  "ESP-15": ["Zoonose", "Notificação compulsória", "Vetor", "Emergente/reemergente"],
+  "ESP-16": ["Zoonose", "Notificação compulsória", "Emergente/reemergente"],
+  "ESP-17": ["Zoonose"],
+  "ESP-18": ["Zoonose", "DTA", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-19": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 3"],
+  "ESP-20": ["Zoonose"],
+  "ESP-21": ["Zoonose", "DTA", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-22": ["Zoonose"],
+  "ESP-23": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 2", "Eutanásia/abate obrigatório", "Emergente/reemergente"],
+  "ESP-24": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 3", "Emergente/reemergente"],
+  "ESP-25": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 2", "Eutanásia/abate obrigatório"],
+  "ESP-26": ["Zoonose", "Notificação compulsória", "Vetor", "DTA"],
+  "ESP-27": ["Zoonose", "Notificação compulsória", "Vetor", "Emergente/reemergente"],
+  "ESP-28": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 2", "Emergente/reemergente"],
+  "ESP-29": ["Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-30": ["Zoonose", "DTA", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-31": ["Notificação compulsória", "Vetor"],
+  "ESP-32": ["Zoonose", "DTA"],
+  "ESP-33": ["Zoonose"],
+  "ESP-34": ["Zoonose"],
+  "ESP-35": ["Zoonose", "Vetor"],
+  "ESP-36": ["Zoonose", "Vetor"],
+  "ESP-37": ["Zoonose", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 1", "Eutanásia/abate obrigatório", "Emergente/reemergente"],
+  "ESP-38": ["DTA"],
+  "ESP-39": ["DTA", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-40": ["DTA", "Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-41": ["DTA", "Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-42": ["DTA", "Zoonose"],
+  "ESP-43": ["DTA", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-44": ["Notificação animal (MAPA)", "MAPA Cat. 2", "Eutanásia/abate obrigatório"],
+  "ESP-45": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 2", "Eutanásia/abate obrigatório"],
+  "ESP-46": ["Notificação animal (MAPA)", "MAPA Cat. 1", "MAPA Cat. 2", "Eutanásia/abate obrigatório"],
+  "ESP-47": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 1", "MAPA Cat. 2", "Eutanásia/abate obrigatório"],
+  "ESP-48": ["Zoonose", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 1", "MAPA Cat. 2", "Vetor", "Emergente/reemergente"],
+  "ESP-49": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 2", "Eutanásia/abate obrigatório", "Emergente/reemergente"],
+  "ESP-50": ["Zoonose", "Notificação animal (MAPA)", "MAPA Cat. 3", "Eutanásia/abate obrigatório"],
+  "ESP-51": ["Notificação animal (MAPA)", "MAPA Cat. 3", "MAPA Cat. 4"],
+  "ESP-52": ["Notificação animal (MAPA)", "MAPA Cat. 4", "Vetor"],
+  "ESP-53": ["DTA", "Notificação compulsória", "Notificação animal (MAPA)", "MAPA Cat. 4"],
+  "ESP-54": ["Inspeção de POA"],
+  "ESP-55": ["Inspeção de POA"],
+  "ESP-56": ["Inspeção de POA"]
+};
+
+function fichaTagClass(tag) {
+  if (tag === "Notificação compulsória") return "tag-notif";
+  if (tag.indexOf("MAPA") === 0) return "tag-mapa";
+  if (tag.indexOf("Eutanásia") === 0) return "tag-eut";
+  if (tag === "Zoonose") return "tag-zoo";
+  if (tag === "DTA") return "tag-dta";
+  if (tag === "Vetor") return "tag-vet";
+  if (tag.indexOf("Emergente") === 0) return "tag-emerg";
+  if (tag === "Inspeção de POA") return "tag-poa";
+  return "";
+}
+
 let currentFichaCat = "ALL";
+let currentFichaTag = "ALL";
 let currentQuizCat = "ALL";
 let flashIndex = 0;
 
@@ -3085,6 +4130,13 @@ function setFichaCat(cat, btn) {
   renderFichas();
 }
 
+function setFichaTag(tag, btn) {
+  currentFichaTag = tag;
+  document.querySelectorAll('#tagPills .tag-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderFichas();
+}
+
 function renderFichas() {
   const query = document.getElementById('fichaSearch').value.toLowerCase().trim();
   const listEl = document.getElementById('fichaList');
@@ -3092,15 +4144,19 @@ function renderFichas() {
 
   const filtered = FICHAS.filter(f => {
     const matchCat = currentFichaCat === 'ALL' || f.cat === currentFichaCat;
-    const textBlob = (f.title + ' ' + f.cat + ' ' + f.conceito.join(' ') + ' ' + f.legislacao.join(' ') + ' ' + f.notaBanca).toLowerCase();
+    const fTags = FICHA_TAGS[f.id] || [];
+    const matchTag = currentFichaTag === 'ALL' || fTags.indexOf(currentFichaTag) !== -1;
+    const textBlob = (f.title + ' ' + f.cat + ' ' + fTags.join(' ') + ' ' + f.conceito.join(' ') + ' ' + f.legislacao.join(' ') + ' ' + f.notaBanca).toLowerCase();
     const matchQuery = !query || textBlob.includes(query);
-    return matchCat && matchQuery;
+    return matchCat && matchTag && matchQuery;
   });
 
   document.getElementById('fichaCount').textContent = `Exibindo ${filtered.length} de ${FICHAS.length} fichas completas de revisão`;
 
   filtered.forEach(f => {
     const prevClass = f.prev.includes('Alta') ? 'badge-alta' : 'badge-media';
+    const fTags = FICHA_TAGS[f.id] || [];
+    const tagHtml = fTags.map(t => `<span class="ficha-tag ${fichaTagClass(t)}">${t}</span>`).join('');
 
     const card = document.createElement('div');
     card.className = 'ficha-card open';
@@ -3111,6 +4167,7 @@ function renderFichas() {
             <span class="badge-cat">${f.cat}</span>
             <span class="${prevClass}">${f.prev} IBAM</span>
           </div>
+          ${tagHtml ? `<div class="ficha-tags">${tagHtml}</div>` : ''}
           <div class="ficha-title">${f.title}</div>
         </div>
         <div class="ficha-chevron">Abrir / Recolher</div>
@@ -3208,11 +4265,23 @@ function renderDiagTables() {
   tbNotif.innerHTML = NOTIF_DATA.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q)).map(r => `
     <tr>
       <td><strong>${r.agr}</strong></td>
-      <td><span class="${r.per.includes('IMEDIATA') ? 'badge-alta' : 'badge-media'}">${r.per}</span></td>
+      <td><span class="notif-badge notif-${r.nivel}">${r.per}</span></td>
       <td>${r.esf}</td>
       <td>${r.obs}</td>
     </tr>
   `).join('');
+
+  const tbAnimalNotif = document.getElementById('tbodyAnimalNotif');
+  if (tbAnimalNotif) {
+    tbAnimalNotif.innerHTML = ANIMAL_NOTIF_DATA.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q)).map(r => `
+      <tr>
+        <td><strong>${r.doenca}</strong></td>
+        <td><span class="cat-badge cat-${r.cat}">Categoria ${r.cat}</span></td>
+        <td>${r.prazo}</td>
+        <td>${r.esp}<br><span style="color:var(--text-muted); font-size:0.84rem;">${r.obs}</span></td>
+      </tr>
+    `).join('');
+  }
 
   const tbSus = document.getElementById('tbodySusEtica');
   tbSus.innerHTML = SUS_ETICA_DATA.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q)).map(r => `
