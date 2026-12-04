@@ -147,22 +147,30 @@
     return unwrap(JSON.parse(xhr.responseText)) || {};
   }
 
-  var pushTimer = null, pushing = false, dirty = false;
+  var pushTimer = null, pushing = false, dirty = false, attempts = 0;
 
-  function schedulePush() {
+  function schedulePush(delay) {
     dirty = true;
     if (pushTimer) clearTimeout(pushTimer);
-    pushTimer = setTimeout(flushPush, CFG.DEBOUNCE_MS);
+    pushTimer = setTimeout(flushPush, delay || CFG.DEBOUNCE_MS);
+  }
+
+  function backoff() {
+    var d = CFG.DEBOUNCE_MS * Math.pow(2, Math.min(attempts, 5));
+    return Math.min(30000, d);
   }
 
   function flushPush() {
-    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    pushTimer = null;
     if (pushing || !dirty) return;
     if (navigator.onLine === false) { dirty = true; return; }
 
     pushing = true;
     dirty = false;
+
     var map = readMap();
+    var payload = {};
+    FIELDS.forEach(function (f) { payload[f] = map[f] || {}; });
 
     fetch(API + CFG.BIN_ID, {
       method: 'PUT',
@@ -170,16 +178,18 @@
         'Content-Type': 'application/json',
         'X-Master-Key': CFG.MASTER_KEY
       },
-      body: JSON.stringify({ missed: map.missed, starred: map.starred })
+      body: JSON.stringify(payload)
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
+      attempts = 0;
       log('progresso enviado');
     }).catch(function (e) {
-      log('falha ao enviar:', e && e.message);
+      attempts++;
       dirty = true;
+      log('falha ao enviar (' + attempts + '):', e && e.message);
     }).then(function () {
       pushing = false;
-      if (dirty) schedulePush();
+      if (dirty) schedulePush(attempts ? backoff() : undefined);
     });
   }
 
