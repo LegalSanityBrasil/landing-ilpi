@@ -15,8 +15,8 @@
 
   /* ======================= CONFIGURACAO ======================= */
   var CFG = {
-    BIN_ID: 'COLE_AQUI_O_BIN_ID',
-    MASTER_KEY: 'COLE_AQUI_A_MASTER_KEY',
+    BIN_ID: '6b120c2575de94618d41d994',
+    MASTER_KEY: '$2a$10$nual06GJo2/ydxjXYcOPjukeCUo.WoGBK/Ti9/evyv4ST8NRIckaa',
     DEBOUNCE_MS: 1500,
     TOMBSTONE_DIAS: 90,
     DEBUG: false
