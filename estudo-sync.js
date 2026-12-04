@@ -39,11 +39,15 @@
 
   if (!window.localStorage) return;
 
-  var originalSetItem = localStorage.setItem;
-  var originalGetItem = localStorage.getItem;
+  // Importante: patchamos Storage.prototype, NAO localStorage.setItem.
+  // Atribuir no objeto Storage grava a funcao como item ("setItem") por
+  // causa do comportamento legado de propriedades nomeadas.
+  var PROTO = Storage.prototype;
+  var nativeSetItem = PROTO.setItem;
+  var nativeGetItem = PROTO.getItem;
 
-  function safeGet(k) { try { return originalGetItem.call(localStorage, k); } catch (e) { return null; } }
-  function safeSet(k, v) { try { originalSetItem.call(localStorage, k, v); } catch (e) {} }
+  function safeGet(k) { try { return nativeGetItem.call(localStorage, k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { nativeSetItem.call(localStorage, k, v); } catch (e) {} }
 
   /* ---------- estado ---------- */
 
@@ -218,7 +222,8 @@
 
   function installHook() {
     var patched = function (key, value) {
-      originalSetItem.call(localStorage, key, value);
+      nativeSetItem.call(this, key, value);
+      if (this !== localStorage) return;              // ignora sessionStorage
       if (FIELDS.indexOf(key) === -1) return;
       try {
         var arr = JSON.parse(value);
@@ -228,15 +233,19 @@
       } catch (e) { log('valor invalido em', key); }
     };
 
-    localStorage.setItem = patched;
-    if (localStorage.setItem !== patched) {
-      try { Storage.prototype.setItem = patched; } catch (e) {}
-    }
+    try { PROTO.setItem = patched; }
+    catch (e) { log('nao foi possivel instalar o gancho:', e && e.message); }
   }
 
   /* ---------- inicializacao ---------- */
 
   (function init() {
+    // limpa residuo da versao anterior (gravava a funcao como item "setItem")
+    try {
+      var junk = nativeGetItem.call(localStorage, 'setItem');
+      if (junk && junk.slice(0, 8) === 'function') localStorage.removeItem('setItem');
+    } catch (e) {}
+
     var localMap = bootstrap(readMap());
     var merged = localMap;
     var remote = null;
