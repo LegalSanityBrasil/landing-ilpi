@@ -31,7 +31,7 @@
 
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="preload" href="favicon.png" as="image">
+<link rel="preload" href="assets/fiscalizacao.webp" as="image" type="image/webp" fetchpriority="high">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,6 +425,57 @@ footer a:hover{color:var(--green);}
   .wa-float{width:50px;height:50px;bottom:16px;right:16px;}
   .wa-float svg{width:23px;height:23px;}
 }
+
+/* ===== Redesign 12/12/2026 ===== */
+.hero-v2{background:radial-gradient(900px 480px at 85% -10%,rgba(46,158,79,.35),transparent 60%),linear-gradient(155deg,#0B1E2E 0%,var(--navy) 45%,var(--navy-soft) 100%);padding:84px 0 76px;}
+.hero-v2 .wrap{grid-template-columns:1.05fr .95fr;gap:56px;}
+.hero-v2 h1{font-size:clamp(34px,4.4vw,54px);line-height:1.08;letter-spacing:-.5px;}
+.hero-v2 h1 em{color:#7ED492;font-style:normal;box-shadow:inset 0 -10px 0 rgba(46,158,79,.35);}
+.hero-v2 .lede{font-size:18px;line-height:1.65;max-width:560px;}
+.hero-v2 .eyebrow{background:rgba(46,158,79,.18);border:1px solid rgba(126,212,146,.45);color:#BDEBCB;}
+.btn-lg{padding:17px 30px;font-size:16.5px;border-radius:14px;}
+.btn-ghost-light{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.55);}
+.btn-ghost-light:hover{background:rgba(255,255,255,.14);border-color:#fff;}
+.btn-ghost-light svg{width:20px;height:20px;}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;}
+.hero-trust span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#DCE8F0;}
+.hero-trust svg{width:17px;height:17px;color:#7ED492;flex:none;}
+.hero-media{position:relative;padding-bottom:64px;}
+.hero-photo{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;}
+.hero-photo figcaption{background:rgba(11,30,46,.92);color:#DCE8F0;font-size:14px;font-weight:600;padding:13px 18px;}
+.hero-kit-card{position:absolute;left:-26px;bottom:0;display:flex;flex-direction:column;gap:3px;background:#fff;color:var(--ink);border-radius:18px;padding:18px 22px;box-shadow:0 24px 48px rgba(0,0,0,.35);text-decoration:none;max-width:340px;border-top:5px solid var(--green);transition:transform .18s ease;}
+.hero-kit-card:hover{transform:translateY(-3px);}
+.hk-flag{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-dark);}
+.hero-kit-card strong{font-family:Sora,sans-serif;font-size:21px;color:var(--navy);}
+.hk-sub{font-size:13.5px;color:var(--ink-soft);}
+.hk-price{font-family:Sora,sans-serif;font-size:26px;font-weight:800;color:var(--green-dark);margin-top:4px;}
+.hk-price small{font-family:Inter,sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+.logo-strip{background:linear-gradient(90deg,var(--green-dark),var(--green));border-bottom:none;padding:26px 0;}
+.logo-strip p{color:#E4F5E9;font-weight:600;}
+.logo-pill{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.4);color:#fff!important;font-weight:700;}
+.logo-pill svg{color:#BDEBCB;}
+section{padding:84px 0;}
+.section-head h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.4px;}
+.doc-card{border-radius:22px;padding:34px 30px;border-top:5px solid var(--line);}
+.doc-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.doc-card.featured{background:linear-gradient(165deg,var(--navy) 0%,var(--navy-soft) 100%);color:#EAF2F8;border:none;border-top:5px solid var(--green);box-shadow:0 26px 52px rgba(15,38,55,.35);}
+.doc-card.featured h3{color:#fff;}
+.doc-card.featured .doc-eyebrow{color:#7ED492;}
+.doc-card.featured .doc-list li{color:#DCE8F0;}
+.doc-card.featured .doc-price strong{color:#7ED492;}
+.doc-card.featured .doc-price span{color:#B9CBD9;}
+.doc-card.featured .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55);}
+.doc-price strong{font-size:34px;}
+@media(max-width:900px){
+  .hero-v2{padding:56px 0 64px;}
+  .hero-v2 .wrap{grid-template-columns:1fr;gap:40px;}
+  .hero-media{padding-bottom:56px;}
+  .hero-kit-card{left:12px;right:12px;max-width:none;}
+  .hero-ctas{display:flex;flex-direction:column;gap:12px;}
+  .hero-ctas .btn{width:100%;}
+  section{padding:60px 0;}
+}
 </style>
 </head>
 <body>
@@ -434,7 +485,7 @@ footer a:hover{color:var(--green);}
 <header>
   <div class="wrap nav">
     <a href="#inicio" class="brand" aria-label="Legal Sanity Brasil - Página inicial">
-      <img src="favicon.png" alt="Logo Legal Sanity Brasil" width="46" height="46">
+      <img decoding="async" src="favicon.png" alt="Logo Legal Sanity Brasil" width="46" height="46">
       <span class="brand-text">Legal Sanity<br><span>Brasil</span></span>
     </a>
     <nav class="links" id="navLinks" aria-label="Navegação principal">
@@ -454,44 +505,33 @@ footer a:hover{color:var(--green);}
 
 <main id="conteudo">
 
-<section class="hero" id="inicio" aria-label="Introdução">
+<section class="hero hero-v2" id="inicio" aria-label="Introdução">
   <div class="wrap">
-    <div>
-      <span class="eyebrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-        Documentos prontos para a Vigilância Sanitária
-      </span>
+    <div class="hero-copy">
+      <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Documentos prontos para a Vigilância Sanitária</span>
       <h1>Manual de Boas Práticas, POP e PGRSS <em>prontos e editáveis</em> para regularizar seu estabelecimento</h1>
       <p class="lede">Evite multas e interdição: receba kits completos de documentos sanitários — Manual de Boas Práticas, Procedimento Operacional Padrão (POP), PGRSS, contratos e planilhas — já prontos para preencher, imprimir e apresentar na fiscalização.</p>
       <div class="hero-ctas">
-        <a href="https://wa.me/5512991632742?text=Ol%C3%A1!%20Quero%20regularizar%20meu%20estabelecimento%20e%20preciso%20dos%20documentos%20da%20Vigil%C3%A2ncia%20Sanit%C3%A1ria." class="btn btn-primary" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.02.09-1.65-.1-.38-.12-.87-.28-1.5-.55-2.63-1.14-4.35-3.8-4.48-3.98-.13-.17-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.52-.32.7-.32h.5c.16 0 .38-.06.59.45.24.58.81 2.01.88 2.16.07.15.11.32.02.5-.09.18-.14.3-.28.46-.14.16-.29.36-.42.48-.14.13-.28.28-.13.55.16.28.7 1.17 1.51 1.9 1.04.94 1.92 1.24 2.19 1.38.28.13.44.11.6-.07.16-.18.7-.82.88-1.1.19-.28.37-.23.62-.14.26.09 1.63.77 1.9.91.28.14.46.21.53.33.07.12.07.71-.17 1.39z"/></svg>
-          Quero regularizar agora
-        </a>
-        <a href="#documentos" class="btn btn-ghost">Ver documentos</a>
+        <a href="/kit-ilpi" class="btn btn-primary btn-lg">Ver o Kit ILPI — R$ 197</a>
+        <a href="https://wa.me/5512991632742?text=Ol%C3%A1!%20Quero%20o%20diagn%C3%B3stico%20gratuito%20da%20documenta%C3%A7%C3%A3o%20do%20meu%20estabelecimento." class="btn btn-ghost-light btn-lg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.02.09-1.65-.1-.38-.12-.87-.28-1.5-.55-2.63-1.14-4.35-3.8-4.48-3.98-.13-.17-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.52-.32.7-.32h.5c.16 0 .38-.06.59.45.24.58.81 2.01.88 2.16.07.15.11.32.02.5-.09.18-.14.3-.28.46-.14.16-.29.36-.42.48-.14.13-.28.28-.13.55.16.28.7 1.17 1.51 1.9 1.04.94 1.92 1.24 2.19 1.38.28.13.44.11.6-.07.16-.18.7-.82.88-1.1.19-.28.37-.23.62-.14.26.09 1.63.77 1.9.91.28.14.46.21.53.33.07.12.07.71-.17 1.39z"/></svg>Diagnóstico gratuito no WhatsApp</a>
       </div>
       <div class="hero-trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Entrega imediata após a compra</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Arquivos editáveis em Word e Excel (.docx e .xlsx)</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Atendimento 100% remoto em todo o Brasil</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Entrega imediata após a compra</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Editável em Word e Excel (.docx e .xlsx)</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Atendimento 100% remoto em todo o Brasil</span>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="doc-mini">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></span>
-        <div><p class="t">Manual de Boas Práticas</p><p class="s">RDC 216/2004 · RDC 502/2021</p></div>
-        <span class="tag">PRONTO</span>
-      </div>
-      <div class="doc-mini">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
-        <div><p class="t">POP — Procedimentos Operacionais</p><p class="s">Passo a passo por tarefa</p></div>
-        <span class="tag">EDITÁVEL</span>
-      </div>
-      <div class="doc-mini">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4-9-4zM3 6v12l9 4 9-4V6M12 10v10"/></svg></span>
-        <div><p class="t">PGRSS</p><p class="s">Resíduos de serviços de saúde</p></div>
-        <span class="tag">RDC 222/2018</span>
-      </div>
+    <div class="hero-media">
+      <figure class="hero-photo">
+        <img src="assets/fiscalizacao.webp" alt="Fiscal sanitário em inspeção sem aviso prévio" width="1080" height="720" fetchpriority="high" decoding="async">
+        <figcaption>A fiscalização não avisa antes de chegar. Sua documentação, pronta antes dela.</figcaption>
+      </figure>
+      <a class="hero-kit-card" href="/kit-ilpi" aria-label="Ver o Kit ILPI por R$ 197">
+        <span class="hk-flag">Destaque · RDC 502/2021</span>
+        <strong>Kit ILPI completo</strong>
+        <span class="hk-sub">80+ documentos editáveis · 16 POPs · PGRSS</span>
+        <span class="hk-price">R$ 197 <small>pagamento único · garantia de 7 dias</small></span>
+      </a>
     </div>
   </div>
 </section>
@@ -513,7 +553,7 @@ footer a:hover{color:var(--green);}
 <section class="alt" id="quem-somos" aria-label="Quem somos">
   <div class="wrap about-grid">
     <div class="about-copy">
-      <span class="kicker"><img src="assets/icon.png" alt="Logo Legal Sanity Brasil" width="22" height="22" style="border-radius:50%;object-fit:cover;">Quem somos</span>
+      <span class="kicker"><img decoding="async" src="assets/icon.png" alt="Logo Legal Sanity Brasil" width="22" height="22" style="border-radius:50%;object-fit:cover;">Quem somos</span>
       <h2>Conformidade sanitária conduzida por quem domina a legislação</h2>
       <p class="lede">A Legal Sanity Brasil une advogados especializados em Direito Sanitário e consultores técnicos com vivência real em processos de Vigilância Sanitária. Regulamentamos, documentamos e defendemos estabelecimentos em todo o Brasil — do primeiro alvará à última vistoria.</p>
       <ul class="about-list">
@@ -534,7 +574,7 @@ footer a:hover{color:var(--green);}
             <textPath href="#circlePath" startOffset="0" textLength="678.6" lengthAdjust="spacingAndGlyphs">LEGAL SANITY BRASIL • CONSULTORIA JURÍDICA E SANITÁRIA • ATUAÇÃO EM TODO O BRASIL • </textPath>
           </text>
         </svg>
-        <div class="seal-center"><img src="assets/icon.png" alt="Selo Legal Sanity Brasil" width="150" height="150"></div>
+        <div class="seal-center"><img decoding="async" src="assets/icon.png" alt="Selo Legal Sanity Brasil" width="150" height="150"></div>
       </div>
     </div>
   </div>
@@ -549,7 +589,7 @@ footer a:hover{color:var(--green);}
       </div>
       <p class="lede">A Vigilância Sanitária pode autuar, multar, interditar e até cassar o alvará em uma única visita. Na maioria dos casos, o problema não é a intenção do empresário — é a ausência de documentação técnica correta, produzida como a legislação exige.</p>
       <div class="risk-photo">
-        <img src="assets/fiscalização.png" alt="Fiscal sanitário em inspeção sem aviso prévio" width="540" height="360" loading="lazy">
+        <img src="assets/fiscalizacao.webp" alt="Fiscal sanitário em inspeção sem aviso prévio" width="1080" height="720" loading="lazy" decoding="async">
         <span class="risk-photo-cap">A fiscalização não avisa antes de chegar</span>
       </div>
     </div>
@@ -874,7 +914,7 @@ footer a:hover{color:var(--green);}
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <img src="favicon.png" alt="Legal Sanity Brasil" width="46" height="46">
+          <img decoding="async" src="favicon.png" alt="Legal Sanity Brasil" width="46" height="46">
         </div>
         <p>Consultoria jurídica e sanitária para estabelecimentos de interesse da Vigilância Sanitária, em todo o Brasil.</p>
       </div>
