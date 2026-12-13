@@ -23,7 +23,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
 .brand{font-weight:800;letter-spacing:.02em}.brand small{display:block;font-weight:500;color:#bfe3e0;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .topbar a{margin-left:auto;color:var(--cream);text-decoration:none;font-weight:700;border:1px solid rgba(247,241,229,.45);padding:9px 16px;border-radius:999px;font-size:14px}
 .hero{position:relative;overflow:hidden;background:var(--petrol);color:var(--cream)}
-.hero-bg{position:absolute;inset:0;background:url('clinica-odonto.jpg') center 30%/cover no-repeat}
+.hero-bg{position:absolute;inset:0;background:url('/odonto/clinica-odonto.jpg') center 30%/cover no-repeat}
 .hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(92deg,rgba(7,48,58,.97) 0%,rgba(7,48,58,.9) 42%,rgba(11,70,83,.45) 72%,rgba(11,70,83,.12) 100%)}
 .hero-in{position:relative;max-width:1180px;margin:auto;padding:74px 22px 84px}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(87,199,194,.16);border:1px solid rgba(87,199,194,.5);color:#c9f2ef;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -91,7 +91,7 @@ footer a{color:var(--aqua)}
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-<img src="logo-legal-med.png" alt="Legal Med">
+<img src="/odonto/logo-legal-med.png" alt="Legal Med">
 <div class="brand">Legal Sanity Brasil<small>Legal Med · Odontologia</small></div>
 <a href="#diagnostico">Fazer diagnóstico inicial</a>
 </div></header>
@@ -150,13 +150,14 @@ footer a{color:var(--aqua)}
 </div>
 
 <footer><div class="wrap">
-<img src="logo-legal-med.png" alt="Legal Med">
+<img src="/odonto/logo-legal-med.png" alt="Legal Med">
 <div><strong style="color:var(--cream)">Legal Sanity Brasil · Legal Med</strong><br>Consultoria jurídica e sanitária · WhatsApp <a href="https://wa.me/5512991632742">(12) 99163-2742</a></div>
 <p class="note">Conteúdo informativo sobre a RDC Anvisa 1.002/2025. O diagnóstico inicial não substitui análise jurídica e técnica do caso concreto nem garante resultado em fiscalização.</p>
 </div></footer>
 
 <script>
 const WHATS="5512991632742";
+const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbzLhW15yGyJ2dLkOJ2RQ9zhMG7AFocg-0RFTKSmUTYv-JZ1uvdZni8_ehDq4melnuPW/exec"; // ver README.md
 const answers={};let current=0;
 const steps=[
 {type:"intro"},
@@ -200,15 +201,31 @@ function render(){
  }else{
   const lines=summaryLines();
   const msg=encodeURIComponent("Olá! Respondi o diagnóstico inicial de odontologia (RDC 1.002/2025) e quero a análise inicial da minha clínica.\n\n"+lines.join("\n")+"\n\nRef: "+classificacao());
-  html=`<div class="step center"><img class="seal" src="logo-legal-med.png" alt="Legal Med">
-  <h3>Obrigado pelas respostas!</h3>
-  <p class="hint">Toque no botão abaixo: suas respostas chegam prontinhas no nosso WhatsApp e <strong>retornamos com a análise inicial</strong> dos pontos de exposição da sua clínica, em horário comercial.</p>
+  html=`<div class="step center"><img class="seal" src="/odonto/logo-legal-med.png" alt="Legal Med">
+  <h3>Seu relatório gratuito está quase pronto!</h3>
+  <p class="hint">Informe seu WhatsApp para receber o <strong>relatório personalizado</strong> com os riscos da sua clínica e o plano de ação. Depois, toque no botão verde para falar com a nossa equipe.</p>
   <div class="summary">${lines.join("\n")}</div>
-  <label class="consent"><input type="checkbox" id="consent"><span>Autorizo a Legal Sanity Brasil a usar minhas respostas apenas para a análise inicial e para entrar em contato comigo pelo WhatsApp, com sigilo profissional.</span></label>
+  <input type="tel" id="whatslead" placeholder="Seu WhatsApp com DDD — ex.: (19) 99999-9999" autocomplete="tel" style="width:100%;padding:14px;border-radius:12px;border:1px solid #cbd5d1;font-size:16px;margin-bottom:14px;box-sizing:border-box">
+  <label class="consent"><input type="checkbox" id="consent"><span>Autorizo a Legal Sanity Brasil a usar minhas respostas para gerar o relatório, fazer a análise inicial e entrar em contato comigo pelo WhatsApp, com sigilo profissional.</span></label>
+  <button class="btn" id="gerarbtn" onclick="gerarRelatorio()">Gerar meu relatório gratuito</button>
+  <p class="hint" id="statusrelatorio" style="min-height:20px"></p>
   <a class="btn whats" href="https://wa.me/${WHATS}?text=${msg}" target="_blank" rel="noopener" onclick="return checkConsent()">Enviar minhas respostas pelo WhatsApp</a>
   <button class="back" onclick="back()">← Revisar respostas</button></div>`;
  }
  card.innerHTML=html;
+}
+
+function gerarRelatorio(){
+ if(!checkConsent())return;
+ const campo=document.getElementById("whatslead");
+ const whats=(campo.value||"").replace(/\D/g,"");
+ if(whats.length<10){campo.style.borderColor="#c0392b";campo.focus();return;}
+ const btn=document.getElementById("gerarbtn"),status=document.getElementById("statusrelatorio");
+ btn.disabled=true;btn.textContent="Gerando seu relatório...";
+ const payload=Object.assign({},answers,{whatsapp:whats,ref:classificacao(),origem:"diagnostico-odonto"});
+ fetch(APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+  .then(()=>{status.innerHTML="<strong>Relatório sendo gerado!</strong> Você recebe o PDF no seu WhatsApp em instantes. Para agilizar, toque no botão verde abaixo e fale com a nossa equipe.";btn.textContent="Relatório solicitado ✓";})
+  .catch(()=>{status.textContent="Não conseguimos gerar agora. Toque no botão verde abaixo que enviamos manualmente.";btn.disabled=false;btn.textContent="Tentar novamente";});
 }
 function classificacao(){
  const a=answers;
