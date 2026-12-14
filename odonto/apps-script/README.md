@@ -13,7 +13,20 @@ Página de diagnóstico gratuito + backend em Google Apps Script para gerar rela
 
 ### Modo local (padrão)
 
-A página calcula o score no navegador, mostra o nível de risco e as prioridades, e envia o diagnóstico completo por e-mail para a equipe (FormSubmit, gratuito, sem cadastro) — já formatado para repassar ao lead. A primeira submissão gera um e-mail de confirmação para o dono do endereço; basta clicar no link uma vez.
+A página calcula o score no navegador, mostra o nível de risco e as prioridades, e avisa a equipe por e-mail com o diagnóstico completo já formatado — pronto para revisar e repassar ao lead.
+
+O aviso sai pelo **Web3Forms** (gratuito, 250 envios/mês, sem cadastro). Para ativar:
+
+1. Acesse [web3forms.com](https://web3forms.com).
+2. Informe `contato@legalsanitybrasil.com.br` e peça a chave.
+3. Copie a chave que chega no e-mail.
+4. No fim de `../diagnostico-odonto.html`, preencha:
+
+   ```js
+   var CHAVE_WEB3FORMS = 'sua-chave-aqui';
+   ```
+
+Sem a chave, a página continua funcionando: mostra o resultado e o botão do WhatsApp já leva para a equipe o score, o nível e as 5 prioridades.
 
 Quando mudar pesos, opções ou recomendações no `Code.gs`, rode:
 
@@ -88,7 +101,7 @@ https://script.google.com/macros/s/AKfycb.../exec
 
 ## 4. Conectar o formulário (opcional)
 
-**A página já funciona sem este backend.** Ela calcula o score no navegador, mostra o resultado e envia um e-mail para `contato@legalsanitybrasil.com.br` com o diagnóstico pronto para repassar ao lead (via FormSubmit, gratuito).
+**A página já funciona sem este backend.** Ela calcula o score no navegador, mostra o resultado e avisa a equipe por e-mail (`CHAVE_WEB3FORMS`, gratuita e sem cadastro — veja o bloco de configuração no fim de `../diagnostico-odonto.html`).
 
 Para ativar também o relatório em PDF, a planilha de leads e o histórico no Drive:
 
@@ -96,13 +109,13 @@ Para ativar também o relatório em PDF, a planilha de leads e o histórico no D
 2. Abra `../diagnostico-odonto.html` e procure a linha:
 
    ```js
-   var BACKEND_URL = '';
+   var URL_BACKEND = '';
    ```
 
 3. Cole a URL entre as aspas:
 
    ```js
-   var BACKEND_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
+   var URL_BACKEND = 'https://script.google.com/macros/s/AKfycb.../exec';
    ```
 
 4. Pronto: a partir daí o formulário envia para o Apps Script em vez do e-mail simples.

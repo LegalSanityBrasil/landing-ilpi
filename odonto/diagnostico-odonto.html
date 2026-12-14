@@ -226,10 +226,9 @@
     </div>
 
     <!--
-      O diagnóstico é calculado na própria página e enviado por e-mail para a
-      equipe (FormSubmit, gratuito) já formatado, pronto para repassar ao lead.
-      O backend próprio (odonto/apps-script/Code.gs) fica para quando quisermos
-      gerar PDF, planilha e histórico — veja o README daquela pasta.
+      O diagnóstico é calculado aqui mesmo, na página. Cada envio manda um
+      e-mail para a equipe já formatado, pronto para repassar ao lead.
+      Veja as variáveis CHAVE_WEB3FORMS e URL_BACKEND no fim deste arquivo.
     -->
     <form id="diagForm" novalidate>
       <input type="hidden" name="origem" id="origem" value="direto">
@@ -739,15 +738,22 @@
 
   var TOTAL = 25;
   var WHATS = '5512991632742';
-  // Destino das notificações. FormSubmit: gratuito, sem cadastro — na primeira
-  // vez o dono do e-mail recebe um link de confirmação e clica uma única vez.
-  var EMAIL_EQUIPE = 'contato@legalsanitybrasil.com.br';
-  var URL_ENVIO = 'https://formsubmit.co/ajax/' + EMAIL_EQUIPE;
 
-  // Quando o backend próprio estiver publicado (veja odonto/apps-script/README.md),
-  // cole a URL /exec aqui. Com ela preenchida, o formulário passa a enviar para o
-  // Apps Script — que gera o relatório em PDF, a planilha e os e-mails.
-  var BACKEND_URL = '';
+  // ---------------------------------------------------------------- envio
+  // Duas formas de avisar a equipe. Configure uma (ou as duas):
+  //
+  // 1) CHAVE_WEB3FORMS — grátis, sem cadastro, 250 envios/mês.
+  //    Pegue a chave em https://web3forms.com (leva ~1 minuto: informe o e-mail
+  //    contato@legalsanitybrasil.com.br e copie a chave que chega na caixa).
+  //    Cada diagnóstico chega por e-mail, completo, pronto para repassar.
+  //
+  // 2) URL_BACKEND — Apps Script publicado (odonto/apps-script/README.md).
+  //    Gera também PDF, planilha de leads e histórico no Drive.
+  //
+  // Com as duas preenchidas, o Apps Script tem prioridade.
+  var CHAVE_WEB3FORMS = '';
+  var URL_BACKEND = '';
+  var URL_ENVIO = 'https://api.web3forms.com/submit';
 
   var form = document.getElementById('diagForm');
   var barra = document.getElementById('barraProgresso');
@@ -1026,6 +1032,28 @@
     return 'https://wa.me/' + d;
   }
 
+  // O texto que o lead manda para a equipe já leva o retrato do diagnóstico:
+  // assim a informação chega mesmo se o aviso por e-mail falhar.
+  function mensagemWhatsapp(dados, r, nivel) {
+    var l = [];
+    l.push('Diagnóstico RDC 1.002/2025 — ' + dados.nome + ' (' + dados.cidade + ')');
+    l.push('Score ' + r.score + '/100 · risco ' + nivel.nome + ' · ' + r.falhas.length
+      + (r.falhas.length === 1 ? ' não conformidade' : ' não conformidades')
+      + (r.criticas ? ' (' + r.criticas + (r.criticas === 1 ? ' crítica' : ' críticas') + ')' : ''));
+    if (r.falhas.length) {
+      l.push('');
+      l.push('Prioridades:');
+      r.falhas.slice(0, 5).forEach(function (f, i) {
+        l.push((i + 1) + '. [' + f.prioridade + '] ' + f.titulo + ' (' + f.artigo + ')');
+      });
+      if (r.falhas.length > 5) l.push('... e mais ' + (r.falhas.length - 5) + '.');
+    }
+    l.push('');
+    l.push('Quero receber o relatório completo com as recomendações.');
+    var texto = l.join('\n');
+    return texto.length > 1600 ? texto.slice(0, 1597) + '...' : texto;
+  }
+
   function montarRelatorio(dados, r, nivel) {
     var l = [];
     l.push('DIAGNÓSTICO RDC 1.002/2025 — ' + dados.nome);
@@ -1066,22 +1094,106 @@
   }
 
   // ---------- envio -------------------------------------------------------
+  // Todas as respostas em texto corrido: serve para conferir depois e para
+  // refazer o relatório sem precisar de banco de dados.
+  function respostasTexto() {
+    var l = [];
+    for (var i = 1; i <= TOTAL; i++) {
+      var marcado = form.querySelector('input[name="q' + i + '"]:checked');
+      var q = QD['q' + i];
+      if (!q) continue;
+      var rotulo = '';
+      if (marcado) {
+        var span = marcado.parentNode.querySelector('span');
+        rotulo = span ? span.textContent.trim() : marcado.value;
+      }
+      l.push(i + '. ' + q.t + ' — ' + (rotulo || 'sem resposta'));
+    }
+    return l.join('\n');
+  }
+
+  function copiarTexto(texto) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(texto);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = texto;
+      area.style.position = 'fixed';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); resolve(); } catch (e) { reject(e); }
+      document.body.removeChild(area);
+    });
+  }
+
   function enviarNotificacao(dados, r, nivel, texto) {
     var status = $('resEnvio');
+    var assunto = 'Diagnóstico odonto — ' + dados.nome + ' (' + dados.cidade + ') · ' + r.score + '/100 ' + nivel.nome;
+
+    function falhou() {
+      if (!status) return;
+      status.classList.add('erro-envio');
+      status.innerHTML = 'O envio automático não passou. Toque no WhatsApp abaixo — a mensagem já vai com seu resultado — '
+        + 'ou <button type="button" class="link-corrigir" id="copiarRelatorio">copie o diagnóstico</button> e mande para a nossa equipe.';
+      var botao = $('copiarRelatorio');
+      if (botao) {
+        botao.addEventListener('click', function () {
+          copiarTexto(texto).then(function () {
+            botao.textContent = 'copiado!';
+            setTimeout(function () { botao.textContent = 'copie o diagnóstico'; }, 2500);
+          });
+        });
+      }
+      if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_envio_falhou', { score: r.score });
+    }
+
+    function deuCerto() {
+      if (!status) return;
+      status.classList.remove('erro-envio');
+      status.textContent = 'Cópia enviada para a nossa equipe. Se o WhatsApp acima estiver certo, já conseguimos falar com você.';
+      if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_enviado', { score: r.score, nivel: nivel.nome });
+    }
+
+    // Campo armadilha preenchido = robô. Mostra o resultado, mas não envia.
+    if (valor('honey')) {
+      if (status) status.textContent = 'Diagnóstico gerado.';
+      return;
+    }
+
+    // --- Apps Script (PDF + planilha) -------------------------------------
+    if (URL_BACKEND) {
+      if (status) status.textContent = 'Gerando o relatório completo…';
+      return; // o envio do formulário já foi disparado em submit
+    }
+
+    // --- Web3Forms (e-mail direto para a equipe) --------------------------
+    if (!CHAVE_WEB3FORMS) {
+      if (status) {
+        status.classList.remove('erro-envio');
+        status.innerHTML = 'Diagnóstico gerado. Nosso time recebe uma cópia assim que você tocar no WhatsApp abaixo — '
+          + 'a mensagem já vai com seu resultado.';
+      }
+      return;
+    }
+
     if (status) {
       status.classList.remove('erro-envio');
-      status.textContent = 'Enviando o diagnóstico para a nossa equipe…';
+      status.textContent = 'Enviando uma cópia para a nossa equipe…';
     }
 
     var payload = {
-      _subject: 'Diagnóstico odonto — ' + dados.nome + ' (' + dados.cidade + ') · ' + r.score + '/100 ' + nivel.nome,
-      _template: 'table',
-      _captcha: 'false',
+      access_key: CHAVE_WEB3FORMS,
+      subject: assunto,
+      from_name: 'Diagnóstico odonto · Legal Sanity Brasil',
+      botcheck: false,
+      replyto: dados.email || undefined,
       'Serviço': dados.nome,
       'Cidade': dados.cidade,
       'WhatsApp': dados.whatsapp,
       'Falar no WhatsApp': linkWhatsapp(dados.whatsappDigitos),
-      'E-mail': dados.email || 'não informado',
+      'E-mail do lead': dados.email || 'não informado',
       'Score': r.score + '/100',
       'Nível de risco': nivel.nome,
       'Não conformidades': String(r.falhas.length),
@@ -1094,12 +1206,10 @@
       'Autoavaliação': dados.auto,
       'Origem': dados.origem,
       'Página': dados.pagina,
-      'Diagnóstico pronto para enviar': texto
+      'Diagnóstico pronto para enviar': texto,
+      'Respostas': respostasTexto(),
+      message: texto
     };
-    if (dados.email) payload._replyto = dados.email;
-
-    // Campo armadilha preenchido = robô. Mostra o resultado, mas não envia.
-    if (valor('honey')) return;
 
     fetch(URL_ENVIO, {
       method: 'POST',
@@ -1108,18 +1218,12 @@
     })
       .then(function (resp) { return resp.json(); })
       .then(function (json) {
-        if (!json || (json.success !== 'true' && json.success !== true)) throw new Error('resposta inesperada');
-        if (status) status.textContent = 'Cópia enviada para a nossa equipe. Se o WhatsApp acima estiver certo, já conseguimos falar com você.';
-        if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_enviado', { score: r.score, nivel: nivel.nome });
+        if (!json || json.success !== true) throw new Error(json && json.message ? json.message : 'resposta inesperada');
+        deuCerto();
       })
-      .catch(function () {
-        if (status) {
-          status.textContent = 'Não conseguimos avisar a equipe automaticamente. Toque no botão do WhatsApp abaixo para falar com a gente agora.';
-          status.classList.add('erro-envio');
-        }
-        if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_envio_falhou', { score: r.score });
-      });
+      .catch(falhou);
   }
+
 
   // ---------- tela de resultado -------------------------------------------
   function voltarAoFormulario(focar) {
@@ -1176,9 +1280,7 @@
       if (corrigir) corrigir.addEventListener('click', function () { voltarAoFormulario('whatsapp'); });
     }
 
-    var msg = 'Olá! Fiz o diagnóstico da RDC 1.002/2025' + (dados.nome ? ' (' + dados.nome + ')' : '') +
-      '. Score: ' + r.score + '/100 — risco ' + nivel.nome.toLowerCase() + '. ' +
-      r.falhas.length + ' não conformidade(s), ' + r.criticas + ' crítica(s). Quero receber o relatório completo.';
+    var msg = mensagemWhatsapp(dados, r, nivel);
     $('resWhats').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
 
     form.style.display = 'none';
@@ -1257,8 +1359,8 @@
     limparErro('email');
     if (!validarFormulario()) return;
 
-    if (BACKEND_URL) {
-      form.setAttribute('action', BACKEND_URL);
+    if (URL_BACKEND) {
+      form.setAttribute('action', URL_BACKEND);
       form.setAttribute('method', 'POST');
       form.submit();
       return;
