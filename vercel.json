@@ -30,6 +30,21 @@
       "source": "/kit-ilpi.html",
       "destination": "/ilpi/kit-ilpi",
       "permanent": true
+    },
+    {
+      "source": "/diagnostico-odonto",
+      "destination": "/odonto/diagnostico-odonto",
+      "permanent": true
+    },
+    {
+      "source": "/diagnostico-odonto.html",
+      "destination": "/odonto/diagnostico-odonto",
+      "permanent": true
+    },
+    {
+      "source": "/diagnostico-odo",
+      "destination": "/odonto/diagnostico-odonto",
+      "permanent": true
     }
   ],
   "rewrites": [

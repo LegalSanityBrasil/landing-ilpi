@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#0F2637">
+<title>Diagnóstico Gratuito — RDC 1.002/2025 | Odontologia | Legal Sanity Brasil</title>
+<meta name="description" content="Diagnóstico gratuito de adequação do seu consultório ou clínica odontológica à RDC ANVISA nº 1.002/2025. 25 pontos, score de risco e relatório com plano de ação.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H8BN7ESVS8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H8BN7ESVS8');
+</script>
+<style>
+  :root{
+    --navy:#0F2637;
+    --navy-2:#16324a;
+    --green:#2E9E4F;
+    --green-dark:#1F7A3D;
+    --green-light:#E9F7EE;
+    --gold:#B98526;
+    --gold-light:#FBF3E4;
+    --paper:#F6F8F7;
+    --ink:#213547;
+    --muted:#5b6b7a;
+    --line:#dfe5e8;
+    --red:#B93A2B;
+    --red-light:#FBEDEA;
+    --amber:#A66A12;
+    --amber-light:#FDF4E3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);line-height:1.6;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green-dark)}
+  .pagina{max-width:840px;margin:0 auto;padding:22px 14px 56px}
+  .topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:0 4px}
+  .topo a{font-size:13px;font-weight:600;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .topo a:hover{color:var(--green-dark)}
+  .topo .selo{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark);background:var(--green-light);border-radius:99px;padding:6px 11px;white-space:nowrap}
+  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 50px rgba(15,38,55,.12);border:1px solid rgba(15,38,55,.06)}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,#1a3a52 100%);padding:34px 26px 30px;text-align:center;color:#fff;position:relative}
+  .hero .logo{width:86px;height:86px;border-radius:50%;background:#fff;padding:10px;object-fit:contain;box-shadow:0 8px 26px rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.35);margin-bottom:12px}
+  .hero h1{font-family:'Sora',sans-serif;font-size:clamp(22px,4vw,30px);line-height:1.2;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 span{color:#F2C56B}
+  .hero p{margin:0 auto;max-width:600px;color:rgba(255,255,255,.78);font-size:14px}
+  .hero .meta{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+  .hero .meta span{font-size:11.5px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:6px 11px;color:rgba(255,255,255,.9)}
+  .prazo{background:var(--gold-light);border-bottom:1px solid #eadcc2;padding:14px 26px;display:flex;gap:10px;align-items:flex-start}
+  .prazo .icone{flex-shrink:0;width:22px;height:22px;color:var(--gold);margin-top:1px}
+  .prazo p{margin:0;font-size:13px;color:#5d4a28;line-height:1.5}
+  .prazo strong{color:#3f321a}
+  .intro{padding:24px 26px 8px}
+  .intro h2{font-family:'Sora',sans-serif;font-size:17px;color:var(--navy);margin:0 0 8px;letter-spacing:-.01em}
+  .intro p{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+  .mudancas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 18px}
+  .mudanca{display:flex;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:12.5px;line-height:1.45;color:#3c4c5a}
+  .mudanca b{display:block;color:var(--navy);font-size:12.5px;margin-bottom:1px}
+  .mudanca .num{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .progresso{padding:0 26px 6px}
+  .progresso .rotulo{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+  .progresso .rotulo strong{color:var(--navy)}
+  .barra{height:8px;background:#e9eef0;border-radius:99px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-dark),var(--green));border-radius:99px;transition:width .25s ease}
+  form{padding:8px 26px 0}
+  .bloco{padding:8px 0 4px}
+  .bloco-cabecalho{display:flex;align-items:center;gap:10px;background:var(--navy);border-radius:9px;padding:11px 14px;margin:22px 0 6px}
+  .bloco-cabecalho .n{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .bloco-cabecalho h2{margin:0;color:#fff;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;letter-spacing:.01em}
+  .bloco-sub{font-size:12px;color:var(--muted);margin:0 0 12px;padding:0 2px}
+  .campo{margin-bottom:15px}
+  .campo > label{display:block;font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:6px}
+  .campo .obrig{color:var(--red)}
+  .campo input,.campo select{width:100%;padding:11px 13px;border:1px solid #cfd8dd;border-radius:8px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+  .campo input:focus,.campo select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,158,79,.13)}
+  .campo .dica{font-size:11.5px;color:var(--muted);margin:5px 0 0}
+  .linha2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .pergunta{padding:15px 0 14px;border-bottom:1px solid #eef2f4}
+  .pergunta:last-child{border-bottom:0}
+  .pergunta .titulo{font-size:13.8px;font-weight:600;color:var(--navy);margin:0 0 3px;line-height:1.5}
+  .pergunta .titulo .num{color:var(--gold);font-weight:800;margin-right:2px}
+  .pergunta .artigo{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.02em;color:#7a5a1e;background:var(--gold-light);border-radius:99px;padding:2px 7px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+  .pergunta .ajuda{font-size:11.8px;color:var(--muted);margin:0 0 9px;line-height:1.5}
+  .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .op{display:flex;align-items:center;gap:8px;border:1px solid #cfd8dd;border-radius:8px;padding:9px 11px;cursor:pointer;font-size:12.8px;line-height:1.35;background:#fff;transition:background .12s,border-color .12s,box-shadow .12s;user-select:none}
+  .op:hover{border-color:#9fb1bb;background:#f8fafb}
+  .op input{accent-color:var(--green);margin:0;flex-shrink:0;width:15px;height:15px}
+  .op.desativada{opacity:.45;pointer-events:none;background:#f4f6f7}
+  .op:has(input:checked),.op.selecionado{border-color:var(--navy);background:#EDF3F7;font-weight:600;box-shadow:inset 0 0 0 1px var(--navy)}
+  .cta-final{background:var(--paper);border-top:1px solid var(--line);padding:26px;margin-top:26px;text-align:center}
+  .cta-final h3{font-family:'Sora',sans-serif;font-size:17px;color:var(--navy);margin:0 0 6px}
+  .cta-final p{font-size:12.8px;color:var(--muted);margin:0 auto 14px;max-width:520px}
+  .cta-final .campo{text-align:left;max-width:420px;margin-left:auto;margin-right:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:9px;padding:14px 24px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;line-height:1.2}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn-primario{background:linear-gradient(180deg,#37B25E,var(--green-dark));color:#fff;box-shadow:0 8px 22px rgba(31,122,61,.28);width:100%;max-width:420px}
+  .btn-primario:hover{box-shadow:0 10px 28px rgba(31,122,61,.36)}
+  .btn-primario:disabled{opacity:.72;cursor:wait;transform:none}
+  .btn-whats{background:#25D366;color:#073b1f;box-shadow:0 8px 22px rgba(37,211,102,.25)}
+  .privacidade{font-size:11px;color:#8a99a5;margin:12px auto 0;max-width:480px;line-height:1.5}
+  .aviso{padding:18px 26px 24px;font-size:11px;color:#8a99a5;line-height:1.55;border-top:1px solid #eef2f4;background:#fcfdfd}
+  .rodape{text-align:center;padding:18px 0 0;font-size:11px;color:#8a99a5}
+  .rodape a{color:#8a99a5;text-decoration:none}
+  .overlay{position:fixed;inset:0;background:rgba(15,38,55,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .overlay.ativo{display:flex}
+  .overlay .caixa{background:#fff;border-radius:14px;padding:26px 24px;max-width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .overlay .spinner{width:38px;height:38px;border:4px solid #e6ecef;border-top-color:var(--green);border-radius:50%;margin:0 auto 14px;animation:girar .9s linear infinite}
+  .overlay h4{margin:0 0 6px;font-family:'Sora',sans-serif;font-size:16px;color:var(--navy)}
+  .overlay p{margin:0;font-size:12.5px;color:var(--muted)}
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:12.5px;padding:11px 16px;border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:110;max-width:90vw;text-align:center}
+  .toast.ativo{opacity:1;transform:translateX(-50%) translateY(0)}
+  .resultado{display:none;padding:8px 26px 26px}
+  .resultado.ativo{display:block}
+  .resultado .topo-resultado{display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .resultado .score{flex-shrink:0;width:102px;height:102px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid var(--navy);line-height:1}
+  .resultado .score b{font-family:'Sora',sans-serif;font-size:30px;color:var(--navy);letter-spacing:-.02em}
+  .resultado .score span{font-size:9.5px;font-weight:700;letter-spacing:.07em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+  .resultado .nivel{font-family:'Sora',sans-serif;font-size:19px;margin:0 0 4px;color:var(--navy)}
+  .resultado .resumo{font-size:12.5px;color:var(--muted);margin:0;line-height:1.55}
+  .resultado h3{font-family:'Sora',sans-serif;font-size:15px;color:var(--navy);margin:22px 0 6px}
+  .resultado .item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f4;font-size:12.6px;line-height:1.5}
+  .resultado .item:last-child{border-bottom:0}
+  .resultado .item .pri{flex-shrink:0;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 8px;height:fit-content;white-space:nowrap;margin-top:1px}
+  .pri-critica{background:var(--red-light);color:var(--red)}
+  .pri-alta{background:#FDEEE3;color:#C05621}
+  .pri-media{background:var(--amber-light);color:var(--amber)}
+  .pri-baixa{background:var(--green-light);color:var(--green-dark)}
+  .resultado .item .txt b{display:block;color:var(--navy);font-size:12.8px;margin-bottom:1px}
+  .resultado .item .txt small{display:block;color:#8a99a5;font-size:11px;margin-bottom:3px}
+  .resultado .item .txt p{margin:0;color:var(--muted);font-size:12.2px}
+  .resultado .acoes{text-align:center;margin-top:18px}
+  .resultado .acoes .btn-whats{width:100%;max-width:420px;font-size:14.5px;color:#073b1f}
+  .resultado .refazer{display:inline-block;margin-top:12px;font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;font-family:inherit}
+  @media(max-width:680px){
+    .pagina{padding:12px 8px 40px}
+    .hero{padding:28px 18px 24px}
+    .prazo,.intro,.progresso,form{padding-left:18px;padding-right:18px}
+    .mudancas{grid-template-columns:1fr}
+    .linha2{grid-template-columns:1fr}
+    .opcoes{grid-template-columns:1fr}
+    .op{font-size:13.5px;padding:11px 12px}
+    .cta-final,.aviso,.resultado{padding-left:18px;padding-right:18px}
+    .topo .selo{display:none}
+  }
+  @media(max-width:380px){
+    .hero h1{font-size:21px}
+    .pergunta .titulo{font-size:13.2px}
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <div class="topo">
+    <a href="/" aria-label="Voltar para a Legal Sanity Brasil">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Legal Sanity Brasil
+    </a>
+    <span class="selo">Diagnóstico gratuito</span>
+  </div>
+
+  <div class="card">
+
+    <header class="hero">
+      <img src="assets/logo.png" alt="Legal Sanity Brasil" class="logo">
+      <h1>Seu consultório está pronto para a <span>RDC 1.002/2025</span>?</h1>
+      <p>Diagnóstico gratuito de adequação sanitária para consultórios, clínicas, coworkings e centros cirúrgicos odontológicos.</p>
+      <div class="meta">
+        <span>25 pontos de verificação</span>
+        <span>5 a 8 minutos</span>
+        <span>Plano de ação</span>
+      </div>
+    </header>
+
+    <div class="prazo">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+      <p><strong>O prazo de adequação terminou em 11/12/2026.</strong> Quem já era licenciado tinha 360 dias a partir da publicação da RDC 1.002/2025. Quem não estava regularizado é tratado como <strong>estabelecimento novo</strong> e precisa cumprir a norma na íntegra. A fiscalização pode cobrar os itens a qualquer momento.</p>
+    </div>
+
+    <div class="intro">
+      <h2>O que mudou — e o que este diagnóstico verifica</h2>
+      <p>A RDC 1.002/2025 não é só uma atualização de esterilização. Ela cria classificação por complexidade, exige projeto de arquitetura, formaliza a SDBPF e leva a segurança do paciente para dentro do consultório.</p>
+      <div class="mudancas">
+        <div class="mudanca"><span class="num">1</span><span><b>Classificação e metragem</b>Sem anestesia: 7,5 m²; Classe I: 9 m²; Classe II: 12 m²; coletivo: 9 m² por box; centro cirúrgico: 20 m².</span></div>
+        <div class="mudanca"><span class="num">2</span><span><b>PBA obrigatório</b>Inclusive em reforma, ampliação e mudança de endereço.</span></div>
+        <div class="mudanca"><span class="num">3</span><span><b>Processamento completo</b>Fluxo sujo→limpo, barreira de 50 cm e apenas três estruturas permitidas.</span></div>
+        <div class="mudanca"><span class="num">4</span><span><b>SDBPF e segurança do paciente</b>Documentos assinados, revisão a cada 2 anos e notificação de eventos.</span></div>
+        <div class="mudanca"><span class="num">5</span><span><b>Proibições expressas</b>Estufa para qualquer fim, luz UV, aldeído, imersão de tubete, papel kraft e fita zebrada.</span></div>
+        <div class="mudanca"><span class="num">6</span><span><b>Rastreabilidade e radiologia</b>Lote único por carga, guarda de 5 anos, testes da autoclave e cadastro do raio X.</span></div>
+      </div>
+      <p style="font-size:12px;color:#7b8a96;margin:0">Responda com sinceridade. O relatório aponta o risco real — não o que você gostaria de ouvir.</p>
+    </div>
+
+    <div class="progresso" aria-hidden="true">
+      <div class="rotulo"><span>Seu progresso</span><strong><span id="respondidas">0</span> de 25</strong></div>
+      <div class="barra"><i id="barraProgresso"></i></div>
+    </div>
+
+    <!--
+      Enquanto o Apps Script não estiver publicado (action com SEU_DEPLOY_ID),
+      a página calcula o score localmente e entrega o resultado na hora, com
+      botão para o WhatsApp. Ao colar o ID da implantação em action, o envio
+      passa a gerar o relatório completo em PDF pelo backend.
+      Passo a passo: odonto/apps-script/README.md.
+    -->
+    <form id="diagForm" action="https://script.google.com/macros/s/SEU_DEPLOY_ID/exec" method="POST">
+      <input type="hidden" name="origem" id="origem" value="direto">
+      <input type="hidden" name="pagina" id="pagina" value="">
+      <input type="hidden" name="versao" value="odonto-rdc-1002-v1">
+
+      <div class="bloco">
+        <div class="bloco-cabecalho"><span class="n">1</span><h2>Dados do serviço</h2></div>
+        <p class="bloco-sub">Esses dados aparecem no seu relatório e ajudam a personalizar as recomendações.</p>
+
+        <div class="campo">
+          <label for="nome_servico">Nome do consultório ou clínica <span class="obrig">*</span></label>
+          <input type="text" id="nome_servico" name="nome_servico" required maxlength="120" placeholder="Ex: Clínica Sorriso Odontologia" autocomplete="organization">
+        </div>
+
+        <div class="linha2">
+          <div class="campo">
+            <label for="cidade">Cidade / UF <span class="obrig">*</span></label>
+            <input type="text" id="cidade" name="cidade" required maxlength="80" placeholder="Ex: Ribeirão Preto / SP" autocomplete="address-level2">
+          </div>
+          <div class="campo">
+            <label for="num_consultorios">Número de consultórios</label>
+            <input type="number" id="num_consultorios" name="num_consultorios" min="1" max="99" value="1" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="linha2">
+          <div class="campo">
+            <label for="tipo_servico">Tipo de serviço</label>
+            <select id="tipo_servico" name="tipo_servico">
+              <option value="consultorio_individual">Consultório individual</option>
+              <option value="clinica">Clínica com 2 ou mais consultórios</option>
+              <option value="coletivo">Consultório coletivo / coworking</option>
+              <option value="cco">Centro cirúrgico odontológico</option>
+              <option value="movel">Unidade móvel ou portátil</option>
+            </select>
+            <p class="dica">Laboratório de prótese tem regras próprias no Capítulo VI da RDC. Fale com a equipe para um diagnóstico específico.</p>
+          </div>
+          <div class="campo">
+            <label for="sedacao">Realiza sedação?</label>
+            <select id="sedacao" name="sedacao">
+              <option value="nao">Não realiza</option>
+              <option value="inalatoria">Sedação inalatória (óxido nitroso)</option>
+              <option value="endovenosa">Sedação endovenosa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="licenciado_antes">O serviço já tinha licença sanitária em 16/12/2025?</label>
+          <select id="licenciado_antes" name="licenciado_antes" required>
+            <option value="" selected disabled>Selecione…</option>
+            <option value="sim">Sim, já era licenciado</option>
+            <option value="nao">Não, funcionava sem licença ou não estava regularizado</option>
+            <option value="nao_sei">Não sei informar</option>
+          </select>
+          <p class="dica">Isso define se o seu serviço tem o prazo de 360 dias ou se é tratado como estabelecimento novo (art. 13, parágrafo único).</p>
+        </div>
+
+        <div class="linha2">
+          <div class="campo">
+            <label for="visita_visa">Recebeu visita da Vigilância Sanitária nos últimos 12 meses?</label>
+            <select id="visita_visa" name="visita_visa" required>
+              <option value="" selected disabled>Selecione…</option>
+              <option value="nao_recebi">Não recebi</option>
+              <option value="sim_sem_autuacao">Sim, sem autuação</option>
+              <option value="sim_notificacao">Sim, com notificação ou exigência</option>
+              <option value="sim_multa">Sim, com auto de infração ou multa</option>
+              <option value="prefiro_nao">Prefiro não responder</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="autoavaliacao">Como você avalia a adequação atual?</label>
+            <select id="autoavaliacao" name="autoavaliacao" required>
+              <option value="" selected disabled>Selecione…</option>
+              <option value="adequado">Totalmente adequado</option>
+              <option value="poucas_pendencias">Pequenas pendências</option>
+              <option value="muitas_pendencias">Muitas pendências</option>
+              <option value="nao_sei">Não sei avaliar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="bloco-cabecalho"><span class="n">2</span><h2>Marco regulatório e prazo</h2></div>
+        <p class="bloco-sub">A base legal do funcionamento. Um item faltando aqui contamina todo o resto.</p>
+
+        <div class="pergunta" data-q="q1">
+          <p class="titulo"><span class="num">1.</span> A licença sanitária do serviço está vigente? <span class="artigo">art. 8º</span></p>
+          <p class="ajuda">A licença é emitida para o serviço (estrutura), não para cada profissional. Em coworking, a licença é do espaço compartilhado.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q1" value="sim" required><span>Sim, vigente</span></label>
+            <label class="op"><input type="radio" name="q1" value="renovacao"><span>Em renovação ou vencida com pedido protocolado</span></label>
+            <label class="op"><input type="radio" name="q1" value="nao"><span>Não possui</span></label>
+            <label class="op"><input type="radio" name="q1" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q2">
+          <p class="titulo"><span class="num">2.</span> Há cirurgião-dentista designado como Responsável Técnico (RT) e um RT substituto? <span class="artigo">art. 5º</span></p>
+          <p class="ajuda">Com mais de um dentista, a norma exige RT e substituto formalmente designados. Os dois respondem solidariamente.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q2" value="sim_ambos" required><span>Sim, RT e substituto designados</span></label>
+            <label class="op"><input type="radio" name="q2" value="so_rt"><span>Só o RT, sem substituto</span></label>
+            <label class="op"><input type="radio" name="q2" value="nao"><span>Não há designação formal</span></label>
+            <label class="op"><input type="radio" name="q2" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q3">
+          <p class="titulo"><span class="num">3.</span> O Projeto Básico de Arquitetura (PBA) está aprovado pela Vigilância Sanitária? <span class="artigo">art. 13</span></p>
+          <p class="ajuda">Vale para abertura, reforma, ampliação e mudança de endereço ou de atividade. Quem não era regularizado em 16/12/2025 é considerado estabelecimento novo.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q3" value="sim" required><span>Sim, aprovado</span></label>
+            <label class="op"><input type="radio" name="q3" value="em_analise"><span>Em análise</span></label>
+            <label class="op"><input type="radio" name="q3" value="nao"><span>Não possui</span></label>
+            <label class="op"><input type="radio" name="q3" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q4">
+          <p class="titulo"><span class="num">4.</span> A classificação de complexidade está definida e a sala atende à área mínima? <span class="artigo">arts. 11 e 14</span></p>
+          <p class="ajuda">Sem anestesia: 7,5 m². Classe I: 9 m² e lado mínimo 2,20 m. Classe II: 12 m² e lado mínimo 3,00 m. Coletivo: 9 m² por box e divisórias de 2,0 m.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q4" value="sim" required><span>Sim, classificada e dentro da metragem</span></label>
+            <label class="op"><input type="radio" name="q4" value="parcial"><span>Classificação definida, mas metragem ou layout irregular</span></label>
+            <label class="op"><input type="radio" name="q4" value="nao"><span>Não há classificação ou a sala está fora da metragem</span></label>
+            <label class="op"><input type="radio" name="q4" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="bloco-cabecalho"><span class="n">3</span><h2>Estrutura física</h2></div>
+        <p class="bloco-sub">O que a fiscalização vê antes de abrir a pasta de documentos.</p>
+
+        <div class="pergunta" data-q="q5">
+          <p class="titulo"><span class="num">5.</span> Há lavatório exclusivo para higiene das mãos, com torneira sem contato manual, papel toalha em suporte fechado, sabão líquido e lixeira com pedal? <span class="artigo">art. 14</span></p>
+          <p class="ajuda">O lavatório do consultório serve apenas para as mãos. Ele não pode ser usado em nenhuma etapa do processamento de instrumentais.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q5" value="sim" required><span>Sim, completo</span></label>
+            <label class="op"><input type="radio" name="q5" value="parcial"><span>Parcialmente (falta um item)</span></label>
+            <label class="op"><input type="radio" name="q5" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q5" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q6">
+          <p class="titulo"><span class="num">6.</span> Recepção/espera, sanitário e DML estão separados, com sanitário acessível conforme o número de consultórios? <span class="artigo">arts. 17 a 21</span></p>
+          <p class="ajuda">Classe I isolado pode compartilhar sanitário e DML. Clínica com até 2 consultórios: um sanitário acessível. Com 3 ou mais: sanitários separados para pacientes e funcionários.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q6" value="sim" required><span>Sim, atende</span></label>
+            <label class="op"><input type="radio" name="q6" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q6" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q6" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q7">
+          <p class="titulo"><span class="num">7.</span> Pisos, paredes, teto e bancadas são lisos, impermeáveis e laváveis, com instalações embutidas ou em canaletas? <span class="artigo">art. 22</span></p>
+          <p class="ajuda">Acabamentos porosos, forros danificados e fiação aparente são achados clássicos de vistoria.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q7" value="sim" required><span>Sim, em todas as áreas</span></label>
+            <label class="op"><input type="radio" name="q7" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q7" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q7" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q8">
+          <p class="titulo"><span class="num">8.</span> O compressor é próprio para serviço de saúde, tem filtro regulador e proteção acústica; a ventilação/climatização segue a NBR 7256? <span class="artigo">art. 14</span></p>
+          <p class="ajuda">Compressor dentro do consultório sem proteção acústica e climatização sem respaldo técnico são não conformidades recorrentes.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q8" value="sim" required><span>Sim, atende</span></label>
+            <label class="op"><input type="radio" name="q8" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q8" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q8" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="bloco-cabecalho"><span class="n">4</span><h2>Processamento de instrumentais</h2></div>
+        <p class="bloco-sub">A maior mudança prática da RDC. A norma trata todo o ciclo como processamento de dispositivos médicos.</p>
+
+        <div class="pergunta" data-q="q9">
+          <p class="titulo"><span class="num">9.</span> A estrutura de processamento é uma das três permitidas? <span class="artigo">art. 25</span></p>
+          <p class="ajuda">Bancada setorizada exclusiva com barreira física de 50 cm entre área suja e limpa; sala única de no mínimo 4,80 m²; ou duas salas (recepção/limpeza + preparo/esterilização).</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q9" value="sim" required><span>Sim, uma das três</span></label>
+            <label class="op"><input type="radio" name="q9" value="parcial"><span>Parcialmente (estrutura adaptada)</span></label>
+            <label class="op"><input type="radio" name="q9" value="nao"><span>Não, uso outra estrutura</span></label>
+            <label class="op"><input type="radio" name="q9" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q10">
+          <p class="titulo"><span class="num">10.</span> Quando o processamento é feito na bancada do consultório, ele ocorre fora do horário de atendimento? <span class="artigo">art. 44</span></p>
+          <p class="ajuda">Se a bancada fica dentro da sala de atendimento, o processamento não pode acontecer durante o atendimento do paciente.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q10" value="sim" required><span>Sim, fora do atendimento</span></label>
+            <label class="op"><input type="radio" name="q10" value="nao"><span>Não, processo durante o atendimento</span></label>
+            <label class="op"><input type="radio" name="q10" value="na"><span>Não se aplica (sala exclusiva)</span></label>
+            <label class="op"><input type="radio" name="q10" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q11">
+          <p class="titulo"><span class="num">11.</span> Nenhum item proibido está em uso no processamento? <span class="artigo">arts. 54 a 56, 73, 75 e 84</span></p>
+          <p class="ajuda">São proibidos: estufa (para qualquer finalidade), luz ultravioleta, aldeído/glutaraldeído, imersão de tubete anestésico, papel kraft/papel toalha e fechamento de grau cirúrgico com fita zebrada.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q11" value="nenhum" required><span>Sim, nenhum item proibido</span></label>
+            <label class="op"><input type="radio" name="q11" value="um"><span>Uso um item proibido</span></label>
+            <label class="op"><input type="radio" name="q11" value="dois_ou_mais"><span>Uso dois ou mais</span></label>
+            <label class="op"><input type="radio" name="q11" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q12">
+          <p class="titulo"><span class="num">12.</span> Existe POP de processamento escrito pelo RT, cobrindo pré-limpeza, limpeza, secagem, embalagem, esterilização e armazenamento? <span class="artigo">art. 57</span></p>
+          <p class="ajuda">POP genérico, copiado da internet, não resiste à inspeção. Ele precisa refletir a rotina e a estrutura reais do serviço.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q12" value="sim" required><span>Sim, escrito e implementado</span></label>
+            <label class="op"><input type="radio" name="q12" value="parcial"><span>Existe, mas desatualizado ou incompleto</span></label>
+            <label class="op"><input type="radio" name="q12" value="nao"><span>Não existe</span></label>
+            <label class="op"><input type="radio" name="q12" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q13">
+          <p class="titulo"><span class="num">13.</span> Cada carga da autoclave tem registro com lote único, equipamento, operador, tempo, temperatura, pressão e resultado dos testes, guardado por 5 anos? <span class="artigo">arts. 91 e 92</span></p>
+          <p class="ajuda">Sem registro de carga não há rastreabilidade. A fiscalização pode pedir os últimos 5 anos.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q13" value="sim" required><span>Sim, completo e arquivado</span></label>
+            <label class="op"><input type="radio" name="q13" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q13" value="nao"><span>Não há registro</span></label>
+            <label class="op"><input type="radio" name="q13" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q14">
+          <p class="titulo"><span class="num">14.</span> Os testes da autoclave estão em dia (Bowie &amp; Dick diário com vácuo, biológico semanal, integrador 5/6) e o lote é registrado no prontuário? <span class="artigo">arts. 88 a 92</span></p>
+          <p class="ajuda">O teste biológico é semanal. O Bowie &amp; Dick é no primeiro ciclo do dia, quando a autoclave tem bomba de vácuo. A rastreabilidade liga o pacote ao paciente.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q14" value="sim" required><span>Sim, tudo em dia</span></label>
+            <label class="op"><input type="radio" name="q14" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q14" value="nao"><span>Não realiza ou não registra</span></label>
+            <label class="op"><input type="radio" name="q14" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q15">
+          <p class="titulo"><span class="num">15.</span> A validade do material esterilizado está definida no POP (com validação ou 6 meses) e o armazenamento é exclusivo, seco e protegido? <span class="artigo">arts. 82 e 102</span></p>
+          <p class="ajuda">Embalagem violada, úmida, suja ou danificada volta para o processamento antes do uso, mesmo dentro do prazo.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q15" value="sim" required><span>Sim, definida e armazenada corretamente</span></label>
+            <label class="op"><input type="radio" name="q15" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q15" value="nao"><span>Não há definição ou armazenamento adequado</span></label>
+            <label class="op"><input type="radio" name="q15" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="bloco-cabecalho"><span class="n">5</span><h2>Documentação — SDBPF</h2></div>
+        <p class="bloco-sub">A Série de Documentos de Boas Práticas de Funcionamento substitui a pasta improvisada de manuais.</p>
+
+        <div class="pergunta" data-q="q16">
+          <p class="titulo"><span class="num">16.</span> A SDBPF foi elaborada e implementada pelo RT, com termo de ciência assinado por todos os profissionais? <span class="artigo">arts. 6º e 110</span></p>
+          <p class="ajuda">A SDBPF precisa ser acessível à equipe e à vigilância, adaptada ao serviço, aprovada e assinada pelo responsável legal.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q16" value="sim" required><span>Sim, completa e assinada</span></label>
+            <label class="op"><input type="radio" name="q16" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q16" value="nao"><span>Não existe</span></label>
+            <label class="op"><input type="radio" name="q16" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q17">
+          <p class="titulo"><span class="num">17.</span> A SDBPF está aprovada e assinada pelo responsável legal e é revisada pelo menos a cada 2 anos? <span class="artigo">art. 111</span></p>
+          <p class="ajuda">Documento sem assinatura, sem data de revisão ou desatualizado é tratado como não implementado.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q17" value="sim" required><span>Sim, assinada e revisada</span></label>
+            <label class="op"><input type="radio" name="q17" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q17" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q17" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q18">
+          <p class="titulo"><span class="num">18.</span> A SDBPF contém o conteúdo mínimo exigido? <span class="artigo">art. 113</span></p>
+          <p class="ajuda">PBA, contratos de terceiros, manutenção predial, controle de pragas, monitoramento da água, PGTS, PGRSS, POP de processamento, limpeza/desinfecção, segurança do paciente, higiene das mãos, perfurocortante e urgência/emergência.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q18" value="sim" required><span>Sim, todo o conteúdo mínimo</span></label>
+            <label class="op"><input type="radio" name="q18" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q18" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q18" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q19">
+          <p class="titulo"><span class="num">19.</span> Os eventos adversos são notificados mensalmente no Notivisa até o 15º dia útil e, em caso de óbito ou surto, em até 24 horas? <span class="artigo">art. 120</span></p>
+          <p class="ajuda">Consultório individual: o RT acompanha e notifica. Com dois ou mais consultórios, a responsabilidade é do Núcleo de Segurança do Paciente (NSP).</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q19" value="sim" required><span>Sim, com rotina e registros</span></label>
+            <label class="op"><input type="radio" name="q19" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q19" value="nao"><span>Não notifica</span></label>
+            <label class="op"><input type="radio" name="q19" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="bloco-cabecalho"><span class="n">6</span><h2>Equipe, EPI e emergência</h2></div>
+        <p class="bloco-sub">A norma cobra treinamento documentado e resposta a intercorrências, não só a prática informal.</p>
+
+        <div class="pergunta" data-q="q20">
+          <p class="titulo"><span class="num">20.</span> A equipe recebe treinamento na admissão e periodicamente sobre a SDBPF, com EPI conforme a NR 32? <span class="artigo">arts. 108 e 114</span></p>
+          <p class="ajuda">Treinamento sem registro não comprova implementação. Mantenha lista de presença, conteúdo e data.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q20" value="sim" required><span>Sim, com registros</span></label>
+            <label class="op"><input type="radio" name="q20" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q20" value="nao"><span>Não realiza ou não registra</span></label>
+            <label class="op"><input type="radio" name="q20" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q21">
+          <p class="titulo"><span class="num">21.</span> Existem protocolos de acidente com material biológico e de urgência/emergência, com transferência segura; se há sedação, carro de emergência com DEA e monitor? <span class="artigo">arts. 36, 115 e 116</span></p>
+          <p class="ajuda">Classe I com sedação inalatória, Classe II e centro cirúrgico precisam de monitor multiparâmetros, oxigênio, aspiração, medicamentos de emergência e DEA.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q21" value="sim" required><span>Sim, protocolos e recursos completos</span></label>
+            <label class="op"><input type="radio" name="q21" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q21" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q21" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="bloco-cabecalho"><span class="n">7</span><h2>Radiologia odontológica</h2></div>
+        <p class="bloco-sub">Sem raio X? Marque “não possui” no item 22 e os itens 23 e 24 são preenchidos automaticamente. Itens não aplicáveis saem do cálculo do score.</p>
+
+        <div class="pergunta" data-q="q22">
+          <p class="titulo"><span class="num">22.</span> O equipamento de raio X está cadastrado na Vigilância Sanitária? <span class="artigo">art. 139</span></p>
+          <p class="ajuda">O cadastro é do equipamento, não só da clínica. Sala de imagem com equipamento emissor exige projeto de blindagem conforme a RDC 611/2022.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q22" value="sim" required><span>Sim, cadastrado</span></label>
+            <label class="op"><input type="radio" name="q22" value="em_processo"><span>Em processo de cadastro</span></label>
+            <label class="op"><input type="radio" name="q22" value="nao_possui"><span>Não possui raio X</span></label>
+            <label class="op"><input type="radio" name="q22" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q23">
+          <p class="titulo"><span class="num">23.</span> O levantamento radiométrico está atualizado (a cada 4 anos) e há avental plumbíneo de 0,25 mm Pb com tireoide e gônadas para cada aparelho intraoral? <span class="artigo">arts. 141 e 144</span></p>
+          <p class="ajuda">O levantamento também deve ser renovado quando a sala ou o equipamento mudar.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q23" value="sim" required><span>Sim, tudo em dia</span></label>
+            <label class="op"><input type="radio" name="q23" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q23" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q23" value="na"><span>Não se aplica (não possui raio X)</span></label>
+            <label class="op"><input type="radio" name="q23" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="pergunta" data-q="q24">
+          <p class="titulo"><span class="num">24.</span> Há Programa de Proteção Radiológica com supervisor designado e blindagem aprovada quando exigida? <span class="artigo">arts. 146 a 148</span></p>
+          <p class="ajuda">Consultórios Classe I, Classe II e centros cirúrgicos com apenas raio X intraoral são dispensados do projeto de blindagem, mas não do programa e do levantamento.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q24" value="sim" required><span>Sim, completo</span></label>
+            <label class="op"><input type="radio" name="q24" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q24" value="nao"><span>Não atende</span></label>
+            <label class="op"><input type="radio" name="q24" value="na"><span>Não se aplica (não possui raio X)</span></label>
+            <label class="op"><input type="radio" name="q24" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="bloco-cabecalho"><span class="n">8</span><h2>Gestão de tecnologias</h2></div>
+        <p class="bloco-sub">Equipamento sem manutenção registrada é equipamento sem comprovação de segurança.</p>
+
+        <div class="pergunta" data-q="q25">
+          <p class="titulo"><span class="num">25.</span> Existe Plano de Gestão de Tecnologias (PGTS) e registro de manutenção/calibração dos equipamentos, incluindo a incubadora de indicador biológico com manutenção anual? <span class="artigo">arts. 131 a 136</span></p>
+          <p class="ajuda">O PGTS é responsabilidade do RT. A manutenção da incubadora e dos equipamentos precisa de registro rastreável.</p>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="q25" value="sim" required><span>Sim, plano e registros em dia</span></label>
+            <label class="op"><input type="radio" name="q25" value="parcial"><span>Parcialmente</span></label>
+            <label class="op"><input type="radio" name="q25" value="nao"><span>Não existe</span></label>
+            <label class="op"><input type="radio" name="q25" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-final">
+        <h3>Receba seu relatório gratuito</h3>
+        <p>Informe seu WhatsApp para receber o diagnóstico com score, não conformidades por prioridade, o que mudou na RDC e um plano de ação para os próximos 30, 60 e 90 dias.</p>
+        <div class="campo">
+          <label for="whatsapp">WhatsApp <span class="obrig">*</span></label>
+          <input type="tel" id="whatsapp" name="whatsapp" required maxlength="16" inputmode="tel" placeholder="(12) 99163-2742" autocomplete="tel">
+          <p class="dica">Usamos apenas para enviar o diagnóstico e falar sobre as pendências. Não enviamos spam.</p>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail (opcional)</label>
+          <input type="email" id="email" name="email" maxlength="120" placeholder="voce@clinica.com.br" autocomplete="email">
+          <p class="dica">Se informar, também enviamos uma cópia do relatório por e-mail.</p>
+        </div>
+        <button type="submit" class="btn btn-primario" id="btnEnviar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Gerar meu diagnóstico gratuito
+        </button>
+        <p class="privacidade">Ao enviar, você concorda em ser contatado pela Legal Sanity Brasil sobre este diagnóstico. Seus dados não são compartilhados com terceiros. Você pode solicitar a exclusão a qualquer momento.</p>
+      </div>
+    </form>
+
+    <section class="resultado" id="resultadoLocal" aria-live="polite">
+      <div class="topo-resultado">
+        <div class="score" id="resScore"><b>0</b><span>de 100</span></div>
+        <div style="min-width:200px;flex:1">
+          <p class="nivel" id="resNivel">—</p>
+          <p class="resumo" id="resResumo"></p>
+        </div>
+      </div>
+      <h3>Prioridades para resolver primeiro</h3>
+      <div id="resFalhas"></div>
+      <div class="acoes">
+        <a class="btn btn-whats" id="resWhats" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8-8.2 8z"/></svg>
+          Receber o relatório no WhatsApp
+        </a>
+        <p class="privacidade">O resumo acima é gerado na hora. O relatório completo, com todos os itens, base legal e plano de 30/60/90 dias, você recebe pelo WhatsApp.</p>
+        <button type="button" class="refazer" id="resRefazer">Refazer o diagnóstico</button>
+      </div>
+    </section>
+
+    <div class="aviso">
+      <strong>Natureza deste diagnóstico:</strong> conteúdo orientativo, baseado na RDC ANVISA nº 1.002/2025 e nas normas complementares citadas. Não substitui a análise da Vigilância Sanitária do seu município/estado, nem a responsabilidade técnica do cirurgião-dentista. A Legal Sanity Brasil não é órgão fiscalizador e não presta serviços de vigilância sanitária. Em caso de divergência, prevalece a orientação do órgão sanitário competente.
+    </div>
+
+  </div>
+
+  <div class="rodape">
+    © 2026 Legal Sanity Brasil · <a href="/">legalsanitybrasil.com.br</a> · (12) 99163-2742
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="status" aria-live="polite">
+  <div class="caixa">
+    <div class="spinner"></div>
+    <h4>Gerando seu diagnóstico…</h4>
+    <p>Estamos calculando o score e montando o relatório. Isso leva alguns segundos.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="alert"></div>
+
+<script>
+(function () {
+  /* INICIO QD — gerado por apps-script/sincronizar-score.js a partir do Code.gs */
+  var QD = {
+    q1:{p:3,c:1,a:'art. 8º',t:'Licença sanitária vigente',r:'Protocole a regularização ou a renovação na VISA municipal e mantenha o protocolo disponível na recepção. Se a licença está vencida, não espere a fiscalização.',o:{sim:1,renovacao:0.5,nao:0,nao_sei:0}},
+    q2:{p:3,c:1,a:'art. 5º, §§ 1º e 2º',t:'Responsável Técnico e substituto',r:'Formalize a designação por escrito, com aceite dos profissionais, e mantenha a documentação na SDBPF. Atualize a VISA quando houver troca.',o:{sim_ambos:1,so_rt:0.5,nao:0,nao_sei:0}},
+    q3:{p:3,c:1,a:'art. 13',t:'Projeto Básico de Arquitetura (PBA)',r:'Verifique se o PBA aprovado corresponde à planta atual. Reformas sem projeto aprovado precisam ser regularizadas antes de nova vistoria.',o:{sim:1,em_analise:0.5,nao:0,nao_sei:0}},
+    q4:{p:3,c:1,a:'arts. 11 e 14',t:'Classificação de complexidade e metragem',r:'Meça a sala e confira a classe no PBA. Se a metragem não fecha, avalie reorganização de layout ou mudança de classe com apoio técnico.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q5:{p:2,c:0,a:'art. 14',t:'Lavatório exclusivo para as mãos',r:'Instale torneira sem contato manual, sabão líquido, papel toalha em suporte fechado e lixeira com pedal. Sinalize o uso exclusivo para higiene das mãos.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q6:{p:2,c:0,a:'arts. 17 a 21',t:'Recepção, sanitários, DML e acessibilidade',r:'Revise o layout com a RDC 1.002 e a NBR 9050. Se a clínica tem 3 ou mais consultórios, separe sanitários de pacientes e funcionários.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q7:{p:1,c:0,a:'art. 22',t:'Acabamentos e instalações',r:'Programe a correção de revestimentos, forros e fiação. Priorize áreas de atendimento, processamento e expurgo.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q8:{p:2,c:0,a:'art. 14',t:'Compressor e climatização',r:'Confira o filtro regulador, a proteção acústica e o laudo de climatização conforme a NBR 7256. Guarde o manual e a manutenção.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q9:{p:3,c:1,a:'art. 25',t:'Estrutura de processamento permitida',r:'Escolha uma das três estruturas e ajuste o layout. Consultório coletivo e centro cirúrgico não podem usar bancada setorizada.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q10:{p:3,c:1,a:'art. 44',t:'Processamento durante o atendimento',r:'Defina horários de processamento fora do atendimento ou implante sala exclusiva. Registre a rotina no POP.',o:{sim:1,nao:0,na:null,nao_sei:0}},
+    q11:{p:3,c:1,a:'arts. 54 a 56, 73, 75 e 84',t:'Itens proibidos no processamento',r:'Retire os itens proibidos de uso e substitua por autoclave e insumos regularizados. Atualize o POP e treine a equipe.',o:{nenhum:1,um:0.5,dois_ou_mais:0,nao_sei:0}},
+    q12:{p:2,c:0,a:'art. 57',t:'POP de processamento',r:'Reescreva o POP com o fluxo real do serviço, inclua responsáveis, insumos, tempos e registros. Revise com a equipe.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q13:{p:3,c:1,a:'arts. 91 e 92',t:'Registro de cargas da autoclave',r:'Implante um livro ou planilha de cargas com lote único, parâmetros e operador. Arquive também os testes.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q14:{p:3,c:1,a:'arts. 88 a 92',t:'Testes e rastreabilidade',r:'Coloque o Bowie & Dick no primeiro ciclo do dia, o biológico semanal e o integrador 5/6. Registre o lote no prontuário.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q15:{p:2,c:0,a:'arts. 82 e 102',t:'Validade e armazenamento do esterilizado',r:'Defina a validade no POP (com validação ou 6 meses) e mantenha o material em local exclusivo, seco e protegido.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q16:{p:3,c:1,a:'arts. 6º e 110',t:'SDBPF elaborada e implementada',r:'Monte a SDBPF com o RT, colete a assinatura de ciência de todos e mantenha uma via acessível à equipe e à vigilância.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q17:{p:2,c:0,a:'art. 111',t:'Aprovação e revisão da SDBPF',r:'Inclua página de aprovação, assinatura, data e controle de revisão. Programe revisão a cada 2 anos ou quando houver mudança relevante.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q18:{p:3,c:1,a:'art. 113',t:'Conteúdo mínimo da SDBPF',r:'Use a lista do art. 113 como índice. Complete os blocos faltantes e vincule cada um aos registros correspondentes.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q19:{p:3,c:1,a:'art. 120',t:'Notificação de eventos adversos',r:'Defina quem notifica, crie lembrete mensal até o 15º dia útil e registre os protocolos. Com 2+ consultórios, constitua o NSP.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q20:{p:1,c:0,a:'arts. 108 e 114',t:'Treinamento e EPI',r:'Faça treinamento de admissão e reciclagem periódica, com lista de presença e conteúdo. Forneça EPI conforme a NR 32 e registre a entrega.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q21:{p:3,c:1,a:'arts. 36, 115 e 116',t:'Protocolos de acidente e emergência',r:'Escreva o protocolo, defina fluxo de transferência e, se houver sedação, mantenha carro de emergência com DEA e monitor. Teste os equipamentos.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}},
+    q22:{p:3,c:1,a:'art. 139',t:'Cadastro do equipamento de raio X',r:'Cadastre o equipamento e mantenha o comprovante. Se a sala tem equipamento emissor, verifique a exigência de projeto de blindagem.',o:{sim:1,em_processo:0.5,nao_possui:null,nao_sei:0}},
+    q23:{p:2,c:0,a:'arts. 141 e 144',t:'Levantamento radiométrico e avental plumbíneo',r:'Renove o levantamento a cada 4 anos ou quando houver mudança. Tenha um avental por aparelho intraoral, com tireoide e gônadas.',o:{sim:1,parcial:0.5,nao:0,na:null,nao_sei:0}},
+    q24:{p:2,c:0,a:'arts. 146 a 148',t:'Programa de Proteção Radiológica',r:'Formalize o programa, designe o supervisor e mantenha o projeto de blindagem aprovado quando exigido. Arquivue com o levantamento.',o:{sim:1,parcial:0.5,nao:0,na:null,nao_sei:0}},
+    q25:{p:2,c:0,a:'arts. 131 a 136',t:'PGTS e manutenção de equipamentos',r:'Implante o PGTS, programe manutenções preventivas e guarde os certificados. Inclua a incubadora de indicador biológico.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}}
+  };
+  /* FIM QD */
+  var TOTAL = 25;
+  var WHATS = '5512991632742';
+  var form = document.getElementById('diagForm');
+  var barra = document.getElementById('barraProgresso');
+  var respondidasEl = document.getElementById('respondidas');
+  var overlay = document.getElementById('overlay');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function mostrarToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('ativo');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('ativo'); }, 4200);
+  }
+
+  function contarRespondidas() {
+    var nomes = {};
+    var marcados = form.querySelectorAll('input[type="radio"]:checked');
+    for (var i = 0; i < marcados.length; i++) nomes[marcados[i].name] = true;
+    var n = 0;
+    for (var j = 1; j <= TOTAL; j++) if (nomes['q' + j]) n++;
+    return n;
+  }
+
+  function atualizarProgresso() {
+    var n = contarRespondidas();
+    respondidasEl.textContent = n;
+    barra.style.width = Math.round((n / TOTAL) * 100) + '%';
+  }
+
+  // Sem raio X: itens 23 e 24 viram "não se aplica" e saem do score.
+  function aplicarRadiologia() {
+    var q22 = form.querySelector('input[name="q22"]:checked');
+    var semRaioX = !!q22 && q22.value === 'nao_possui';
+
+    ['q23', 'q24'].forEach(function (nome) {
+      var radios = form.querySelectorAll('input[name="' + nome + '"]');
+      var na = form.querySelector('input[name="' + nome + '"][value="na"]');
+      for (var i = 0; i < radios.length; i++) {
+        var label = radios[i].closest('.op');
+        var bloquear = semRaioX && radios[i].value !== 'na';
+        radios[i].disabled = bloquear;
+        if (label) label.classList.toggle('desativada', bloquear);
+      }
+      if (semRaioX && na && !na.checked) {
+        na.checked = true;
+        var labelNa = na.closest('.op');
+        if (labelNa) labelNa.classList.add('selecionado');
+      }
+      if (!semRaioX && na && na.checked) {
+        na.checked = false;
+        var labelNa2 = na.closest('.op');
+        if (labelNa2) labelNa2.classList.remove('selecionado');
+      }
+    });
+    atualizarProgresso();
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target && e.target.type === 'radio') {
+      var grupo = e.target.closest('.opcoes');
+      if (grupo) {
+        var opcoes = grupo.querySelectorAll('.op');
+        for (var i = 0; i < opcoes.length; i++) opcoes[i].classList.remove('selecionado');
+        var label = e.target.closest('.op');
+        if (label) label.classList.add('selecionado');
+      }
+      if (e.target.name === 'q22') aplicarRadiologia();
+      atualizarProgresso();
+    }
+  });
+
+  // Origem da campanha para o relatório/planilha.
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var partes = [params.get('utm_source'), params.get('utm_medium'), params.get('utm_campaign')].filter(Boolean);
+    document.getElementById('origem').value = partes.length ? partes.join(' / ') : 'direto';
+  } catch (err) {
+    document.getElementById('origem').value = 'direto';
+  }
+  document.getElementById('pagina').value = window.location.href;
+
+  // Máscara simples de WhatsApp brasileiro.
+  var tel = document.getElementById('whatsapp');
+  tel.addEventListener('input', function () {
+    var d = tel.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) {
+      tel.value = d.length ? '(' + d : '';
+    } else if (d.length <= 6) {
+      tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    } else if (d.length <= 10) {
+      tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    } else {
+      tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    }
+  });
+
+  // ---- Resultado local (modo sem backend) -------------------------------
+  // Usado enquanto o Apps Script não está publicado. Mesma régua de score do
+  // Code.gs: peso 3/2/1, "não se aplica" fora do denominador, 3+ críticas = Crítico.
+  function escapar(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function prioridadeLocal(q, valor) {
+    if (q.c && valor === 0) return 'Crítica';
+    if (q.c) return 'Alta';
+    if (valor === 0 && q.p >= 2) return 'Alta';
+    if (valor === 0) return 'Média';
+    return 'Baixa';
+  }
+
+  function nivelLocal(score, criticas) {
+    if (criticas >= 3) return { nome: 'Crítico', cor: '#B93A2B' };
+    if (criticas >= 1) return { nome: 'Alto', cor: '#C05621' };
+    if (score >= 85) return { nome: 'Baixo', cor: '#1F7A3D' };
+    if (score >= 70) return { nome: 'Moderado', cor: '#A66A12' };
+    if (score >= 50) return { nome: 'Alto', cor: '#C05621' };
+    return { nome: 'Crítico', cor: '#B93A2B' };
+  }
+
+  function avaliarLocal() {
+    var pontos = 0, pesoTotal = 0, criticas = 0, avaliados = 0, falhas = [];
+    for (var id in QD) {
+      if (!Object.prototype.hasOwnProperty.call(QD, id)) continue;
+      var q = QD[id];
+      var marcado = form.querySelector('input[name="' + id + '"]:checked');
+      if (!marcado) continue;
+      var valor = q.o[marcado.value];
+      if (valor === undefined || valor === null) continue;
+      avaliados++;
+      pesoTotal += q.p;
+      pontos += q.p * valor;
+      if (valor < 1) {
+        if (q.c) criticas++;
+        var labelEl = marcado.parentNode.querySelector('span');
+        falhas.push({
+          titulo: q.t, artigo: q.a, recomendacao: q.r,
+          peso: q.p, critica: !!q.c,
+          prioridade: prioridadeLocal(q, valor),
+          resposta: labelEl ? labelEl.textContent.trim() : ''
+        });
+      }
+    }
+    falhas.sort(function (a, b) {
+      if (a.critica !== b.critica) return b.critica - a.critica;
+      return b.peso - a.peso;
+    });
+    return {
+      score: pesoTotal > 0 ? Math.round((pontos / pesoTotal) * 100) : 0,
+      criticas: criticas,
+      avaliados: avaliados,
+      falhas: falhas
+    };
+  }
+
+  function classePrioridade(p) {
+    return p === 'Crítica' ? 'pri-critica' : p === 'Alta' ? 'pri-alta' : p === 'Média' ? 'pri-media' : 'pri-baixa';
+  }
+
+  function mostrarResultadoLocal() {
+    var r = avaliarLocal();
+    var nivel = nivelLocal(r.score, r.criticas);
+
+    var scoreEl = document.getElementById('resScore');
+    scoreEl.innerHTML = '<b>' + r.score + '</b><span>de 100</span>';
+    scoreEl.style.borderColor = nivel.cor;
+
+    var nivelEl = document.getElementById('resNivel');
+    nivelEl.textContent = 'Nível de risco: ' + nivel.nome;
+    nivelEl.style.color = nivel.cor;
+
+    var resumo = r.falhas.length + (r.falhas.length === 1 ? ' não conformidade' : ' não conformidades') +
+      ' em ' + r.avaliados + ' itens avaliados';
+    if (r.criticas) resumo += ' · ' + r.criticas + (r.criticas === 1 ? ' item crítico' : ' itens críticos');
+    document.getElementById('resResumo').textContent = resumo + '.';
+
+    var lista = document.getElementById('resFalhas');
+    var top = r.falhas.slice(0, 6);
+    if (!top.length) {
+      lista.innerHTML = '<p class="resumo">Nenhuma não conformidade nas suas respostas. Mantenha os registros atualizados para a próxima vistoria.</p>';
+    } else {
+      lista.innerHTML = top.map(function (f) {
+        return '<div class="item"><span class="pri ' + classePrioridade(f.prioridade) + '">' + escapar(f.prioridade) + '</span>'
+          + '<span class="txt"><b>' + escapar(f.titulo) + '</b><small>' + escapar(f.artigo) + '</small>'
+          + '<p>' + escapar(f.recomendacao) + '</p></span></div>';
+      }).join('');
+    }
+
+    var nome = (document.getElementById('nome_servico') || {}).value || '';
+    var msg = 'Olá! Fiz o diagnóstico da RDC 1.002/2025' + (nome ? ' (' + nome + ')' : '') +
+      '. Score: ' + r.score + '/100 — risco ' + nivel.nome.toLowerCase() + '. ' +
+      r.falhas.length + ' não conformidade(s), ' + r.criticas + ' crítica(s). Quero receber o relatório completo.';
+    document.getElementById('resWhats').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
+
+    form.style.display = 'none';
+    var prog = document.querySelector('.progresso');
+    if (prog) prog.style.display = 'none';
+    var res = document.getElementById('resultadoLocal');
+    res.classList.add('ativo');
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_resultado_local', { score: r.score, nivel: nivel.nome });
+  }
+
+  var refazer = document.getElementById('resRefazer');
+  if (refazer) {
+    refazer.addEventListener('click', function () {
+      document.getElementById('resultadoLocal').classList.remove('ativo');
+      form.style.display = '';
+      var prog = document.querySelector('.progresso');
+      if (prog) prog.style.display = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    var faltando = [];
+    for (var i = 1; i <= TOTAL; i++) {
+      if (!form.querySelector('input[name="q' + i + '"]:checked')) faltando.push(i);
+    }
+    if (faltando.length) {
+      e.preventDefault();
+      var primeiro = form.querySelector('input[name="q' + faltando[0] + '"]');
+      if (primeiro) {
+        primeiro.closest('.pergunta').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { primeiro.focus({ preventScroll: true }); }, 350);
+      }
+      mostrarToast('Faltam ' + faltando.length + ' pergunta(s). A primeira é a número ' + faltando[0] + '.');
+      return;
+    }
+
+    var acao = form.getAttribute('action') || '';
+    if (acao.indexOf('SEU_DEPLOY_ID') !== -1) {
+      e.preventDefault();
+      mostrarResultadoLocal();
+      return;
+    }
+
+    var btn = document.getElementById('btnEnviar');
+    btn.disabled = true;
+    btn.textContent = 'Gerando seu diagnóstico…';
+    overlay.classList.add('ativo');
+  });
+
+  atualizarProgresso();
+})();
+</script>
+</body>
+</html>

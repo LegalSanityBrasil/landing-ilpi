@@ -7,8 +7,31 @@ Site estático em HTML puro (sem build), pronto para GitHub + Vercel.
 /
 ├── index.html
 ├── assets/
-│   ├── icon.png   (usado no cabeçalho, rodapé e no selo — obrigatório)
-│   └── logo.png   (logo completa, mantida como referência/backup)
+│   ├── icon.png          (usado no cabeçalho, rodapé e no selo — obrigatório)
+│   ├── logo.png          (logo completa, mantida como referência/backup)
+│   └── fiscalizacao.webp (foto do hero)
+├── ilpi/
+│   ├── index.html                     (hub de documentação ILPI)
+│   ├── kit-ilpi.html
+│   ├── diagnostico-ilpi.html
+│   ├── manual-de-boas-praticas.html
+│   ├── pop.html
+│   ├── pgrss.html
+│   └── assets/                        (logo e ícone próprios da pasta)
+├── alimentacao/
+│   ├── index.html
+│   └── manual-de-boas-praticas.html
+├── estetica/
+│   ├── index.html
+│   └── pop.html
+├── odonto/
+│   ├── diagnostico.html               (funil curto, com backend já publicado)
+│   ├── diagnostico-odonto.html        (diagnóstico de 25 itens — RDC 1.002/2025)
+│   ├── assets/                        (logo e ícone usados pela página)
+│   └── apps-script/                   (Code.gs + README de implantação)
+├── sitemap.xml
+├── robots.txt
+├── vercel.json
 └── README.md
 ```
 
@@ -33,6 +56,8 @@ Site estático em HTML puro (sem build), pronto para GitHub + Vercel.
 - Link para o Instagram @legalsanitybrasil.
 - Meta tags de SEO (título, descrição, Open Graph) e dado estruturado (JSON-LD) para aparecer melhor em buscas.
 - Site responsivo (celular, tablet, desktop).
+- **Diagnóstico gratuito de odontologia (RDC 1.002/2025)** em `/odonto/diagnostico-odonto`. Enquanto o Apps Script não está publicado, a página calcula o score na hora e entrega o resumo com botão de WhatsApp; ao colar o ID da implantação no `action` do formulário, o envio passa a gerar o relatório completo em PDF. Backend em `odonto/apps-script/` (siga o `README.md` de lá).
+- **Diagnóstico gratuito de ILPI (RDC 502/2021)** em `/ilpi/diagnostico-ilpi`, no mesmo layout do odonto, usando o backend que já está no ar.
 
 ## O que você pode querer trocar depois
 - **Cores**: estão centralizadas no topo do `<style>`, dentro de `:root { ... }`.

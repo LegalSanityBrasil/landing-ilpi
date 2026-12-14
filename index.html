@@ -269,7 +269,7 @@ nav.links a.btn-primary,nav.links a.btn-primary:hover{color:#fff;}
 .cta-strip .btn-primary:hover{background:var(--green);color:#fff;}
 
 /* docs cards (SELLING) */
-.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
 .doc-card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:30px 26px;display:flex;flex-direction:column;gap:12px;position:relative;
@@ -291,6 +291,13 @@ nav.links a.btn-primary,nav.links a.btn-primary:hover{color:#fff;}
 .doc-list li{display:flex;gap:9px;font-size:13.5px;color:var(--ink-soft);align-items:flex-start;}
 .doc-list li svg{width:15px;height:15px;color:var(--green);flex-shrink:0;margin-top:3px;}
 .doc-card .btn{margin-top:8px;width:100%;}
+
+/* faixa de diagnóstico gratuito */
+.diag-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--green-light);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:22px;}
+.diag-strip strong{display:block;color:var(--navy-2);font-family:'Sora',sans-serif;font-size:15px;letter-spacing:-.2px;}
+.diag-strip span{font-size:13.5px;color:var(--ink-soft);}
+.diag-strip-links{display:flex;gap:10px;flex-wrap:wrap;}
+.diag-strip-links .btn{width:auto;font-size:13.5px;padding:11px 18px;}
 
 /* services */
 .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
@@ -615,6 +622,16 @@ section{padding:84px 0;}
       <h2>Kits de documentação sanitária por segmento</h2>
       <p>Manual de Boas Práticas, POPs, PGRSS, contratos, fichas e planilhas — editáveis e prontos para personalizar com os dados do seu negócio.</p>
     </div>
+    <div class="diag-strip">
+      <div>
+        <strong>Não sabe o que falta na sua documentação?</strong>
+        <span>Responda o diagnóstico gratuito e veja as não conformidades prioritárias, com base no artigo de cada exigência.</span>
+      </div>
+      <div class="diag-strip-links">
+        <a href="/ilpi/diagnostico-ilpi" class="btn btn-ghost">ILPI · RDC 502/2021</a>
+        <a href="/odonto/diagnostico-odonto" class="btn btn-primary">Odontologia · RDC 1.002/2025</a>
+      </div>
+    </div>
     <div class="docs-grid">
 
       <div class="doc-card featured">
@@ -668,6 +685,22 @@ section{padding:84px 0;}
         </ul>
         <a href="https://wa.me/5512991632742?text=Ol%C3%A1!%20Quero%20a%20documenta%C3%A7%C3%A3o%20sanit%C3%A1ria%20para%20est%C3%A9tica." class="btn btn-primary" target="_blank" rel="noopener">Solicitar modelo</a>
         <a href="/estetica" class="btn btn-ghost">Documentação para estética</a>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5.5c-1.6-1.9-4.3-2.3-6-1.1-2 1.4-2.2 4.4-1.3 7.6.6 2.1 1 4.6 1.8 6.6.4 1 1.7 1.2 2.3.2l1.6-3a2 2 0 013.2 0l1.6 3c.6 1 1.9.8 2.3-.2.8-2 1.2-4.5 1.8-6.6.9-3.2.7-6.2-1.3-7.6-1.7-1.2-4.4-.8-6 1.1z"/></svg>
+        </div>
+        <p class="doc-eyebrow">RDC nº 1.002/2025 · ANVISA</p>
+        <h3>Odontologia — Diagnóstico gratuito</h3>
+        <p>Consultório, clínica, centro cirúrgico ou laboratório de prótese: 25 itens com base nos artigos da norma, score de risco e prioridades.</p>
+        <ul class="doc-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>25 itens com base nos artigos da norma</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Score de conformidade e nível de risco</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Resultado na hora + relatório pelo WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Gratuito, sem compromisso</li>
+        </ul>
+        <a href="/odonto/diagnostico-odonto" class="btn btn-primary">Fazer o diagnóstico gratuito</a>
       </div>
 
     </div>
