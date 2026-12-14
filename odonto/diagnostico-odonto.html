@@ -120,13 +120,22 @@
   .aviso{padding:18px 26px 24px;font-size:11px;color:#8a99a5;line-height:1.55;border-top:1px solid #eef2f4;background:#fcfdfd}
   .rodape{text-align:center;padding:18px 0 0;font-size:11px;color:#8a99a5}
   .rodape a{color:#8a99a5;text-decoration:none}
-  .overlay{position:fixed;inset:0;background:rgba(15,38,55,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-  .overlay.ativo{display:flex}
-  .overlay .caixa{background:#fff;border-radius:14px;padding:26px 24px;max-width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-  .overlay .spinner{width:38px;height:38px;border:4px solid #e6ecef;border-top-color:var(--green);border-radius:50%;margin:0 auto 14px;animation:girar .9s linear infinite}
-  .overlay h4{margin:0 0 6px;font-family:'Sora',sans-serif;font-size:16px;color:var(--navy)}
-  .overlay p{margin:0;font-size:12.5px;color:var(--muted)}
-  @keyframes girar{to{transform:rotate(360deg)}}
+  .campo .erro{margin:5px 0 0;font-size:11.5px;font-weight:600;color:var(--red)}
+  .campo input.invalido,.campo select.invalido{border-color:var(--red);box-shadow:0 0 0 3px rgba(185,58,43,.12)}
+  .faq{padding:20px 26px 4px;border-top:1px solid #eef2f4;margin-top:6px}
+  .faq h3{font-family:'Sora',sans-serif;font-size:15px;color:var(--navy);margin:0 0 6px}
+  .faq details{border-bottom:1px solid #eef2f4;padding:9px 0}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;font-size:13.2px;font-weight:600;color:var(--navy);list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:'+';display:inline-block;width:16px;color:var(--green-dark);font-weight:800}
+  .faq details[open] summary::before{content:'–'}
+  .faq p{font-size:12.8px;color:var(--muted);margin:7px 0 2px;line-height:1.55}
+  .resultado .confirmacao{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .resultado .confirmacao strong{color:var(--navy)}
+  .link-corrigir{background:none;border:0;padding:0;font:inherit;color:var(--green-dark);text-decoration:underline;cursor:pointer}
+  .status-envio{font-size:11.5px;color:var(--green-dark);margin:10px auto 0;max-width:460px;line-height:1.5;min-height:16px}
+  .status-envio.erro-envio{color:var(--red)}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:12.5px;padding:11px 16px;border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:110;max-width:90vw;text-align:center}
   .toast.ativo{opacity:1;transform:translateX(-50%) translateY(0)}
   .resultado{display:none;padding:8px 26px 26px}
@@ -159,7 +168,7 @@
     .linha2{grid-template-columns:1fr}
     .opcoes{grid-template-columns:1fr}
     .op{font-size:13.5px;padding:11px 12px}
-    .cta-final,.aviso,.resultado{padding-left:18px;padding-right:18px}
+    .cta-final,.aviso,.resultado,.faq{padding-left:18px;padding-right:18px}
     .topo .selo{display:none}
   }
   @media(max-width:380px){
@@ -217,16 +226,16 @@
     </div>
 
     <!--
-      Enquanto o Apps Script não estiver publicado (action com SEU_DEPLOY_ID),
-      a página calcula o score localmente e entrega o resultado na hora, com
-      botão para o WhatsApp. Ao colar o ID da implantação em action, o envio
-      passa a gerar o relatório completo em PDF pelo backend.
-      Passo a passo: odonto/apps-script/README.md.
+      O diagnóstico é calculado na própria página e enviado por e-mail para a
+      equipe (FormSubmit, gratuito) já formatado, pronto para repassar ao lead.
+      O backend próprio (odonto/apps-script/Code.gs) fica para quando quisermos
+      gerar PDF, planilha e histórico — veja o README daquela pasta.
     -->
-    <form id="diagForm" action="https://script.google.com/macros/s/SEU_DEPLOY_ID/exec" method="POST">
+    <form id="diagForm" novalidate>
       <input type="hidden" name="origem" id="origem" value="direto">
       <input type="hidden" name="pagina" id="pagina" value="">
       <input type="hidden" name="versao" value="odonto-rdc-1002-v1">
+      <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
       <div class="bloco">
         <div class="bloco-cabecalho"><span class="n">1</span><h2>Dados do serviço</h2></div>
@@ -623,13 +632,15 @@
         <p>Informe seu WhatsApp para receber o diagnóstico com score, não conformidades por prioridade, o que mudou na RDC e um plano de ação para os próximos 30, 60 e 90 dias.</p>
         <div class="campo">
           <label for="whatsapp">WhatsApp <span class="obrig">*</span></label>
-          <input type="tel" id="whatsapp" name="whatsapp" required maxlength="16" inputmode="tel" placeholder="(12) 99163-2742" autocomplete="tel">
-          <p class="dica">Usamos apenas para enviar o diagnóstico e falar sobre as pendências. Não enviamos spam.</p>
+          <input type="tel" id="whatsapp" name="whatsapp" required maxlength="16" inputmode="tel" placeholder="(12) 99163-2742" autocomplete="tel" aria-describedby="dica-whats">
+          <p class="erro" id="erro-whatsapp" hidden></p>
+          <p class="dica" id="dica-whats">Confira o número antes de enviar — é por ele que a equipe vai te procurar.</p>
         </div>
         <div class="campo">
-          <label for="email">E-mail (opcional)</label>
-          <input type="email" id="email" name="email" maxlength="120" placeholder="voce@clinica.com.br" autocomplete="email">
-          <p class="dica">Se informar, também enviamos uma cópia do relatório por e-mail.</p>
+          <label for="email">E-mail <span style="font-weight:500;color:var(--muted)">(opcional)</span></label>
+          <input type="email" id="email" name="email" maxlength="120" placeholder="voce@clinica.com.br" autocomplete="email" aria-describedby="dica-email">
+          <p class="erro" id="erro-email" hidden></p>
+          <p class="dica" id="dica-email">Se o WhatsApp estiver errado, o e-mail é a forma de a equipe te encontrar.</p>
         </div>
         <button type="submit" class="btn btn-primario" id="btnEnviar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -650,13 +661,35 @@
       <h3>Prioridades para resolver primeiro</h3>
       <div id="resFalhas"></div>
       <div class="acoes">
+        <p class="confirmacao" id="resTelefone"></p>
         <a class="btn btn-whats" id="resWhats" href="#" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8-8.2 8z"/></svg>
           Receber o relatório no WhatsApp
         </a>
-        <p class="privacidade">O resumo acima é gerado na hora. O relatório completo, com todos os itens, base legal e plano de 30/60/90 dias, você recebe pelo WhatsApp.</p>
+        <p class="privacidade">O resumo acima é gerado na hora. O relatório completo, com todos os itens, base legal e o que fazer em cada um, é enviado pela nossa equipe.</p>
+        <p class="status-envio" id="resEnvio" aria-live="polite"></p>
         <button type="button" class="refazer" id="resRefazer">Refazer o diagnóstico</button>
       </div>
+    </section>
+
+    <section class="faq" aria-label="Perguntas frequentes">
+      <h3>Perguntas frequentes</h3>
+      <details>
+        <summary>O diagnóstico substitui a fiscalização da Vigilância Sanitária?</summary>
+        <p>Não. É uma leitura orientativa da norma para você saber o que priorizar. A avaliação oficial é sempre do órgão sanitário do seu município.</p>
+      </details>
+      <details>
+        <summary>Quanto custa?</summary>
+        <p>O diagnóstico é gratuito. Se você quiser apoio para organizar a documentação e as rotinas, a gente conversa depois — sem compromisso.</p>
+      </details>
+      <details>
+        <summary>O que vocês fazem com meus dados?</summary>
+        <p>Usamos apenas para gerar o diagnóstico e falar com você sobre as pendências. Não vendemos nem compartilhamos com terceiros, e você pode pedir a exclusão quando quiser.</p>
+      </details>
+      <details>
+        <summary>Meu serviço é laboratório de prótese. Serve?</summary>
+        <p>O laboratório tem capítulo próprio na RDC 1.002/2025. Este diagnóstico cobre a parte comum, mas o caso pede uma análise específica — fale com a equipe.</p>
+      </details>
     </section>
 
     <div class="aviso">
@@ -667,14 +700,6 @@
 
   <div class="rodape">
     © 2026 Legal Sanity Brasil · <a href="/">legalsanitybrasil.com.br</a> · (12) 99163-2742
-  </div>
-</div>
-
-<div class="overlay" id="overlay" role="status" aria-live="polite">
-  <div class="caixa">
-    <div class="spinner"></div>
-    <h4>Gerando seu diagnóstico…</h4>
-    <p>Estamos calculando o score e montando o relatório. Isso leva alguns segundos.</p>
   </div>
 </div>
 
@@ -711,22 +736,47 @@
     q25:{p:2,c:0,a:'arts. 131 a 136',t:'PGTS e manutenção de equipamentos',r:'Implante o PGTS, programe manutenções preventivas e guarde os certificados. Inclua a incubadora de indicador biológico.',o:{sim:1,parcial:0.5,nao:0,nao_sei:0}}
   };
   /* FIM QD */
+
   var TOTAL = 25;
   var WHATS = '5512991632742';
+  // Destino das notificações. FormSubmit: gratuito, sem cadastro — na primeira
+  // vez o dono do e-mail recebe um link de confirmação e clica uma única vez.
+  var EMAIL_EQUIPE = 'contato@legalsanitybrasil.com.br';
+  var URL_ENVIO = 'https://formsubmit.co/ajax/' + EMAIL_EQUIPE;
+
+  // Quando o backend próprio estiver publicado (veja odonto/apps-script/README.md),
+  // cole a URL /exec aqui. Com ela preenchida, o formulário passa a enviar para o
+  // Apps Script — que gera o relatório em PDF, a planilha e os e-mails.
+  var BACKEND_URL = '';
+
   var form = document.getElementById('diagForm');
   var barra = document.getElementById('barraProgresso');
   var respondidasEl = document.getElementById('respondidas');
-  var overlay = document.getElementById('overlay');
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function valor(id) {
+    var el = $(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+
+  function opcaoTexto(id) {
+    var el = $(id);
+    return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : '';
+  }
+
+  function soDigitos(v) { return String(v || '').replace(/\D/g, ''); }
 
   function mostrarToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('ativo');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('ativo'); }, 4200);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('ativo'); }, 4600);
   }
 
+  // ---------- progresso ---------------------------------------------------
   function contarRespondidas() {
     var nomes = {};
     var marcados = form.querySelectorAll('input[type="radio"]:checked');
@@ -770,6 +820,382 @@
     atualizarProgresso();
   }
 
+  // ---------- validação ---------------------------------------------------
+  function marcarErro(id, msg) {
+    var campo = $(id);
+    var erro = $('erro-' + id);
+    if (campo) {
+      campo.classList.add('invalido');
+      campo.setAttribute('aria-invalid', 'true');
+    }
+    if (erro) {
+      erro.textContent = msg;
+      erro.hidden = false;
+    }
+  }
+
+  function limparErro(id) {
+    var campo = $(id);
+    var erro = $('erro-' + id);
+    if (campo) {
+      campo.classList.remove('invalido');
+      campo.removeAttribute('aria-invalid');
+    }
+    if (erro) {
+      erro.textContent = '';
+      erro.hidden = true;
+    }
+  }
+
+  function focarCampo(id) {
+    var el = $(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { el.focus({ preventScroll: true }); }, 320);
+  }
+
+  function validarTelefone(t) {
+    var d = soDigitos(t);
+    if (d.length < 10) return 'Informe o WhatsApp com DDD (10 ou 11 dígitos).';
+    if (d.length > 11) return 'Tem dígito a mais nesse número. Confira.';
+    var ddd = parseInt(d.slice(0, 2), 10);
+    if (ddd < 11 || ddd > 99) return 'DDD inválido. Confira os dois primeiros dígitos.';
+    var numero = d.slice(2);
+    if (/^(\d)\1+$/.test(numero)) return 'Esse número parece repetido. Confira.';
+    if (d.length === 11 && numero.charAt(0) !== '9') return 'Celular com 11 dígitos começa com 9 depois do DDD.';
+    if (d.length === 10 && numero.charAt(0) < '2') return 'Fixo com 10 dígitos começa com 2 a 5 depois do DDD.';
+    return '';
+  }
+
+  function validarFormulario() {
+    var faltando = [];
+    for (var i = 1; i <= TOTAL; i++) {
+      if (!form.querySelector('input[name="q' + i + '"]:checked')) faltando.push(i);
+    }
+    if (faltando.length) {
+      var primeiro = form.querySelector('input[name="q' + faltando[0] + '"]');
+      if (primeiro) {
+        primeiro.closest('.pergunta').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { primeiro.focus({ preventScroll: true }); }, 350);
+      }
+      mostrarToast('Faltam ' + faltando.length + ' pergunta(s). A primeira é a número ' + faltando[0] + '.');
+      return false;
+    }
+
+    if (!valor('nome_servico')) {
+      focarCampo('nome_servico');
+      mostrarToast('Informe o nome do consultório ou clínica.');
+      return false;
+    }
+    if (!valor('cidade')) {
+      focarCampo('cidade');
+      mostrarToast('Informe a cidade e o UF.');
+      return false;
+    }
+
+    var obrigatorios = ['licenciado_antes', 'visita_visa', 'autoavaliacao'];
+    for (var s = 0; s < obrigatorios.length; s++) {
+      if (!valor(obrigatorios[s])) {
+        focarCampo(obrigatorios[s]);
+        mostrarToast('Complete os dados do serviço para continuar.');
+        return false;
+      }
+    }
+
+    var erroTel = validarTelefone(valor('whatsapp'));
+    if (erroTel) {
+      marcarErro('whatsapp', erroTel);
+      focarCampo('whatsapp');
+      mostrarToast('Confira o WhatsApp: ' + erroTel);
+      return false;
+    }
+
+    var email = valor('email');
+    if (email && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) {
+      marcarErro('email', 'Confira o e-mail: parece faltar algo.');
+      focarCampo('email');
+      mostrarToast('Confira o e-mail informado.');
+      return false;
+    }
+
+    return true;
+  }
+
+  // ---------- score -------------------------------------------------------
+  function escapar(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function prioridadeLocal(q, nota) {
+    if (q.c && nota === 0) return 'Crítica';
+    if (q.c) return 'Alta';
+    if (nota === 0 && q.p >= 2) return 'Alta';
+    if (nota === 0) return 'Média';
+    return 'Baixa';
+  }
+
+  function nivelLocal(score, criticas) {
+    if (criticas >= 3) return { nome: 'Crítico', cor: '#B93A2B' };
+    if (criticas >= 1) return { nome: 'Alto', cor: '#C05621' };
+    if (score >= 85) return { nome: 'Baixo', cor: '#1F7A3D' };
+    if (score >= 70) return { nome: 'Moderado', cor: '#A66A12' };
+    if (score >= 50) return { nome: 'Alto', cor: '#C05621' };
+    return { nome: 'Crítico', cor: '#B93A2B' };
+  }
+
+  function avaliarLocal() {
+    var pontos = 0, pesoTotal = 0, criticas = 0, avaliados = 0, naoAplicaveis = 0;
+    var falhas = [], conformes = [];
+
+    for (var id in QD) {
+      if (!Object.prototype.hasOwnProperty.call(QD, id)) continue;
+      var q = QD[id];
+      var marcado = form.querySelector('input[name="' + id + '"]:checked');
+      if (!marcado) continue;
+
+      var nota = q.o[marcado.value];
+      if (nota === undefined || nota === null) { naoAplicaveis++; continue; }
+
+      avaliados++;
+      pesoTotal += q.p;
+      pontos += q.p * nota;
+
+      var etiqueta = marcado.parentNode.querySelector('span');
+      var item = {
+        titulo: q.t,
+        artigo: q.a,
+        recomendacao: q.r,
+        peso: q.p,
+        critica: !!q.c,
+        resposta: etiqueta ? etiqueta.textContent.trim() : ''
+      };
+
+      if (nota < 1) {
+        if (q.c) criticas++;
+        item.prioridade = prioridadeLocal(q, nota);
+        falhas.push(item);
+      } else {
+        conformes.push(item);
+      }
+    }
+
+    falhas.sort(function (a, b) {
+      if (a.critica !== b.critica) return b.critica - a.critica;
+      return b.peso - a.peso;
+    });
+
+    return {
+      score: pesoTotal > 0 ? Math.round((pontos / pesoTotal) * 100) : 0,
+      criticas: criticas,
+      avaliados: avaliados,
+      naoAplicaveis: naoAplicaveis,
+      falhas: falhas,
+      conformes: conformes
+    };
+  }
+
+  function classePrioridade(p) {
+    return p === 'Crítica' ? 'pri-critica' : p === 'Alta' ? 'pri-alta' : p === 'Média' ? 'pri-media' : 'pri-baixa';
+  }
+
+  // ---------- dados e relatório -------------------------------------------
+  function coletarDados() {
+    var tel = valor('whatsapp');
+    return {
+      nome: valor('nome_servico'),
+      cidade: valor('cidade'),
+      consultorios: valor('num_consultorios') || '1',
+      tipo: opcaoTexto('tipo_servico'),
+      sedacao: opcaoTexto('sedacao'),
+      licenciado: opcaoTexto('licenciado_antes'),
+      visita: opcaoTexto('visita_visa'),
+      auto: opcaoTexto('autoavaliacao'),
+      whatsapp: tel,
+      whatsappDigitos: soDigitos(tel),
+      email: valor('email'),
+      origem: valor('origem'),
+      pagina: valor('pagina')
+    };
+  }
+
+  function linkWhatsapp(digitos) {
+    var d = digitos || '';
+    if (d.length === 10 || d.length === 11) d = '55' + d;
+    return 'https://wa.me/' + d;
+  }
+
+  function montarRelatorio(dados, r, nivel) {
+    var l = [];
+    l.push('DIAGNÓSTICO RDC 1.002/2025 — ' + dados.nome);
+    l.push(dados.cidade + ' · ' + new Date().toLocaleString('pt-BR'));
+    l.push('');
+    l.push('SCORE: ' + r.score + '/100  ·  NÍVEL DE RISCO: ' + nivel.nome.toUpperCase());
+    l.push(r.falhas.length + ' não conformidade(s) em ' + r.avaliados + ' itens avaliados · ' + r.criticas + ' crítica(s)');
+    l.push('');
+    l.push('DADOS DO SERVIÇO');
+    l.push('- Tipo: ' + dados.tipo);
+    l.push('- Consultórios: ' + dados.consultorios);
+    l.push('- Sedação: ' + dados.sedacao);
+    l.push('- Licença em 16/12/2025: ' + dados.licenciado);
+    l.push('- Visita da VISA nos últimos 12 meses: ' + dados.visita);
+    l.push('- Autoavaliação: ' + dados.auto);
+    l.push('');
+    l.push('NÃO CONFORMIDADES (em ordem de prioridade)');
+    if (!r.falhas.length) {
+      l.push('Nenhuma. Todos os itens avaliados estão conformes.');
+    } else {
+      r.falhas.forEach(function (f, i) {
+        l.push((i + 1) + '. [' + f.prioridade + '] ' + f.titulo + ' (' + f.artigo + ')');
+        l.push('   Resposta: ' + f.resposta);
+        l.push('   O que fazer: ' + f.recomendacao);
+      });
+    }
+    l.push('');
+    l.push('ITENS CONFORMES: ' + r.conformes.length);
+    if (r.naoAplicaveis) l.push('NÃO SE APLICA: ' + r.naoAplicaveis + ' item(ns) — ex.: serviço sem raio X');
+    l.push('');
+    l.push('CONTATO DO LEAD');
+    l.push('WhatsApp: ' + dados.whatsapp + ' · ' + linkWhatsapp(dados.whatsappDigitos));
+    if (dados.email) l.push('E-mail: ' + dados.email);
+    l.push('');
+    l.push('PRÓXIMO PASSO: revisar as informações, ajustar o que precisar e enviar para o contato acima.');
+    l.push('Conteúdo orientativo, baseado na RDC ANVISA nº 1.002/2025. Não substitui a análise da Vigilância Sanitária.');
+    return l.join('\n');
+  }
+
+  // ---------- envio -------------------------------------------------------
+  function enviarNotificacao(dados, r, nivel, texto) {
+    var status = $('resEnvio');
+    if (status) {
+      status.classList.remove('erro-envio');
+      status.textContent = 'Enviando o diagnóstico para a nossa equipe…';
+    }
+
+    var payload = {
+      _subject: 'Diagnóstico odonto — ' + dados.nome + ' (' + dados.cidade + ') · ' + r.score + '/100 ' + nivel.nome,
+      _template: 'table',
+      _captcha: 'false',
+      'Serviço': dados.nome,
+      'Cidade': dados.cidade,
+      'WhatsApp': dados.whatsapp,
+      'Falar no WhatsApp': linkWhatsapp(dados.whatsappDigitos),
+      'E-mail': dados.email || 'não informado',
+      'Score': r.score + '/100',
+      'Nível de risco': nivel.nome,
+      'Não conformidades': String(r.falhas.length),
+      'Itens críticos': String(r.criticas),
+      'Tipo de serviço': dados.tipo,
+      'Consultórios': dados.consultorios,
+      'Sedação': dados.sedacao,
+      'Licença em 16/12/2025': dados.licenciado,
+      'Visita da VISA': dados.visita,
+      'Autoavaliação': dados.auto,
+      'Origem': dados.origem,
+      'Página': dados.pagina,
+      'Diagnóstico pronto para enviar': texto
+    };
+    if (dados.email) payload._replyto = dados.email;
+
+    // Campo armadilha preenchido = robô. Mostra o resultado, mas não envia.
+    if (valor('honey')) return;
+
+    fetch(URL_ENVIO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (resp) { return resp.json(); })
+      .then(function (json) {
+        if (!json || (json.success !== 'true' && json.success !== true)) throw new Error('resposta inesperada');
+        if (status) status.textContent = 'Cópia enviada para a nossa equipe. Se o WhatsApp acima estiver certo, já conseguimos falar com você.';
+        if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_enviado', { score: r.score, nivel: nivel.nome });
+      })
+      .catch(function () {
+        if (status) {
+          status.textContent = 'Não conseguimos avisar a equipe automaticamente. Toque no botão do WhatsApp abaixo para falar com a gente agora.';
+          status.classList.add('erro-envio');
+        }
+        if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_envio_falhou', { score: r.score });
+      });
+  }
+
+  // ---------- tela de resultado -------------------------------------------
+  function voltarAoFormulario(focar) {
+    $('resultadoLocal').classList.remove('ativo');
+    form.style.display = '';
+    var prog = document.querySelector('.progresso');
+    if (prog) prog.style.display = '';
+    if (focar) {
+      focarCampo(focar);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function mostrarResultado() {
+    var r = avaliarLocal();
+    var nivel = nivelLocal(r.score, r.criticas);
+    var dados = coletarDados();
+    var texto = montarRelatorio(dados, r, nivel);
+
+    var scoreEl = $('resScore');
+    scoreEl.innerHTML = '<b>' + r.score + '</b><span>de 100</span>';
+    scoreEl.style.borderColor = nivel.cor;
+
+    var nivelEl = $('resNivel');
+    nivelEl.textContent = 'Nível de risco: ' + nivel.nome;
+    nivelEl.style.color = nivel.cor;
+
+    var resumo = r.falhas.length + (r.falhas.length === 1 ? ' não conformidade' : ' não conformidades') +
+      ' em ' + r.avaliados + ' itens avaliados';
+    if (r.criticas) resumo += ' · ' + r.criticas + (r.criticas === 1 ? ' item crítico' : ' itens críticos');
+    $('resResumo').textContent = resumo + '.';
+
+    var lista = $('resFalhas');
+    var top = r.falhas.slice(0, 6);
+    if (!top.length) {
+      lista.innerHTML = '<p class="resumo">Nenhuma não conformidade nas suas respostas. Mantenha os registros atualizados para a próxima vistoria.</p>';
+    } else {
+      lista.innerHTML = top.map(function (f) {
+        return '<div class="item"><span class="pri ' + classePrioridade(f.prioridade) + '">' + escapar(f.prioridade) + '</span>'
+          + '<span class="txt"><b>' + escapar(f.titulo) + '</b><small>' + escapar(f.artigo) + '</small>'
+          + '<p>' + escapar(f.recomendacao) + '</p></span></div>';
+      }).join('');
+      if (r.falhas.length > top.length) {
+        lista.innerHTML += '<p class="resumo" style="margin-top:10px">O relatório completo traz as ' + r.falhas.length + ' não conformidades, com artigo e recomendação de cada uma.</p>';
+      }
+    }
+
+    var conf = $('resTelefone');
+    if (conf) {
+      conf.innerHTML = 'WhatsApp informado: <strong>' + escapar(dados.whatsapp) + '</strong> · '
+        + '<button type="button" class="link-corrigir" id="corrigir">corrigir</button>';
+      var corrigir = $('corrigir');
+      if (corrigir) corrigir.addEventListener('click', function () { voltarAoFormulario('whatsapp'); });
+    }
+
+    var msg = 'Olá! Fiz o diagnóstico da RDC 1.002/2025' + (dados.nome ? ' (' + dados.nome + ')' : '') +
+      '. Score: ' + r.score + '/100 — risco ' + nivel.nome.toLowerCase() + '. ' +
+      r.falhas.length + ' não conformidade(s), ' + r.criticas + ' crítica(s). Quero receber o relatório completo.';
+    $('resWhats').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
+
+    form.style.display = 'none';
+    var prog = document.querySelector('.progresso');
+    if (prog) prog.style.display = 'none';
+    var painel = $('resultadoLocal');
+    painel.classList.add('ativo');
+    painel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    if (typeof gtag === 'function') {
+      gtag('event', 'diagnostico_odonto_resultado', { score: r.score, nivel: nivel.nome, falhas: r.falhas.length });
+    }
+
+    enviarNotificacao(dados, r, nivel, texto);
+  }
+
+  // ---------- eventos -----------------------------------------------------
   form.addEventListener('change', function (e) {
     if (e.target && e.target.type === 'radio') {
       var grupo = e.target.closest('.opcoes');
@@ -784,18 +1210,18 @@
     }
   });
 
-  // Origem da campanha para o relatório/planilha.
+  // Origem da campanha para o relatório.
   try {
     var params = new URLSearchParams(window.location.search);
     var partes = [params.get('utm_source'), params.get('utm_medium'), params.get('utm_campaign')].filter(Boolean);
-    document.getElementById('origem').value = partes.length ? partes.join(' / ') : 'direto';
+    $('origem').value = partes.length ? partes.join(' / ') : 'direto';
   } catch (err) {
-    document.getElementById('origem').value = 'direto';
+    $('origem').value = 'direto';
   }
-  document.getElementById('pagina').value = window.location.href;
+  $('pagina').value = window.location.href;
 
-  // Máscara simples de WhatsApp brasileiro.
-  var tel = document.getElementById('whatsapp');
+  // Máscara de WhatsApp brasileiro.
+  var tel = $('whatsapp');
   tel.addEventListener('input', function () {
     var d = tel.value.replace(/\D/g, '').slice(0, 11);
     if (d.length <= 2) {
@@ -807,155 +1233,38 @@
     } else {
       tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
     }
+    limparErro('whatsapp');
+  });
+  tel.addEventListener('blur', function () {
+    if (!tel.value) return;
+    var erro = validarTelefone(tel.value);
+    if (erro) marcarErro('whatsapp', erro); else limparErro('whatsapp');
   });
 
-  // ---- Resultado local (modo sem backend) -------------------------------
-  // Usado enquanto o Apps Script não está publicado. Mesma régua de score do
-  // Code.gs: peso 3/2/1, "não se aplica" fora do denominador, 3+ críticas = Crítico.
-  function escapar(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+  var campoEmail = $('email');
+  if (campoEmail) {
+    campoEmail.addEventListener('input', function () { limparErro('email'); });
   }
 
-  function prioridadeLocal(q, valor) {
-    if (q.c && valor === 0) return 'Crítica';
-    if (q.c) return 'Alta';
-    if (valor === 0 && q.p >= 2) return 'Alta';
-    if (valor === 0) return 'Média';
-    return 'Baixa';
-  }
-
-  function nivelLocal(score, criticas) {
-    if (criticas >= 3) return { nome: 'Crítico', cor: '#B93A2B' };
-    if (criticas >= 1) return { nome: 'Alto', cor: '#C05621' };
-    if (score >= 85) return { nome: 'Baixo', cor: '#1F7A3D' };
-    if (score >= 70) return { nome: 'Moderado', cor: '#A66A12' };
-    if (score >= 50) return { nome: 'Alto', cor: '#C05621' };
-    return { nome: 'Crítico', cor: '#B93A2B' };
-  }
-
-  function avaliarLocal() {
-    var pontos = 0, pesoTotal = 0, criticas = 0, avaliados = 0, falhas = [];
-    for (var id in QD) {
-      if (!Object.prototype.hasOwnProperty.call(QD, id)) continue;
-      var q = QD[id];
-      var marcado = form.querySelector('input[name="' + id + '"]:checked');
-      if (!marcado) continue;
-      var valor = q.o[marcado.value];
-      if (valor === undefined || valor === null) continue;
-      avaliados++;
-      pesoTotal += q.p;
-      pontos += q.p * valor;
-      if (valor < 1) {
-        if (q.c) criticas++;
-        var labelEl = marcado.parentNode.querySelector('span');
-        falhas.push({
-          titulo: q.t, artigo: q.a, recomendacao: q.r,
-          peso: q.p, critica: !!q.c,
-          prioridade: prioridadeLocal(q, valor),
-          resposta: labelEl ? labelEl.textContent.trim() : ''
-        });
-      }
-    }
-    falhas.sort(function (a, b) {
-      if (a.critica !== b.critica) return b.critica - a.critica;
-      return b.peso - a.peso;
-    });
-    return {
-      score: pesoTotal > 0 ? Math.round((pontos / pesoTotal) * 100) : 0,
-      criticas: criticas,
-      avaliados: avaliados,
-      falhas: falhas
-    };
-  }
-
-  function classePrioridade(p) {
-    return p === 'Crítica' ? 'pri-critica' : p === 'Alta' ? 'pri-alta' : p === 'Média' ? 'pri-media' : 'pri-baixa';
-  }
-
-  function mostrarResultadoLocal() {
-    var r = avaliarLocal();
-    var nivel = nivelLocal(r.score, r.criticas);
-
-    var scoreEl = document.getElementById('resScore');
-    scoreEl.innerHTML = '<b>' + r.score + '</b><span>de 100</span>';
-    scoreEl.style.borderColor = nivel.cor;
-
-    var nivelEl = document.getElementById('resNivel');
-    nivelEl.textContent = 'Nível de risco: ' + nivel.nome;
-    nivelEl.style.color = nivel.cor;
-
-    var resumo = r.falhas.length + (r.falhas.length === 1 ? ' não conformidade' : ' não conformidades') +
-      ' em ' + r.avaliados + ' itens avaliados';
-    if (r.criticas) resumo += ' · ' + r.criticas + (r.criticas === 1 ? ' item crítico' : ' itens críticos');
-    document.getElementById('resResumo').textContent = resumo + '.';
-
-    var lista = document.getElementById('resFalhas');
-    var top = r.falhas.slice(0, 6);
-    if (!top.length) {
-      lista.innerHTML = '<p class="resumo">Nenhuma não conformidade nas suas respostas. Mantenha os registros atualizados para a próxima vistoria.</p>';
-    } else {
-      lista.innerHTML = top.map(function (f) {
-        return '<div class="item"><span class="pri ' + classePrioridade(f.prioridade) + '">' + escapar(f.prioridade) + '</span>'
-          + '<span class="txt"><b>' + escapar(f.titulo) + '</b><small>' + escapar(f.artigo) + '</small>'
-          + '<p>' + escapar(f.recomendacao) + '</p></span></div>';
-      }).join('');
-    }
-
-    var nome = (document.getElementById('nome_servico') || {}).value || '';
-    var msg = 'Olá! Fiz o diagnóstico da RDC 1.002/2025' + (nome ? ' (' + nome + ')' : '') +
-      '. Score: ' + r.score + '/100 — risco ' + nivel.nome.toLowerCase() + '. ' +
-      r.falhas.length + ' não conformidade(s), ' + r.criticas + ' crítica(s). Quero receber o relatório completo.';
-    document.getElementById('resWhats').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
-
-    form.style.display = 'none';
-    var prog = document.querySelector('.progresso');
-    if (prog) prog.style.display = 'none';
-    var res = document.getElementById('resultadoLocal');
-    res.classList.add('ativo');
-    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_resultado_local', { score: r.score, nivel: nivel.nome });
-  }
-
-  var refazer = document.getElementById('resRefazer');
-  if (refazer) {
-    refazer.addEventListener('click', function () {
-      document.getElementById('resultadoLocal').classList.remove('ativo');
-      form.style.display = '';
-      var prog = document.querySelector('.progresso');
-      if (prog) prog.style.display = '';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+  var refazerBtn = $('resRefazer');
+  if (refazerBtn) {
+    refazerBtn.addEventListener('click', function () { voltarAoFormulario(); });
   }
 
   form.addEventListener('submit', function (e) {
-    var faltando = [];
-    for (var i = 1; i <= TOTAL; i++) {
-      if (!form.querySelector('input[name="q' + i + '"]:checked')) faltando.push(i);
-    }
-    if (faltando.length) {
-      e.preventDefault();
-      var primeiro = form.querySelector('input[name="q' + faltando[0] + '"]');
-      if (primeiro) {
-        primeiro.closest('.pergunta').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(function () { primeiro.focus({ preventScroll: true }); }, 350);
-      }
-      mostrarToast('Faltam ' + faltando.length + ' pergunta(s). A primeira é a número ' + faltando[0] + '.');
+    e.preventDefault();
+    limparErro('whatsapp');
+    limparErro('email');
+    if (!validarFormulario()) return;
+
+    if (BACKEND_URL) {
+      form.setAttribute('action', BACKEND_URL);
+      form.setAttribute('method', 'POST');
+      form.submit();
       return;
     }
 
-    var acao = form.getAttribute('action') || '';
-    if (acao.indexOf('SEU_DEPLOY_ID') !== -1) {
-      e.preventDefault();
-      mostrarResultadoLocal();
-      return;
-    }
-
-    var btn = document.getElementById('btnEnviar');
-    btn.disabled = true;
-    btn.textContent = 'Gerando seu diagnóstico…';
-    overlay.classList.add('ativo');
+    mostrarResultado();
   });
 
   atualizarProgresso();

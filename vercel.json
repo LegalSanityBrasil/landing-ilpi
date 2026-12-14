@@ -32,6 +32,16 @@
       "permanent": true
     },
     {
+      "source": "/odonto/diagnostico",
+      "destination": "/odonto/diagnostico-odonto",
+      "permanent": true
+    },
+    {
+      "source": "/odonto/diagnostico.html",
+      "destination": "/odonto/diagnostico-odonto",
+      "permanent": true
+    },
+    {
       "source": "/diagnostico-odonto",
       "destination": "/odonto/diagnostico-odonto",
       "permanent": true
