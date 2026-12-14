@@ -51,8 +51,9 @@ if (marcado.test(html)) {
 
 if (process.argv.indexOf('--check') !== -1) {
   const atual = fs.readFileSync(pagina, 'utf8');
-  console.log(atual === html ? 'sincronizado' : 'desatualizado — rode sem --check');
-  process.exit(atual === html ? 0 : 1);
+  const igual = atual.replace(/\r\n/g, '\n') === html.replace(/\r\n/g, '\n');
+  console.log(igual ? 'sincronizado' : 'desatualizado — rode sem --check');
+  process.exit(igual ? 0 : 1);
 }
 
 fs.writeFileSync(pagina, html, 'utf8');
