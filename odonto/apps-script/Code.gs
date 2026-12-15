@@ -994,7 +994,7 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
   });
 
   // Rodapé
-  var footer = doc.getFooter();
+  var footer = doc.getFooter() || doc.addFooter();
   footer.appendParagraph(CONFIG.NOME_EMPRESA + ' · Diagnóstico orientativo · ' + protocolo)
     .setFontFamily('Arial')
     .setFontSize(7.5)
