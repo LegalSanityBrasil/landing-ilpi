@@ -1,64 +1,44 @@
-# Legal Sanity Brasil — site institucional
+# Legal Sanity Brasil — site oficial
 
-Site estático em HTML puro (sem build), pronto para GitHub + Vercel.
+Repositório do site **https://www.legalsanitybrasil.com.br** (HTML estático, sem build, deploy automático na Vercel a cada commit na branch `main`, `cleanUrls` ativo).
 
-## Estrutura
-```
-/
-├── index.html
-├── assets/
-│   ├── icon.png          (usado no cabeçalho, rodapé e no selo — obrigatório)
-│   ├── logo.png          (logo completa, mantida como referência/backup)
-│   └── fiscalizacao.webp (foto do hero)
-├── ilpi/
-│   ├── index.html                     (hub de documentação ILPI)
-│   ├── kit-ilpi.html
-│   ├── diagnostico-ilpi.html
-│   ├── manual-de-boas-praticas.html
-│   ├── pop.html
-│   ├── pgrss.html
-│   └── assets/                        (logo e ícone próprios da pasta)
-├── alimentacao/
-│   ├── index.html
-│   └── manual-de-boas-praticas.html
-├── estetica/
-│   ├── index.html
-│   └── pop.html
-├── odonto/
-│   ├── diagnostico-odonto.html        (diagnóstico de 25 itens — RDC 1.002/2025)
-│   ├── assets/                        (logo e ícone usados pela página)
-│   └── apps-script/                   (Code.gs + README de implantação)
-├── sitemap.xml
-├── robots.txt
-├── vercel.json
-└── README.md
-```
+> **Nome do repositório:** ainda se chama `landing-ilpi` por histórico — nasceu como landing do Kit ILPI e virou o site inteiro da empresa. A renomeação para `legalsanitybrasil-site` está planejada e documentada em [`docs/organizacao-repositorios.md`](docs/organizacao-repositorios.md); **não renomeie sem seguir aquele checklist** (deploy Vercel, referências locais e automações apontam para o nome atual).
 
-**Importante:** o site agora usa `assets/icon.png` (só o símbolo do mapa, sem o texto embutido) no cabeçalho, rodapé e selo giratório, para não duplicar visualmente o nome "Legal Sanity Brasil" que já aparece em texto ao lado. Os dois arquivos de imagem precisam estar na pasta `assets/`.
+## Mapa de pastas → URLs
 
-## Como publicar
+| Pasta | O que é | URL pública |
+|---|---|---|
+| `index.html` | Home institucional | `/` |
+| `ilpi/` | Hub ILPI, Kit ILPI, diagnóstico e páginas de documento | `/ilpi`, `/kit-ilpi` (redirect), `/ilpi/diagnostico-ilpi`, `/ilpi/manual-de-boas-praticas`, `/ilpi/pop`, `/ilpi/pgrss` |
+| `odonto/` | Diagnóstico odontológico RDC 1.002/2025 | `/odonto/diagnostico-odonto` (`/odonto/diagnostico` redireciona) |
+| `alimentacao/` | Hub alimentação + manual | `/alimentacao`, `/alimentacao/manual-de-boas-praticas` |
+| `estetica/` | Hub estética + POP | `/estetica`, `/estetica/pop` |
+| `assets/` | Logo, ícone e foto do hero da home | — |
+| `automacoes/` | Índice das automações (Apps Script etc.) | — (documentação) |
+| `docs/` | Organização dos repositórios e decisões | — (documentação) |
+| `vercel.json` | Redirects e rewrites — **não apagar**: links de anúncio e SEO dependem deles | — |
+| `sitemap.xml` / `robots.txt` | SEO / Search Console | `/sitemap.xml`, `/robots.txt` |
 
-### 1. GitHub
-1. Crie um repositório novo (ex: `legal-sanity-brasil`).
-2. Suba estes arquivos mantendo a pasta `assets/` junto do `index.html` (a imagem é referenciada como `assets/logo.png`, então o caminho relativo precisa ser preservado).
+Cada pasta de segmento tem seu próprio `assets/` (logo/ícone usados pelas páginas dela) para a página funcionar isolada. Não mova arquivos de página sem criar redirect em `vercel.json` e atualizar `sitemap.xml`.
 
-### 2. Vercel
-1. Em vercel.com, clique em **Add New → Project**.
-2. Importe o repositório do GitHub.
-3. Framework preset: **Other** (site estático). Não é necessário build command nem output directory — deixe em branco ou aponte para a raiz (`.`).
-4. Clique em **Deploy**.
-5. Depois, em **Settings → Domains**, adicione `legalsanitybrasil.com.br` e siga as instruções de DNS mostradas pela Vercel (geralmente um registro `A` ou `CNAME` no seu provedor de domínio).
+## Automações
 
-## O que já está pronto
-- Botão de WhatsApp funcional (topo, seção final e botão flutuante) apontando para (12) 99163-2742, com mensagem pré-preenchida.
-- Link de e-mail para contato@legalsanitybrasil.com.br.
-- Link para o Instagram @legalsanitybrasil.
-- Meta tags de SEO (título, descrição, Open Graph) e dado estruturado (JSON-LD) para aparecer melhor em buscas.
-- Site responsivo (celular, tablet, desktop).
-- **Diagnóstico gratuito de odontologia (RDC 1.002/2025)** em `/odonto/diagnostico-odonto` — é o único diagnóstico odonto do site; `/odonto/diagnostico` redireciona para ele. A página calcula o score na hora e envia o diagnóstico por e-mail para a equipe, já formatado. O backend opcional (PDF + planilha) está em `odonto/apps-script/`.
-- **Diagnóstico gratuito de ILPI (RDC 502/2021)** em `/ilpi/diagnostico-ilpi`, no mesmo layout do odonto, usando o backend que já está no ar.
+Veja [`automacoes/README.md`](automacoes/README.md). Resumo: o backend do diagnóstico odonto (Google Apps Script que gera relatório, planilha e e-mail) fica em `odonto/apps-script/` junto da página que ele atende; o diagnóstico ILPI usa backend Apps Script já implantado fora deste repositório.
 
-## O que você pode querer trocar depois
-- **Cores**: estão centralizadas no topo do `<style>`, dentro de `:root { ... }`.
-- **Textos**: todos em português, direto no HTML — busque pela seção pelo `id` (ex: `id="servicos"`) para editar.
-- **Domínio no `<link rel="canonical">` e nas meta tags Open Graph**: já apontam para `https://legalsanitybrasil.com.br/`.
+## Como publicar uma mudança
+
+1. Edite o arquivo na branch `main` (ou abra branch e faça merge).
+2. A Vercel faz deploy automático de produção a cada commit na `main`.
+3. Confira a URL pública depois do deploy. Mudança grande: crie antes uma branch `backup-antes-<tema>-AAAA-MM-DD` a partir da `main` atual.
+
+## Cuidados que já morderam
+
+- `ilpi/kit-ilpi.html` usa quebras de linha CRLF — preserve ao editar, para o diff ficar mínimo.
+- Canonical/OG usam `https://www.legalsanitybrasil.com.br` (com www). Não volte para sem www.
+- Não prometa aprovação garantida em página nenhuma; documentação é "conforme a RDC", não garantia de inspeção.
+- WhatsApp da empresa: (12) 99163-2742. Não confundir com o WhatsApp da advogada.
+- O site usa `assets/icon.png` (só o símbolo) no cabeçalho/rodapé/selo; `assets/logo.png` é a logo completa de referência.
+
+## Outros repositórios da conta
+
+Mapa completo em [`docs/organizacao-repositorios.md`](docs/organizacao-repositorios.md): site da advogada (`advogadaisabellacortez`, Next.js/Vercel) e apresentações de clientes em GitHub Pages (`alencar-odontologia`, `perfeito-sorriso`) são repositórios separados de propósito — não misturar com este.
