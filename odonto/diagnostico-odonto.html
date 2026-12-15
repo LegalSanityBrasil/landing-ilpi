@@ -660,12 +660,17 @@
       <h3>Prioridades para resolver primeiro</h3>
       <div id="resFalhas"></div>
       <div class="acoes">
-        <p class="confirmacao" id="resTelefone"></p>
+        <div id="resObrigado" style="background:#e9f7ee;border:1px solid #bfe3cc;border-radius:12px;padding:16px 18px;margin:0 auto 16px;max-width:520px;text-align:left">
+<p style="margin:0 0 6px;font-weight:800;color:#14532d">Obrigado! Recebemos o seu diagnóstico. ✅</p>
+<p style="margin:0 0 6px;font-size:13.5px">Nossa equipe vai revisar as respostas e enviar o <strong>relatório completo em até 2 dias úteis</strong> pelo WhatsApp informado.</p>
+<p style="margin:0;font-size:13.5px">Código do seu relatório: <strong id="resCodigo" style="letter-spacing:.03em"></strong><br><span style="color:#5d747c">Guarde esse código e cite ao falar com a gente.</span></p>
+</div>
+<p class="confirmacao" id="resTelefone"></p>
         <a class="btn btn-whats" id="resWhats" href="#" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8-8.2 8z"/></svg>
-          Receber o relatório no WhatsApp
+          Pedir meu relatório pelo WhatsApp
         </a>
-        <p class="privacidade">O resumo acima é gerado na hora. O relatório completo, com todos os itens, base legal e o que fazer em cada um, é enviado pela nossa equipe.</p>
+        <p class="privacidade">Quer adiantar? Toque no botão verde: a mensagem já vai preenchida com o nome do estabelecimento e o código do relatório. O relatório completo é enviado em até 2 dias úteis.</p>
         <p class="status-envio" id="resEnvio" aria-live="polite"></p>
         <button type="button" class="refazer" id="resRefazer">Refazer o diagnóstico</button>
       </div>
@@ -1026,6 +1031,19 @@
     };
   }
 
+  var PRAZO_ENVIO = 'até 2 dias úteis';
+  var codigoRelatorio = '';
+  function gerarCodigo() {
+    if (codigoRelatorio) return codigoRelatorio;
+    var d = new Date(), pad = function (n) { return ('0' + n).slice(-2); };
+    var alfabeto = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', suf = '';
+    for (var i = 0; i < 4; i++) suf += alfabeto.charAt(Math.floor(Math.random() * alfabeto.length));
+    codigoRelatorio = 'LSB-ODO-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate())
+      + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '-' + suf;
+    return codigoRelatorio;
+  }
+  function refLead(r) { return (r.criticas > 0 || r.score < 50) ? 'A' : (r.score < 85 ? 'B' : 'C'); }
+
   function linkWhatsapp(digitos) {
     var d = digitos || '';
     if (d.length === 10 || d.length === 11) d = '55' + d;
@@ -1036,6 +1054,8 @@
   // assim a informação chega mesmo se o aviso por e-mail falhar.
   function mensagemWhatsapp(dados, r, nivel) {
     var l = [];
+    l.push('Olá, sou ' + dados.nome + ', respondi o diagnóstico gratuito de Odonto (código ' + gerarCodigo() + '). Pode me enviar o relatório por aqui?');
+    l.push('');
     l.push('Diagnóstico RDC 1.002/2025 — ' + dados.nome + ' (' + dados.cidade + ')');
     l.push('Score ' + r.score + '/100 · risco ' + nivel.nome + ' · ' + r.falhas.length
       + (r.falhas.length === 1 ? ' não conformidade' : ' não conformidades')
@@ -1057,6 +1077,7 @@
   function montarRelatorio(dados, r, nivel) {
     var l = [];
     l.push('DIAGNÓSTICO RDC 1.002/2025 — ' + dados.nome);
+    l.push('Código do relatório: ' + gerarCodigo() + ' · Ref: ' + refLead(r) + ' · Envio do relatório completo: ' + PRAZO_ENVIO);
     l.push(dados.cidade + ' · ' + new Date().toLocaleString('pt-BR'));
     l.push('');
     l.push('SCORE: ' + r.score + '/100  ·  NÍVEL DE RISCO: ' + nivel.nome.toUpperCase());
@@ -1130,7 +1151,7 @@
 
   function enviarNotificacao(dados, r, nivel, texto) {
     var status = $('resEnvio');
-    var assunto = 'Diagnóstico odonto — ' + dados.nome + ' (' + dados.cidade + ') · ' + r.score + '/100 ' + nivel.nome;
+    var assunto = '[Ref ' + refLead(r) + '] Novo diagnóstico odonto ' + gerarCodigo() + ' — ' + dados.nome + ' (' + dados.cidade + ') · ' + r.score + '/100 ' + nivel.nome;
 
     function falhou() {
       if (!status) return;
@@ -1189,6 +1210,9 @@
       from_name: 'Diagnóstico odonto · Legal Sanity Brasil',
       botcheck: false,
       replyto: dados.email || undefined,
+      'Código do relatório': gerarCodigo(),
+      'Ref': refLead(r),
+      'Prazo de envio': PRAZO_ENVIO,
       'Serviço': dados.nome,
       'Cidade': dados.cidade,
       'WhatsApp': dados.whatsapp,
@@ -1280,6 +1304,7 @@
       if (corrigir) corrigir.addEventListener('click', function () { voltarAoFormulario('whatsapp'); });
     }
 
+    var codEl = $('resCodigo'); if (codEl) codEl.textContent = gerarCodigo();
     var msg = mensagemWhatsapp(dados, r, nivel);
     $('resWhats').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
 
@@ -1321,6 +1346,7 @@
     $('origem').value = 'direto';
   }
   $('pagina').value = window.location.href;
+  var campoCodigo = document.createElement('input'); campoCodigo.type = 'hidden'; campoCodigo.name = 'codigo'; campoCodigo.id = 'codigo'; form.appendChild(campoCodigo);
 
   // Máscara de WhatsApp brasileiro.
   var tel = $('whatsapp');
@@ -1360,6 +1386,7 @@
     if (!validarFormulario()) return;
 
     if (URL_BACKEND) {
+      var cc = $('codigo'); if (cc) cc.value = gerarCodigo();
       form.setAttribute('action', URL_BACKEND);
       form.setAttribute('method', 'POST');
       form.submit();
