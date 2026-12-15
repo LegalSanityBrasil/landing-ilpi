@@ -1,50 +1,34 @@
-# Legal Sanity Brasil — Site Institucional
+# Legal Sanity Brasil — site oficial (contexto para agentes)
 
-Site estático em HTML/CSS/JS puro. Hospedado na Vercel via GitHub.
+Site estático em HTML/CSS/JS puro, sem build. Hospedado na Vercel, deploy automático a cada commit na `main`. Domínio: https://www.legalsanitybrasil.com.br
 
-## Stack
-- HTML5 puro (sem framework)
-- CSS puro com variáveis (design responsivo)
-- JavaScript vanilla (sem dependências)
-- Fontes: Fraunces, Inter, IBM Plex Mono (Google Fonts)
+> Este repositório ainda se chama `landing-ilpi` por histórico, mas é o site inteiro da empresa. Renomeação planejada para `legalsanitybrasil-site` — ver `docs/organizacao-repositorios.md` antes de qualquer renomeação.
 
-## Estrutura
+## Estrutura (pasta = segmento = URL)
+
 ```
-/
-├── index.html          ( página única com todas as seções )
-├── assets/
-│   ├── icon.png        ( ícone usado no cabeçalho e rodapé )
-│   └── logo.png        ( backup/referência )
-├── opencode.json       ( config do OpenCode )
-└── AGENTS.md           ( contexto do projeto )
+index.html                  home institucional (/)
+ilpi/                       hub, kit-ilpi, diagnostico-ilpi, manual/pop/pgrss
+odonto/                     diagnostico-odonto.html (RDC 1.002/2025)
+  apps-script/              backend do diagnóstico odonto (Code.gs)
+alimentacao/                hub + manual-de-boas-praticas
+estetica/                   hub + pop
+assets/                     logo/ícone/foto da home (cada segmento tem assets/ próprio)
+automacoes/README.md        índice das automações
+docs/                       organização dos repositórios
+vercel.json                 redirects/rewrites (links de anúncio e SEO dependem)
+sitemap.xml, robots.txt     SEO
 ```
 
-## Seções do site (âncoras)
-- `#inicio` — Hero com selo animado e CTAs
-- `#problema` — Riscos de não estar regularizado
-- `#servicos` — Grid de 8 serviços
-- `#segmentos` — Segmentos atendidos
-- `#processo` — Etapas do processo
-- `#diferenciais` — Diferenciais da empresa
-- `#kits` — Kits de documentação (ILPI, Estética, Alimentos)
-- `#faq` — Perguntas frequentes (accordion)
-- `#contato` — CTA final
+## Regras
 
-## Cores (variáveis CSS em :root)
-- --navy: #112941
-- --green: #2BAB4E
-- --gold: #B98526
-- --paper: #F6F7F2
+- Não mover/renomear página sem redirect em `vercel.json` + atualizar `sitemap.xml`.
+- Canonical/OG sempre com www: `https://www.legalsanitybrasil.com.br`.
+- `ilpi/kit-ilpi.html` usa CRLF; preservar.
+- Sem promessa de aprovação garantida. WhatsApp empresa: (12) 99163-2742.
+- Mudança grande: branch `backup-antes-<tema>-AAAA-MM-DD` antes.
+- Diagnóstico odonto: página única em `odonto/diagnostico-odonto.html`; `/odonto/diagnostico` só redireciona. Backend em `odonto/apps-script/` (ver README de lá antes de implantar).
 
 ## Contato
-- WhatsApp: (12) 99163-2742
-- E-mail: contato@legalsanitybrasil.com.br
-- Instagram: @legalsanitybrasil
 
-## Observações importantes
-- O site é uma página única (single page)
-- O selo giratório usa animação CSS
-- Menu mobile é toggle com JavaScript
-- Reveal on scroll usa IntersectionObserver
-- JSON-LD para dados estruturados (SEO)
-- Meta tags Open Graph e Twitter Cards
+- WhatsApp: (12) 99163-2742 · E-mail: contato@legalsanitybrasil.com.br · Instagram: @legalsanitybrasil
