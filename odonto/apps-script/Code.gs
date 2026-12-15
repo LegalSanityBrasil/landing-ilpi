@@ -38,7 +38,7 @@ var CONFIG = {
   SITE_URL: 'https://legalsanitybrasil.com.br',
   PRAZO_RDC: '2026-12-11T23:59:59-03:00',       // fim dos 360 dias (art. 182)
   PREFIXO_PROTOCOLO: 'LSB-ODO',
-  MAX_TENTATIVAS_PDF: 2
+  MAX_TENTATIVAS_PDF: 3
 };
 
 var HEADERS = [
@@ -1145,39 +1145,110 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
     { tamanho: 8, cor: '#5B6B7C' });
 
   // ----- Salvar Doc + PDF + DOCX na pasta do repo -----
+  // PDF e DOCX são exportados de forma INDEPENDENTE, com retentativas e
+  // fallback via endpoint de exportação do Drive. Antes, o getAs('pdf')
+  // sem try/catch derrubava gerarRelatorio inteiro quando a conversão
+  // falhava (erro transitório do Drive logo após saveAndClose/moveTo):
+  // o Doc existia, mas PDF e DOCX nunca eram gerados e o retorno era
+  // null, perdendo até o link do Doc na planilha/e-mail.
   var docId = doc.getId();
   var docUrl = doc.getUrl();
   doc.saveAndClose();
+  Utilities.sleep(1500); // dá tempo de o Drive consolidar o documento
 
   var pasta = obterPasta();
   var arquivoDoc = DriveApp.getFileById(docId);
-  try { arquivoDoc.moveTo(pasta); } catch (e) {}
+  try { arquivoDoc.moveTo(pasta); } catch (e) {
+    console.error('moveTo falhou (segue sem mover): ' + (e && e.message ? e.message : e));
+  }
 
-  var blob = arquivoDoc.getAs('application/pdf');
-  blob.setName('Diagnostico-RDC-1002-' + codigo + '.pdf');
-  var pdf = pasta.createFile(blob);
+  var errosExportacao = [];
+
+  var pdf = null;
   try {
-    pdf.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    pdf = exportarRelatorio_(arquivoDoc, pasta,
+      'application/pdf', 'Diagnostico-RDC-1002-' + codigo + '.pdf');
+    try {
+      pdf.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    } catch (e) {
+      console.error('Não foi possível tornar o PDF público: ' + (e && e.message ? e.message : e));
+    }
   } catch (e) {
-    console.error('Não foi possível tornar o PDF público: ' + (e && e.message ? e.message : e));
+    errosExportacao.push('PDF: ' + (e && e.message ? e.message : e));
+    console.error('PDF não gerado após retentativas: ' + (e && e.stack ? e.stack : e));
   }
 
   var docxUrl = '';
   try {
-    var docxBlob = arquivoDoc.getAs('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-      .setName('Diagnostico-RDC-1002-' + codigo + '.docx');
-    docxUrl = pasta.createFile(docxBlob).getUrl();
-  } catch (e) { console.error('DOCX não gerado: ' + e); }
+    var docx = exportarRelatorio_(arquivoDoc, pasta,
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'Diagnostico-RDC-1002-' + codigo + '.docx');
+    docxUrl = docx.getUrl();
+  } catch (e) {
+    errosExportacao.push('DOCX: ' + (e && e.message ? e.message : e));
+    console.error('DOCX não gerado após retentativas: ' + (e && e.stack ? e.stack : e));
+  }
 
   return {
     codigo: codigo,
     docId: docId,
     docUrl: docUrl,
     docxUrl: docxUrl,
-    pdfId: pdf.getId(),
-    pdfUrl: pdf.getUrl(),
-    pdfDownload: 'https://drive.google.com/uc?export=download&id=' + pdf.getId()
+    pdfId: pdf ? pdf.getId() : '',
+    pdfUrl: pdf ? pdf.getUrl() : '',
+    pdfDownload: pdf ? 'https://drive.google.com/uc?export=download&id=' + pdf.getId() : '',
+    errosExportacao: errosExportacao
   };
+}
+
+// Exporta o Doc para o mimeType pedido com retentativas.
+// 1ª via: DriveApp File.getAs (conversão nativa).
+// Fallback: endpoint oficial de exportação do Drive via UrlFetchApp
+// autenticado com o token do script — contorna falhas transitórias
+// do getAs ("Convert failed" / serviço indisponível) logo após criar
+// um documento grande/complexo. Lança erro só se todas as vias falharem.
+function exportarRelatorio_(arquivoDoc, pasta, mimeType, nome) {
+  var tentativas = Math.max(1, CONFIG.MAX_TENTATIVAS_PDF || 2);
+  var ultimoErro = null;
+
+  for (var i = 1; i <= tentativas; i++) {
+    try {
+      var blob = arquivoDoc.getAs(mimeType);
+      blob.setName(nome);
+      var criado = pasta.createFile(blob);
+      console.log('Exportado ' + nome + ' via getAs (tentativa ' + i + ')');
+      return criado;
+    } catch (e) {
+      ultimoErro = e;
+      console.error('getAs ' + mimeType + ' tentativa ' + i + '/' + tentativas +
+        ' falhou: ' + (e && e.message ? e.message : e));
+      if (i < tentativas) Utilities.sleep(2000 * i);
+    }
+  }
+
+  // Fallback: exportação HTTP autenticada
+  try {
+    var url = 'https://www.googleapis.com/drive/v3/files/' + arquivoDoc.getId() +
+      '/export?mimeType=' + encodeURIComponent(mimeType);
+    var resp = UrlFetchApp.fetch(url, {
+      headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+      muteHttpExceptions: true
+    });
+    var codigoHttp = resp.getResponseCode();
+    if (codigoHttp !== 200) {
+      throw new Error('Export HTTP ' + codigoHttp + ': ' +
+        String(resp.getContentText() || '').substring(0, 300));
+    }
+    var blobHttp = resp.getBlob();
+    blobHttp.setName(nome);
+    var criadoHttp = pasta.createFile(blobHttp);
+    console.log('Exportado ' + nome + ' via endpoint Drive (fallback)');
+    return criadoHttp;
+  } catch (e) {
+    console.error('Fallback de exportação ' + mimeType + ' falhou: ' +
+      (e && e.message ? e.message : e));
+    throw ultimoErro || e;
+  }
 }
 
 // Semáforo por seção das 25 perguntas: Vermelho se há falha crítica zerada,
@@ -1416,7 +1487,9 @@ function registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, 
     resultado.criticas,
     JSON.stringify(respostasBrutas),
     ref || '',
-    relatorio ? relatorio.pdfUrl : ('ERRO: ' + pdfErro),
+    relatorio && relatorio.pdfUrl ? relatorio.pdfUrl
+      : ('ERRO: ' + (pdfErro || (relatorio && relatorio.errosExportacao
+          ? relatorio.errosExportacao.join(' | ') : 'PDF não gerado'))),
     relatorio ? relatorio.docUrl : '',
     relatorio ? (relatorio.docxUrl || '') : '',
     dados.origem,
