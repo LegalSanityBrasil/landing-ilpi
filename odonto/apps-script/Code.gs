@@ -33,7 +33,8 @@
 var CONFIG = {
   NOME_EMPRESA: 'Legal Sanity Brasil',
   WHATSAPP: '5512991632742',                    // somente dígitos, com 55
-  EMAIL_NOTIFICACAO: 'contato@legalsanitybrasil.com.br',
+  EMAIL_NOTIFICACAO: 'legalsanitybrasil@gmail.com',
+  PRAZO_ENVIO: 'até 2 dias úteis',
   SITE_URL: 'https://legalsanitybrasil.com.br',
   PRAZO_RDC: '2026-12-11T23:59:59-03:00',       // fim dos 360 dias (art. 182)
   PREFIXO_PROTOCOLO: 'LSB-ODO',
@@ -57,7 +58,10 @@ var HEADERS = [
   'nivel',
   'criticas',
   'respostas_json',
+  'ref',
   'pdf_url',
+  'doc_url',
+  'docx_url',
   'origem',
   'pagina'
 ];
@@ -548,7 +552,8 @@ function doPost(e) {
     var respostasBrutas = extrairRespostas(p);
     var respostas = avaliarRespostas(respostasBrutas);
     var resultado = avaliar(respostas);
-    var protocolo = gerarProtocolo();
+    var protocolo = validarCodigo(p.codigo) || gerarProtocolo();
+    var ref = calcularRef(resultado);
 
     var relatorio = null;
     var pdfErro = '';
@@ -560,14 +565,14 @@ function doPost(e) {
     }
 
     try {
-      registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, pdfErro);
+      planilhaUrl = registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, pdfErro, ref);
     } catch (err) {
       console.error('Falha ao registrar lead: ' + (err && err.message ? err.message : err));
     }
 
     var emailEquipe = false;
     try {
-      emailEquipe = notificarEquipe(dados, resultado, protocolo, relatorio);
+      emailEquipe = notificarEquipe(dados, resultado, protocolo, relatorio, ref, planilhaUrl);
     } catch (err) {
       console.error('Falha ao notificar equipe: ' + (err && err.message ? err.message : err));
     }
@@ -1024,9 +1029,16 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
     console.error('Não foi possível tornar o PDF público: ' + (e && e.message ? e.message : e));
   }
 
+  var docxUrl = '';
+  try {
+    var docxBlob = arquivoDoc.getAs('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+      .setName('Diagnostico-RDC-1002-' + protocolo + '.docx');
+    docxUrl = pasta.createFile(docxBlob).getUrl();
+  } catch (e) { console.error('DOCX não gerado: ' + e); }
   return {
     docId: docId,
     docUrl: docUrl,
+    docxUrl: docxUrl,
     pdfId: pdf.getId(),
     pdfUrl: pdf.getUrl(),
     pdfDownload: 'https://drive.google.com/uc?export=download&id=' + pdf.getId()
@@ -1272,7 +1284,7 @@ function garantirCabecalho(ss) {
   }
 }
 
-function registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, pdfErro) {
+function registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, pdfErro, ref) {
   var ss = obterPlanilha();
   var aba = ss.getSheetByName('Leads');
   if (!aba) aba = ss.insertSheet('Leads');
@@ -1294,7 +1306,10 @@ function registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, 
     resultado.nivel,
     resultado.criticas,
     JSON.stringify(respostasBrutas),
+    ref || '',
     relatorio ? relatorio.pdfUrl : ('ERRO: ' + pdfErro),
+    relatorio ? relatorio.docUrl : '',
+    relatorio ? (relatorio.docxUrl || '') : '',
     dados.origem,
     dados.pagina
   ];
@@ -1306,20 +1321,28 @@ function registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, 
   } finally {
     lock.releaseLock();
   }
+  return ss.getUrl();
 }
 
 function gerarProtocolo() {
-  var agora = new Date();
-  var data = Utilities.formatDate(agora, 'America/Sao_Paulo', 'yyMMdd');
-  var sufixo = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return CONFIG.PREFIXO_PROTOCOLO + '-' + data + '-' + sufixo;
+  var carimbo = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'yyyyMMdd-HHmm');
+  var alfabeto = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', sufixo = '';
+  for (var i = 0; i < 4; i++) sufixo += alfabeto.charAt(Math.floor(Math.random() * alfabeto.length));
+  return CONFIG.PREFIXO_PROTOCOLO + '-' + carimbo + '-' + sufixo;
+}
+function validarCodigo(c) {
+  c = String(c || '').trim().toUpperCase();
+  return /^LSB-ODO-\d{8}-\d{4}-[A-Z2-9]{4}$/.test(c) ? c : '';
+}
+function calcularRef(resultado) {
+  return (resultado.criticas > 0 || resultado.score < 50) ? 'A' : (resultado.score < 85 ? 'B' : 'C');
 }
 
 // ============================================================
 // E-MAILS
 // ============================================================
 
-function notificarEquipe(dados, resultado, protocolo, relatorio) {
+function notificarEquipe(dados, resultado, protocolo, relatorio, ref, planilhaUrl) {
   if (!CONFIG.EMAIL_NOTIFICACAO) return false;
 
   var top = resultado.falhas.slice(0, 6).map(function (f) {
@@ -1342,18 +1365,21 @@ function notificarEquipe(dados, resultado, protocolo, relatorio) {
     + linhaEmail('Visita da VISA', dados.visita_label)
     + linhaEmail('WhatsApp', '<a href="' + whatsLink + '">' + escapeHtml(dados.whatsapp_original) + '</a>', true)
     + linhaEmail('E-mail', dados.email || 'não informado')
+    + linhaEmail('Ref', ref || '-')
+    + linhaEmail('Código', protocolo)
+    + linhaEmail('Prazo de envio ao lead', CONFIG.PRAZO_ENVIO)
     + linhaEmail('Score', resultado.score + '/100 · ' + resultado.nivel)
     + linhaEmail('Críticas', String(resultado.criticas))
     + linhaEmail('Origem', dados.origem)
     + '</table>'
     + (top ? '<h3 style="color:#0F2637;font-size:14px;margin:18px 0 6px">Principais pendências</h3><ul style="font-size:13px;margin:0;padding-left:18px">' + top + '</ul>' : '')
-    + (relatorio ? '<p style="margin:18px 0"><a href="' + relatorio.pdfUrl + '" style="background:#1F7A3D;color:#fff;text-decoration:none;padding:10px 16px;border-radius:6px;font-weight:bold;font-size:13px">Abrir relatório em PDF</a></p>' : '<p style="color:#B93A2B;font-size:12px">O PDF não foi gerado. Verifique o log do Apps Script.</p>')
+    + (relatorio ? '<p style="margin:18px 0;font-size:13px"><a href="' + relatorio.pdfUrl + '">PDF</a> · <a href="' + relatorio.docUrl + '">Doc</a>' + (relatorio.docxUrl ? ' · <a href="' + relatorio.docxUrl + '">DOCX editável</a>' : '') + (planilhaUrl ? ' · <a href="' + planilhaUrl + '">Planilha de leads</a>' : '') + '</p>' : '<p style="color:#B93A2B;font-size:12px">O PDF não foi gerado. Verifique o log do Apps Script.</p>')
     + '<p style="color:#7b8a96;font-size:11px;margin-top:18px">Mensagem automática do formulário de diagnóstico.</p>'
     + '</div>';
 
   var opcoes = {
     to: CONFIG.EMAIL_NOTIFICACAO,
-    subject: '[Diagnóstico RDC 1.002] ' + dados.nome_servico + ' — ' + resultado.score + '/100 (' + resultado.nivel + ')',
+    subject: '[Ref ' + (ref || '-') + '] Novo diagnóstico odonto ' + protocolo + ' — ' + dados.nome_servico + ' (' + dados.cidade + ') · ' + resultado.score + '/100',
     htmlBody: html
   };
   if (relatorio && relatorio.pdfId) {
@@ -1420,7 +1446,7 @@ function paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, emailL
     listaTop += '</ul>';
   }
 
-  var whatsTexto = 'Olá! Fiz o diagnóstico gratuito da RDC 1.002/2025 (protocolo ' + protocolo + ') e meu score foi ' + resultado.score + '/100. Quero ajuda com as não conformidades.';
+  var whatsTexto = 'Olá, sou ' + dados.nome_servico + ', respondi o diagnóstico gratuito de Odonto (código ' + protocolo + '). Pode me enviar o relatório por aqui?';
   var whatsLink = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(whatsTexto);
 
   var botoes = '';
@@ -1461,7 +1487,8 @@ function paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, emailL
     + '<div style="text-align:center"><div class="score"><strong>' + resultado.score + '</strong><span>de 100</span></div>'
     + '<div class="badge">Risco ' + escapeHtml(resultado.nivel) + '</div></div>'
     + '<p style="text-align:center;font-size:12px;color:#5b6b7a">' + resultado.criticas + ' não conformidade(s) crítica(s) · ' + resultado.falhas.length + ' ponto(s) de atenção</p>'
-    + '<p class="meta">Protocolo ' + escapeHtml(protocolo) + ' · ' + formatarData(new Date()) + '</p>'
+    + '<p class="meta">Código do relatório: <strong>' + escapeHtml(protocolo) + '</strong> · ' + formatarData(new Date()) + '</p>'
+    + '<p style="text-align:center;font-size:13px">Nossa equipe vai revisar as respostas e enviar o <strong>relatório completo ' + CONFIG.PRAZO_ENVIO + '</strong> pelo WhatsApp informado. Guarde o código acima e cite ao falar com a gente.</p>'
     + '<h2>O que priorizar agora</h2>'
     + listaTop
     + '<h2>Seu relatório completo</h2>'
@@ -1603,7 +1630,8 @@ function testeRapido() {
   var brutas = extrairRespostas(p);
   var respostas = avaliarRespostas(brutas);
   var resultado = avaliar(respostas);
-  var protocolo = gerarProtocolo();
+  var protocolo = validarCodigo(p.codigo) || gerarProtocolo();
+    var ref = calcularRef(resultado);
   var relatorio = gerarRelatorio(dados, respostas, resultado, protocolo);
   Logger.log('Score: ' + resultado.score + ' | Nível: ' + resultado.nivel + ' | Críticas: ' + resultado.criticas);
   Logger.log('PDF: ' + relatorio.pdfUrl);
