@@ -1202,53 +1202,95 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
 }
 
 // Exporta o Doc para o mimeType pedido com retentativas.
-// 1ª via: DriveApp File.getAs (conversão nativa).
-// Fallback: endpoint oficial de exportação do Drive via UrlFetchApp
-// autenticado com o token do script — contorna falhas transitórias
-// do getAs ("Convert failed" / serviço indisponível) logo após criar
-// um documento grande/complexo. Lança erro só se todas as vias falharem.
+// Correção DOCX (PDF gerava, DOCX não): o mimeType já era o correto
+// (application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+// = MimeType.MICROSOFT_WORD), mas o blob ia para createFile sem
+// setContentType explícito e reutilizando o handle do arquivo obtido
+// antes do moveTo/exportação do PDF. Sem content-type, o Drive pode
+// reimportar/converter o blob (ou recusar) em vez de gravar o .docx
+// binário; e handle obsoleto faz getAs falhar de forma intermitente.
+// Agora: re-busca o arquivo a cada tentativa, força nome+content-type,
+// valida bytes/assinatura/mime/tamanho do arquivo criado (descartando
+// inválido) e tem DOIS fallbacks HTTP autenticados.
+// 1ª via: DriveApp File.getAs. Fallbacks: Drive API v3 /export e
+// docs.google.com/document/d/<id>/export?format=docx|pdf.
 function exportarRelatorio_(arquivoDoc, pasta, mimeType, nome) {
-  var tentativas = Math.max(1, CONFIG.MAX_TENTATIVAS_PDF || 2);
-  var ultimoErro = null;
+  var docId = arquivoDoc.getId();
+  var tentativas = Math.max(1, CONFIG.MAX_TENTATIVAS_PDF || 3);
+  var erros = [];
+
+  function validarECriar_(blob, via) {
+    if (!blob) throw new Error(via + ': blob vazio');
+    blob.setName(nome);
+    blob.setContentType(mimeType); // ESSENCIAL p/ DOCX não ser reconvertido
+    var bytes = blob.getBytes();
+    if (!bytes || bytes.length < 1024) {
+      throw new Error(via + ': blob suspeito (' + (bytes ? bytes.length : 0) + ' bytes)');
+    }
+    // DOCX é um ZIP: assinatura "PK" (0x50 0x4B). Se não for, veio HTML/erro.
+    if (mimeType.indexOf('wordprocessingml') !== -1 &&
+        !(bytes[0] === 0x50 && bytes[1] === 0x4B)) {
+      throw new Error(via + ': conteúdo não é DOCX/ZIP (início: ' +
+        [bytes[0],bytes[1],bytes[2],bytes[3]].join(',') + ')');
+    }
+    var criado = pasta.createFile(blob);
+    var mimeCriado = criado.getMimeType();
+    var tamanho = criado.getSize();
+    console.log('Exportado ' + nome + ' via ' + via + ' | mime=' + mimeCriado +
+      ' | bytes=' + tamanho + ' | id=' + criado.getId());
+    if (!tamanho || tamanho < 1024) {
+      try { criado.setTrashed(true); } catch (e) {}
+      throw new Error(via + ': arquivo criado vazio (' + tamanho + ' bytes)');
+    }
+    // Google Docs nativo aqui = reconversão indesejada, não é o .docx pedido.
+    if (mimeCriado === 'application/vnd.google-apps.document') {
+      try { criado.setTrashed(true); } catch (e) {}
+      throw new Error(via + ': Drive reconverteu para Google Docs em vez de ' + mimeType);
+    }
+    return criado;
+  }
 
   for (var i = 1; i <= tentativas; i++) {
     try {
-      var blob = arquivoDoc.getAs(mimeType);
-      blob.setName(nome);
-      var criado = pasta.createFile(blob);
-      console.log('Exportado ' + nome + ' via getAs (tentativa ' + i + ')');
-      return criado;
+      var fresco = DriveApp.getFileById(docId); // handle novo a cada tentativa
+      return validarECriar_(fresco.getAs(mimeType), 'getAs tentativa ' + i);
     } catch (e) {
-      ultimoErro = e;
+      erros.push('getAs' + i + ': ' + (e && e.message ? e.message : e));
       console.error('getAs ' + mimeType + ' tentativa ' + i + '/' + tentativas +
         ' falhou: ' + (e && e.message ? e.message : e));
       if (i < tentativas) Utilities.sleep(2000 * i);
     }
   }
 
-  // Fallback: exportação HTTP autenticada
-  try {
-    var url = 'https://www.googleapis.com/drive/v3/files/' + arquivoDoc.getId() +
-      '/export?mimeType=' + encodeURIComponent(mimeType);
-    var resp = UrlFetchApp.fetch(url, {
-      headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
-      muteHttpExceptions: true
-    });
-    var codigoHttp = resp.getResponseCode();
-    if (codigoHttp !== 200) {
-      throw new Error('Export HTTP ' + codigoHttp + ': ' +
-        String(resp.getContentText() || '').substring(0, 300));
+  var formato = mimeType === 'application/pdf' ? 'pdf' : 'docx';
+  var urls = [
+    'https://www.googleapis.com/drive/v3/files/' + docId +
+      '/export?mimeType=' + encodeURIComponent(mimeType),
+    'https://docs.google.com/document/d/' + docId + '/export?format=' + formato
+  ];
+  for (var u = 0; u < urls.length; u++) {
+    try {
+      var resp = UrlFetchApp.fetch(urls[u], {
+        headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+        muteHttpExceptions: true,
+        followRedirects: true
+      });
+      var http = resp.getResponseCode();
+      var headers = resp.getHeaders() || {};
+      console.log('Export HTTP ' + nome + ' via ' + (u + 1) + ': status=' + http +
+        ' content-type=' + (headers['Content-Type'] || headers['content-type'] || '?'));
+      if (http !== 200) {
+        throw new Error('HTTP ' + http + ': ' +
+          String(resp.getContentText() || '').substring(0, 300));
+      }
+      return validarECriar_(resp.getBlob(), 'endpoint HTTP ' + (u + 1));
+    } catch (e) {
+      erros.push('http' + (u + 1) + ': ' + (e && e.message ? e.message : e));
+      console.error('Fallback HTTP ' + (u + 1) + ' ' + mimeType + ' falhou: ' +
+        (e && e.message ? e.message : e));
     }
-    var blobHttp = resp.getBlob();
-    blobHttp.setName(nome);
-    var criadoHttp = pasta.createFile(blobHttp);
-    console.log('Exportado ' + nome + ' via endpoint Drive (fallback)');
-    return criadoHttp;
-  } catch (e) {
-    console.error('Fallback de exportação ' + mimeType + ' falhou: ' +
-      (e && e.message ? e.message : e));
-    throw ultimoErro || e;
   }
+  throw new Error('Exportação ' + nome + ' falhou em todas as vias -> ' + erros.join(' | '));
 }
 
 // Semáforo por seção das 25 perguntas: Vermelho se há falha crítica zerada,
@@ -1497,7 +1539,7 @@ function registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, 
       : ('ERRO: ' + (pdfErro || (relatorio && relatorio.errosExportacao
           ? relatorio.errosExportacao.join(' | ') : 'PDF não gerado'))),
     relatorio ? relatorio.docUrl : '',
-    relatorio ? (relatorio.docxUrl || '') : '',
+    relatorio ? (relatorio.docxUrl || ('ERRO DOCX: ' + (relatorio.errosExportacao ? relatorio.errosExportacao.join(' | ') : 'não gerado'))) : '',
     dados.origem,
     dados.pagina
   ];
