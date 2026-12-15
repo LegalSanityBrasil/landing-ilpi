@@ -1323,8 +1323,14 @@ function escrever_(par, texto, op) {
 function paragrafo_(body, texto, op) { return escrever_(body.appendParagraph(''), texto, op); }
 function celula_(celula, texto, op) {
   op = op || {}; op.depois = op.depois != null ? op.depois : 2;
-  var p = celula.getChild(0).asParagraph();
-  if (p.getText()) p = celula.appendParagraph('');
+  var p = null;
+  try {
+    if (celula.getNumChildren && celula.getNumChildren() > 0) {
+      var filho = celula.getChild(0);
+      if (filho && filho.getType() === DocumentApp.ElementType.PARAGRAPH) p = filho.asParagraph();
+    }
+  } catch (e) { p = null; }
+  if (!p || p.getText()) p = celula.appendParagraph('');
   return escrever_(p, texto, op);
 }
 function eyebrow_(body, texto, antes) {
@@ -1340,7 +1346,7 @@ function tituloCapa_(body, texto) {
 }
 function secao_(body, num, titulo) {
   var p = body.appendParagraph('');
-  p.setSpacingBefore(13).setSpacingAfter(2).setKeepWithNext(true);
+  p.setSpacingBefore(13).setSpacingAfter(2);
   var n = p.appendText('0' + num + '  ');
   n.setFontFamily('Arial').setFontSize(11).setBold(true).setForegroundColor('#1E7A46');
   var t = p.appendText(titulo);
@@ -1354,7 +1360,7 @@ function bullet_(body, texto) {
 }
 function fase_(body, titulo, sub, cor, itens) {
   var p = body.appendParagraph('');
-  p.setSpacingBefore(8).setSpacingAfter(4).setKeepWithNext(true);
+  p.setSpacingBefore(8).setSpacingAfter(4);
   var t = p.appendText(titulo + '  ');
   t.setFontFamily('Arial').setFontSize(12).setBold(true).setForegroundColor(VISUAL.COR_NAVY);
   var s = p.appendText('— ' + sub);
