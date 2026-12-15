@@ -1263,10 +1263,15 @@ function exportarRelatorio_(arquivoDoc, pasta, mimeType, nome) {
   }
 
   var formato = mimeType === 'application/pdf' ? 'pdf' : 'docx';
+  // DOCX: docs.google PRIMEIRO. Drive v3/getAs retornaram
+  // unsupportedConversion neste documento (logo/ícones/tabelas), então
+  // não faz sentido gastar a 1ª via HTTP neles de novo.
   var urls = [
+    'https://docs.google.com/document/d/' + docId + '/export?format=' + formato,
+    'https://docs.google.com/feeds/download/documents/export/Export?id=' +
+      docId + '&exportFormat=' + formato,
     'https://www.googleapis.com/drive/v3/files/' + docId +
-      '/export?mimeType=' + encodeURIComponent(mimeType),
-    'https://docs.google.com/document/d/' + docId + '/export?format=' + formato
+      '/export?mimeType=' + encodeURIComponent(mimeType)
   ];
   for (var u = 0; u < urls.length; u++) {
     try {
@@ -1290,7 +1295,173 @@ function exportarRelatorio_(arquivoDoc, pasta, mimeType, nome) {
         (e && e.message ? e.message : e));
     }
   }
+  if (formato === 'docx') {
+    // Via 4: cópia SEM imagens (logo UrlFetch + ícones base64 são os
+    // suspeitos do unsupportedConversion) e exporta a cópia.
+    try {
+      return validarECriar_(exportarCopiaSemImagens_(docId), 'cópia sem imagens');
+    } catch (e) {
+      erros.push('copiaSemImagens: ' + (e && e.message ? e.message : e));
+      console.error('Cópia sem imagens falhou: ' + (e && e.message ? e.message : e));
+    }
+    // Via 5 (garantia): DOCX OOXML gerado por nós a partir do texto/
+    // tabelas do Doc. Editável, sem depender da conversão do Google.
+    try {
+      return validarECriar_(gerarDocxSimplificado_(docId, nome), 'OOXML próprio');
+    } catch (e) {
+      erros.push('ooxml: ' + (e && e.message ? e.message : e));
+      console.error('OOXML próprio falhou: ' + (e && e.stack ? e.stack : e));
+    }
+  }
   throw new Error('Exportação ' + nome + ' falhou em todas as vias -> ' + erros.join(' | '));
+}
+
+// Copia o Doc, remove todas as imagens inline (corpo/cabeçalho/rodapé)
+// e tenta exportar a cópia como DOCX. A cópia é descartada no fim.
+function exportarCopiaSemImagens_(docId) {
+  var copia = DriveApp.getFileById(docId).makeCopy('tmp-sem-imagens-' + docId);
+  try {
+    var docCopia = DocumentApp.openById(copia.getId());
+    var secoes = [docCopia.getBody()];
+    try { if (docCopia.getHeader()) secoes.push(docCopia.getHeader()); } catch (e) {}
+    try { if (docCopia.getFooter()) secoes.push(docCopia.getFooter()); } catch (e) {}
+    secoes.forEach(function (secao) {
+      try {
+        var imagens = secao.getImages ? secao.getImages() : [];
+        for (var i = imagens.length - 1; i >= 0; i--) {
+          try { imagens[i].removeFromParent(); } catch (e) {}
+        }
+      } catch (e) {}
+    });
+    docCopia.saveAndClose();
+    Utilities.sleep(1000);
+    var fresco = DriveApp.getFileById(copia.getId());
+    try {
+      return fresco.getAs('application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    } catch (e) {
+      var resp = UrlFetchApp.fetch(
+        'https://docs.google.com/document/d/' + copia.getId() + '/export?format=docx', {
+          headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+          muteHttpExceptions: true, followRedirects: true
+        });
+      if (resp.getResponseCode() !== 200) {
+        throw new Error('cópia sem imagens HTTP ' + resp.getResponseCode() + ': ' +
+          String(resp.getContentText() || '').substring(0, 200));
+      }
+      return resp.getBlob();
+    }
+  } finally {
+    try { copia.setTrashed(true); } catch (e) {}
+  }
+}
+
+function escaparXml_(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function paragrafoXml_(texto, estilo, negrito, tamanho) {
+  var linhas = String(texto || '').split(/\r?\n|\u000b/);
+  var runs = linhas.map(function (linha) {
+    return '<w:r><w:rPr>' + (negrito ? '<w:b/>' : '') +
+      '<w:sz w:val="' + (tamanho || 21) + '"/></w:rPr>' +
+      '<w:t xml:space="preserve">' + escaparXml_(linha) + '</w:t></w:r>';
+  }).join('<w:r><w:br/></w:r>');
+  return '<w:p><w:pPr>' + (estilo ? '<w:pStyle w:val="' + estilo + '"/>' : '') +
+    '<w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr>' + runs + '</w:p>';
+}
+
+// DOCX válido (OOXML) montado do conteúdo do Doc: parágrafos, títulos
+// e tabelas. Perde logo/ícones/cores, mas é editável e nunca depende
+// da conversão do Google — é o piso de garantia do relatório.
+function gerarDocxSimplificado_(docId, nome) {
+  var doc = DocumentApp.openById(docId);
+  var body = doc.getBody();
+  var partes = [];
+  for (var i = 0; i < body.getNumChildren(); i++) {
+    var filho = body.getChild(i);
+    var tipo = filho.getType();
+    if (tipo === DocumentApp.ElementType.TABLE) {
+      var tabela = filho.asTable();
+      var linhasXml = '';
+      for (var r = 0; r < tabela.getNumRows(); r++) {
+        var linha = tabela.getRow(r);
+        var celulas = '';
+        for (var c = 0; c < linha.getNumCells(); c++) {
+          celulas += '<w:tc><w:tcPr><w:shd w:fill="' +
+            (r === 0 ? '0F2B48' : (r % 2 ? 'F4F7FA' : 'FFFFFF')) + '"/></w:tcPr>' +
+            paragrafoXml_(linha.getCell(c).getText(), null, r === 0, 19) + '</w:tc>';
+        }
+        linhasXml += '<w:tr>' + celulas + '</w:tr>';
+      }
+      var numCols = tabela.getNumRows() ? tabela.getRow(0).getNumCells() : 1;
+      var grid = '<w:tblGrid>' + Array(numCols + 1).join('<w:gridCol w:w="2000"/>') + '</w:tblGrid>';
+      partes.push('<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>' +
+        '<w:tblBorders>' +
+        ['top','left','bottom','right','insideH','insideV'].map(function (b) {
+          return '<w:' + b + ' w:val="single" w:sz="4" w:color="D9E1E8"/>';
+        }).join('') + '</w:tblBorders></w:tblPr>' + grid + linhasXml + '</w:tbl>' +
+        paragrafoXml_('', null, false, 10));
+    } else if (tipo === DocumentApp.ElementType.PARAGRAPH ||
+               tipo === DocumentApp.ElementType.LIST_ITEM) {
+      var par = tipo === DocumentApp.ElementType.LIST_ITEM
+        ? filho.asListItem() : filho.asParagraph();
+      var texto = par.getText();
+      if (!texto || !texto.replace(/\s/g, '')) continue;
+      var heading = '';
+      try { heading = String(par.getHeading() || ''); } catch (e) {}
+      if (heading.indexOf('HEADING1') !== -1 || heading.indexOf('TITLE') !== -1) {
+        partes.push(paragrafoXml_(texto, 'Heading1', true, 32));
+      } else if (heading.indexOf('HEADING') !== -1) {
+        partes.push(paragrafoXml_(texto, 'Heading2', true, 26));
+      } else {
+        partes.push(paragrafoXml_(texto, null, false, 21));
+      }
+    }
+  }
+  if (!partes.length) throw new Error('Doc sem conteúdo extraível p/ DOCX');
+  var documentoXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:body>' + partes.join('') +
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+    '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>' +
+    '</w:body></w:document>';
+  var estilosXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>' +
+    '<w:sz w:val="21"/></w:rPr></w:rPrDefault></w:docDefaults>' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/>' +
+    '<w:basedOn w:val="Normal"/><w:rPr><w:b/><w:color w:val="0F2B48"/><w:sz w:val="32"/></w:rPr></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/>' +
+    '<w:basedOn w:val="Normal"/><w:rPr><w:b/><w:color w:val="0F2B48"/><w:sz w:val="26"/></w:rPr></w:style>' +
+    '</w:styles>';
+  var tiposXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+    '</Types>';
+  var relsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+    '</Relationships>';
+  var docRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>';
+  var zip = Utilities.zip([
+    Utilities.newBlob(tiposXml, 'application/xml', '[Content_Types].xml'),
+    Utilities.newBlob(relsXml, 'application/xml', '_rels/.rels'),
+    Utilities.newBlob(documentoXml, 'application/xml', 'word/document.xml'),
+    Utilities.newBlob(estilosXml, 'application/xml', 'word/styles.xml'),
+    Utilities.newBlob(docRelsXml, 'application/xml', 'word/_rels/document.xml.rels')
+  ], nome);
+  zip.setContentType('application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  zip.setName(nome);
+  return zip;
 }
 
 // Semáforo por seção das 25 perguntas: Vermelho se há falha crítica zerada,
