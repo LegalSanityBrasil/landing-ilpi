@@ -790,175 +790,252 @@ function classificar(score, criticas) {
 }
 
 // ============================================================
-// GERAÇÃO DO RELATÓRIO
+// GERAÇÃO DO RELATÓRIO — padrão visual v6
 // ============================================================
+// Merge: a lógica é a do repo (25 perguntas, score, protocolo LSB-ODO);
+// o layout é o v6 (capa editorial com logo, score visual, tabelas
+// elegantes, CTA de plano de ação, quem somos sem foto, contatos com
+// ícones). gerarRelatorio mantém a assinatura e o retorno que
+// doPost/registrarLead/notificarEquipe/enviarEmailLead/paginaResultado
+// esperam: { docId, docUrl, docxUrl, pdfId, pdfUrl, pdfDownload }
+// (+ codigo, igual ao protocolo, por conveniência).
+// Campos visuais que só existiam no CONFIG do v6 ficam em VISUAL,
+// para o CONFIG do repo permanecer intacto.
+
+var VISUAL = {
+  LOGO_URL: 'https://www.legalsanitybrasil.com.br/assets/logo.png',
+  COR_NAVY: '#0F2B48',
+  WHATSAPP_EXIBICAO: formatarWhatsapp(CONFIG.WHATSAPP) // (12) 99163-2742
+};
 
 function gerarRelatorio(dados, respostas, resultado, protocolo) {
-  var titulo = 'Diagnóstico RDC 1.002/2025 — ' + dados.nome_servico.slice(0, 60) + ' — ' + protocolo;
+  var nome = textoSeguro_(dados.nome_servico) || 'Clínica odontológica';
+  var codigo = protocolo; // LSB-ODO-AAAAMMDD-HHMM-XXXX (gerarProtocolo/validarCodigo)
+  var titulo = codigo + ' — Diagnóstico Odontológico — ' + nome.slice(0, 60);
   var doc = DocumentApp.create(titulo);
   var body = doc.getBody();
+  body.setMarginTop(48).setMarginBottom(32).setMarginLeft(54).setMarginRight(54);
+  var data = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy');
+  var score = resultado.score;
+  // Faixa visual do v6 (barra), sem substituir o nível de risco do repo.
+  var nivel = score >= 85 ? 'EXCELENTE' : score >= 70 ? 'BOM' : score >= 50 ? 'ATENÇÃO' : 'CRÍTICO';
+  var corRisco = resultado.nivel === 'Baixo' ? '#7FD1A3'
+    : resultado.nivel === 'Moderado' ? '#F5C97B' : '#F5B5B0';
+  var pendentes = resultado.falhas;
+  var dias = diasAposPrazo();
 
-  body.setMarginTop(36);
-  body.setMarginBottom(36);
-  body.setMarginLeft(42);
-  body.setMarginRight(42);
+  cabecalhoRodape_(doc, codigo);
 
-  var estilo = {};
-  estilo[DocumentApp.Attribute.FONT_FAMILY] = 'Arial';
-  estilo[DocumentApp.Attribute.FONT_SIZE] = 10;
-  body.setAttributes(estilo);
+  // ----- Capa -----
+  try {
+    var logo = UrlFetchApp.fetch(VISUAL.LOGO_URL).getBlob();
+    var imgPar = body.appendParagraph('');
+    imgPar.setSpacingAfter(10);
+    imgPar.appendInlineImage(logo).setWidth(110).setHeight(110);
+  } catch (e) { /* segue sem logo */ }
+  eyebrow_(body, 'Relatório de risco sanitário · Odontologia');
+  tituloCapa_(body, 'Diagnóstico de conformidade');
+  paragrafo_(body, 'RDC Anvisa nº 1.002/2025 — o que a fiscalização pode pedir, onde o serviço ' +
+    'está exposto e o caminho de adequação.', { tamanho: 12.5, cor: '#5B6B7C', alinhamento: 'LEFT', depois: 18 });
 
-  // Cabeçalho
-  addParagrafo(body, CONFIG.NOME_EMPRESA.toUpperCase(), {
-    tamanho: 8,
-    negrito: true,
-    cor: '#B98526',
-    espacoDepois: 2
+  var pill = body.appendTable();
+  var pillCell = pill.appendTableRow().appendTableCell('');
+  pillCell.setBackgroundColor('#F4F7FA');
+  celula_(pillCell, 'CÓDIGO DO RELATÓRIO · cite este código ao falar com a gente',
+    { tamanho: 7.5, cor: '#5B6B7C', negrito: true, centro: true });
+  celula_(pillCell, '**' + codigo + '**', { tamanho: 15, cor: VISUAL.COR_NAVY, centro: true });
+  semBordas_(pill);
+
+  var card = body.appendTable();
+  var linhaCard = card.appendTableRow();
+  var cInfo = linhaCard.appendTableCell(''); cInfo.setBackgroundColor('#F4F7FA');
+  celula_(cInfo, 'SERVIÇO AVALIADO', { tamanho: 8, cor: '#1E7A46', negrito: true });
+  celula_(cInfo, '**' + nome + '**', { tamanho: 12.5, cor: VISUAL.COR_NAVY });
+  celula_(cInfo, dados.tipo_label + ' · ' + textoSeguro_(dados.cidade), { tamanho: 9.5, cor: '#5B6B7C' });
+  celula_(cInfo, dados.num_consultorios + ' consultório(s) · ' + dados.sedacao_label,
+    { tamanho: 9.5, cor: '#5B6B7C' });
+  if (dados.whatsapp) {
+    celula_(cInfo, 'WhatsApp do responsável: ' + formatarWhatsapp(dados.whatsapp),
+      { tamanho: 9.5, cor: '#5B6B7C' });
+  }
+  var cScore = linhaCard.appendTableCell(''); cScore.setBackgroundColor(VISUAL.COR_NAVY);
+  celula_(cScore, 'LEGAL SANITY SCORE™', { tamanho: 8, cor: '#B9CBD9', negrito: true, centro: true });
+  celula_(cScore, '**' + score + ' / 100**', { tamanho: 28, cor: '#FFFFFF', centro: true });
+  celula_(cScore, 'RISCO ' + resultado.nivel.toUpperCase() + ' · ' + nivel,
+    { tamanho: 9.5, cor: corRisco, negrito: true, centro: true });
+  semBordas_(card);
+
+  var meta = body.appendTable(); var linhaMeta = meta.appendTableRow();
+  [['DATA DE EMISSÃO', data], ['NORMA DE REFERÊNCIA', 'RDC Anvisa nº 1.002/2025'],
+   ['PRAZO DE ADEQUAÇÃO', dias > 0 ? 'Encerrado em 11/12/2026' : 'Até 11/12/2026']].forEach(function (par) {
+    var c = linhaMeta.appendTableCell('');
+    celula_(c, par[0], { tamanho: 7.5, cor: '#5B6B7C', negrito: true });
+    celula_(c, '**' + par[1] + '**', { tamanho: 10, cor: VISUAL.COR_NAVY });
   });
-  addParagrafo(body, 'Diagnóstico de adequação à RDC ANVISA nº 1.002/2025', {
-    tamanho: 20,
-    negrito: true,
-    cor: '#0F2637',
-    espacoDepois: 2
-  });
-  addParagrafo(body, 'Serviços de assistência odontológica e laboratórios de prótese dentária', {
-    tamanho: 10,
-    cor: '#5b6b7a',
-    espacoDepois: 6
-  });
-  body.appendHorizontalRule();
+  semBordas_(meta);
+  paragrafo_(body, 'Documento orientativo, elaborado a partir das respostas declaradas no ' +
+    'diagnóstico gratuito. Não substitui a análise documental completa do caso nem garante ' +
+    'aprovação em fiscalização.', { tamanho: 8.5, cor: '#5B6B7C', italico: true, antes: 8 });
 
-  addParagrafo(body, 'Relatório confidencial · Protocolo ' + protocolo + ' · ' + formatarData(new Date()), {
-    tamanho: 8,
-    cor: '#7b8a96',
-    espacoAntes: 4,
-    espacoDepois: 10
-  });
+  eyebrow_(body, 'Neste relatório', 14);
+  ['Carta executiva e indicador de desempenho', 'O que a RDC 1.002/2025 passou a cobrar',
+   'Diagnóstico de conformidade por área', 'Não conformidades, riscos e enquadramento legal',
+   'Plano de ação em fases', 'Próximo passo com a Legal Sanity Brasil', 'Quem somos']
+    .forEach(function (t, idx) {
+      paragrafo_(body, '**0' + (idx + 1) + '**   ' + t, { alinhamento: 'LEFT', depois: 2 });
+    });
+  body.appendPageBreak();
 
-  // Dados do serviço
-  addTituloSecao(body, 'DADOS DO SERVIÇO');
-  addTabelaDados(body, [
-    ['Serviço', dados.nome_servico],
-    ['Cidade / UF', dados.cidade],
-    ['Tipo', dados.tipo_label],
-    ['Consultórios', String(dados.num_consultorios)],
-    ['Sedação', dados.sedacao_label],
-    ['Licença em 16/12/2025', dados.licenciado_label],
-    ['Última visita da VISA', dados.visita_label],
-    ['Autoavaliação', dados.auto_label]
+  // ----- 01 Carta executiva + score -----
+  secao_(body, 1, 'Carta executiva e indicador de desempenho');
+  paragrafo_(body, 'Prezada equipe de **' + nome + '**,', { alinhamento: 'LEFT', depois: 8 });
+  paragrafo_(body, 'Este parecer foi elaborado com base nas respostas fornecidas no diagnóstico ' +
+    'gratuito e em análise técnica alinhada à **RDC Anvisa nº 1.002/2025**, a primeira norma ' +
+    'nacional de Boas Práticas para serviços de assistência odontológica. O prazo de **360 dias** ' +
+    'concedido aos serviços já licenciados terminou em **11/12/2026**: desde então, a norma é ' +
+    'exigível integralmente em fiscalização. Clínica nova ou sem licença já devia cumpri-la desde o início.');
+  if (dias > 0) {
+    paragrafo_(body, '**O prazo de adequação venceu** há ' + dias + ' dia(s) (art. 182). Quem não ' +
+      'estava regularizado em 16/12/2025 é tratado como estabelecimento novo e precisa cumprir a ' +
+      'norma na íntegra; a fiscalização pode cobrar os itens a qualquer momento.');
+  }
+  paragrafo_(body, resumoExecutivo(dados, resultado));
+  paragrafo_(body, 'O objetivo deste relatório é mostrar, com clareza, **onde o serviço está exposto ' +
+    'hoje** e qual é o caminho de adequação — para que a fiscalização encontre documentos, ' +
+    'registros e rotina, e não lacunas. O indicador abaixo resume o ponto de partida; as seções ' +
+    'seguintes detalham cada achado e o plano para corrigi-lo.', { depois: 12 });
+
+  eyebrow_(body, 'Legal Sanity Score™ — preliminar');
+  var barra = body.appendTable(); var linhaBarra = barra.appendTableRow();
+  [['CRÍTICO', 'abaixo de 50', '#B42318'], ['ATENÇÃO', '50–69', '#B54708'],
+   ['BOM', '70–84', '#1565C0'], ['EXCELENTE', '85–100', '#067647']].forEach(function (f) {
+    var atual = f[0] === nivel;
+    var c = linhaBarra.appendTableCell('');
+    c.setBackgroundColor(atual ? f[2] : '#F4F7FA');
+    celula_(c, '**' + f[0] + '**', { tamanho: 9.5, cor: atual ? '#FFFFFF' : '#5B6B7C', centro: true });
+    celula_(c, f[1] + (atual ? ' · você está aqui: ' + score : ''),
+      { tamanho: 8, cor: atual ? '#FFFFFF' : '#5B6B7C', centro: true });
+  });
+  semBordas_(barra);
+  paragrafo_(body, 'Leitura do indicador: **risco ' + resultado.nivel.toLowerCase() + '**, com ' +
+    resultado.criticas + ' não conformidade(s) crítica(s) e ' + pendentes.length +
+    ' ponto(s) de atenção em ' + resultado.avaliados + ' itens avaliados. ' +
+    (pendentes.length
+      ? 'Há lacunas em áreas que a fiscalização cobra de forma direta, o que pede **plano de ação corretivo**, detalhado na seção 05.'
+      : 'Nenhuma não conformidade foi identificada nas respostas; o passo seguinte é a confirmação documental.'),
+    { antes: 8 });
+  paragrafo_(body, 'Este resultado reflete as respostas fornecidas e não substitui uma inspeção ' +
+    'sanitária presencial.', { tamanho: 8.5, cor: '#5B6B7C', italico: true });
+
+  eyebrow_(body, 'Dados do serviço', 14);
+  tabela_(body, null, [
+    ['**Serviço**', nome],
+    ['**Cidade / UF**', textoSeguro_(dados.cidade)],
+    ['**Tipo**', dados.tipo_label],
+    ['**Consultórios**', String(dados.num_consultorios)],
+    ['**Sedação**', dados.sedacao_label],
+    ['**Licença em 16/12/2025**', dados.licenciado_label],
+    ['**Última visita da VISA**', dados.visita_label],
+    ['**Autoavaliação**', dados.auto_label]
   ]);
 
-  // Prazo
-  var dias = diasAposPrazo();
-  if (dias > 0) {
-    addCallout(
-      body,
-      'O PRAZO DE ADEQUAÇÃO VENCEU',
-      'O prazo de 360 dias do art. 182 terminou em 11/12/2026. Já se passaram ' + dias + ' dia(s). ' +
-      'Quem não estava regularizado em 16/12/2025 é tratado como estabelecimento novo e precisa cumprir a norma na íntegra. ' +
-      'A fiscalização pode cobrar os itens a qualquer momento.',
-      '#FBF3E4'
-    );
-  } else {
-    addCallout(
-      body,
-      'PRAZO DE ADEQUAÇÃO',
-      'O prazo de 360 dias do art. 182 termina em 11/12/2026. Use este relatório para priorizar o que falta.',
-      '#FBF3E4'
-    );
-  }
+  // ----- 02 Alterações da RDC -----
+  secao_(body, 2, 'O que a RDC 1.002/2025 passou a cobrar');
+  paragrafo_(body, 'As principais alterações que passaram a ser exigíveis de clínicas e consultórios odontológicos:',
+    { cor: '#5B6B7C', depois: 8 });
+  tabela_(body, null, [
+    ['**Responsável técnico e substituto**', 'RT e substituto **corresponsáveis** pelo serviço (art. 5º).'],
+    ['**Série de Documentos de Boas Práticas**', '**POPs**, protocolos e planos escritos, aprovados pelo responsável legal, com **ciência da equipe** e revisão a cada **2 anos** (arts. 6º, 110–113).'],
+    ['**Esterilização comprovada**', 'Só **autoclave** — estufa e UV proibidas (art. 84); **indicador biológico semanal** (art. 89); **registro de cada carga** guardado por **5 anos** (arts. 91–92); validade do pacote de **6 meses** sem estudo de validação (art. 82).'],
+    ['**Resíduos — PGRSS**', 'Plano conforme a **RDC 222/2018**, incluindo revelador, fixador e amálgama (arts. 122–126).'],
+    ['**Segurança do paciente e capacitação**', 'Plano/Núcleo de Segurança do Paciente para **2 ou mais consultórios** (arts. 117–118) e **capacitação registrada** da equipe (art. 114).'],
+    ['**Licença sanitária prévia**', 'Funcionamento condicionado à **licença** compatível com atividades e estrutura (art. 8º).']
+  ]);
 
-  // Score
-  addTituloSecao(body, 'RESULTADO DO DIAGNÓSTICO');
-  addTabelaScore(body, resultado);
-  addParagrafo(body, resumoExecutivo(dados, resultado), {
-    tamanho: 10,
-    cor: '#213547',
-    espacoAntes: 8,
-    espacoDepois: 4
+
+  var notaLocal = body.appendTable();
+  var notaCell = notaLocal.appendTableRow().appendTableCell('');
+  notaCell.setBackgroundColor('#F4F7FA');
+  celula_(notaCell, 'LEGISLAÇÃO LOCAL', { tamanho: 7.5, cor: '#1E7A46', negrito: true });
+  celula_(notaCell, 'Além das normas federais da Anvisa, **estados e municípios podem editar ' +
+    'legislações sanitárias próprias**, com exigências adicionais para o licenciamento e o ' +
+    'funcionamento de serviços odontológicos. Por isso, a adequação completa considera também a ' +
+    '**norma local aplicável** ao endereço da clínica — é essa leitura combinada que a fiscalização ' +
+    'municipal ou estadual faz na visita.', { tamanho: 9.5 });
+  semBordas_(notaLocal);
+  eyebrow_(body, 'Detalhamento das mudanças', 14);
+  MUDANCAS.forEach(function (mudanca) { bullet_(body, mudanca); });
+
+  // ----- 03 Diagnóstico por área (seções das 25 perguntas) -----
+  secao_(body, 3, 'Diagnóstico de conformidade por área');
+  paragrafo_(body, 'Avaliação a partir das respostas declaradas, área por área:', { cor: '#5B6B7C', depois: 8 });
+  var diag = body.appendTable();
+  cabecalho_(diag, ['ÁREA', 'SITUAÇÃO', 'O QUE ENCONTRAMOS']);
+  diagnosticoPorSecao_(respostas, resultado).forEach(function (x, idx) {
+    var linha = diag.appendTableRow();
+    var c0 = linha.appendTableCell(''); if (idx % 2) c0.setBackgroundColor('#F4F7FA');
+    celula_(c0, '**' + x.area + '**', { tamanho: 9.5, cor: VISUAL.COR_NAVY });
+    var c1 = linha.appendTableCell('');
+    c1.setBackgroundColor(x.status === 'Vermelho' ? '#FDECEA' : x.status === 'Amarelo' ? '#FFF4E0' : '#E6F4EA');
+    celula_(c1, '**' + x.status.toUpperCase() + '**',
+      { tamanho: 8.5, centro: true,
+        cor: x.status === 'Vermelho' ? '#B42318' : x.status === 'Amarelo' ? '#B54708' : '#067647' });
+    var c2 = linha.appendTableCell(''); if (idx % 2) c2.setBackgroundColor('#F4F7FA');
+    celula_(c2, x.achado, { tamanho: 9.5 });
   });
-  addParagrafo(body, 'Este resultado reflete as respostas fornecidas e não substitui uma inspeção sanitária presencial.', {
-    tamanho: 8,
-    italico: true,
-    cor: '#7b8a96',
-    espacoDepois: 6
-  });
+  bordasFinas_(diag);
 
-  // Resumo executivo
-  addTituloSecao(body, 'RESUMO EXECUTIVO');
-  var prioridades = resultado.falhas.filter(function (f) {
-    return f.prioridade === 'Crítica' || f.prioridade === 'Alta';
-  }).slice(0, 6);
-
-  if (prioridades.length === 0) {
-    addParagrafo(body, 'Nenhuma não conformidade crítica ou alta foi identificada nas respostas. Mantenha os registros e reavalie a cada 6 meses.', {
-      tamanho: 10,
-      cor: '#1F7A3D'
-    });
-  } else {
-    addParagrafo(body, 'Priorize estes pontos. Eles concentram o maior risco de autuação, interdição ou comprometimento da segurança do paciente:', {
-      tamanho: 10,
-      espacoDepois: 4
-    });
-    for (var i = 0; i < prioridades.length; i++) {
-      addBullet(body, prioridades[i].titulo + ' — ' + prioridades[i].prioridade + ' (' + prioridades[i].artigo + ')');
-    }
-  }
-
-  // O que mudou
-  addTituloSecao(body, 'O QUE MUDOU NA RDC 1.002/2025');
-  addParagrafo(body, 'A norma não é uma atualização pontual. Ela reorganiza o funcionamento do serviço em torno de gestão de risco, processamento de dispositivos médicos e segurança do paciente.', {
-    tamanho: 9.5,
-    espacoDepois: 4
-  });
-  for (var m = 0; m < MUDANCAS.length; m++) {
-    addBullet(body, MUDANCAS[m], { tamanho: 9.5 });
-  }
-
-  // Não conformidades
-  addTituloSecao(body, 'NÃO CONFORMIDADES IDENTIFICADAS');
-  if (resultado.falhas.length === 0) {
-    addParagrafo(body, 'Nenhuma não conformidade foi identificada nas respostas. Isso não significa dispensa de inspeção: mantenha a SDBPF, os registros e as evidências atualizadas.', {
-      tamanho: 10,
-      cor: '#1F7A3D'
-    });
-  } else {
-    addParagrafo(body, 'Foram identificados ' + resultado.falhas.length + ' ponto(s) de atenção, organizados por bloco da norma. A prioridade considera criticidade, peso do item e resposta fornecida.', {
-      tamanho: 9.5,
-      espacoDepois: 6
-    });
-
-    for (var s = 0; s < SECOES.length; s++) {
-      var secao = SECOES[s];
-      var itens = resultado.falhas.filter(function (f) { return f.secao === secao; });
-      if (itens.length === 0) continue;
-
-      addSubtitulo(body, secao);
-      for (var j = 0; j < itens.length; j++) {
-        addItemNaoConformidade(body, itens[j], j + 1);
-      }
-    }
-  }
-
-  // Conformidades
   if (resultado.conformes.length > 0) {
-    addTituloSecao(body, 'PONTOS EM CONFORMIDADE');
-    addParagrafo(body, 'Itens que, pelas respostas, atendem à exigência. Mantenha as evidências disponíveis para a fiscalização.', {
-      tamanho: 9.5,
-      espacoDepois: 4
+    eyebrow_(body, 'Pontos em conformidade', 14);
+    paragrafo_(body, 'Itens que, pelas respostas, atendem à exigência. Mantenha as evidências ' +
+      'disponíveis para a fiscalização:', { cor: '#5B6B7C', depois: 8 });
+    resultado.conformes.forEach(function (item) {
+      bullet_(body, '**' + item.titulo + '** (' + item.artigo + ')');
     });
-    for (var c = 0; c < resultado.conformes.length; c++) {
-      addBullet(body, resultado.conformes[c].titulo + ' (' + resultado.conformes[c].artigo + ')', { tamanho: 9.5 });
-    }
   }
 
-  // Plano de ação
-  addTituloSecao(body, 'PLANO DE AÇÃO — 30, 60 E 90 DIAS');
-  addPlanoAcao(body, resultado);
+  // ----- 04 Não conformidades -----
+  secao_(body, 4, 'Não conformidades, riscos e enquadramento legal');
+  if (!pendentes.length) {
+    paragrafo_(body, 'Nenhuma não conformidade foi identificada a partir das respostas. Isso não ' +
+      'significa dispensa de inspeção: mantenha a SDBPF, os registros e as evidências atualizadas.');
+  } else {
+    paragrafo_(body, 'Foram identificados **' + pendentes.length + ' ponto(s) de atenção**, do mais ' +
+      'crítico ao menos urgente. A prioridade considera criticidade, peso do item e resposta fornecida.',
+      { cor: '#5B6B7C', depois: 8 });
+    tabela_(body, ['ITEM', 'ACHADO', 'O QUE FAZER', 'FUNDAMENTO'], pendentes.map(function (item) {
+      return [
+        '**' + item.titulo + '** — prioridade ' + item.prioridade,
+        'Sua resposta: ' + item.resposta + '. ' + item.porque +
+          (item.incerto ? ' Atenção: "não sei" foi tratado como pendência; confirme a informação.' : ''),
+        item.recomendacao,
+        item.artigo
+      ];
+    }));
+  }
+  paragrafo_(body, 'Descumprir a norma é **infração sanitária** (Lei nº 6.437/1977), com ' +
+    'penalidades que vão de advertência e multa até **interdição** e cancelamento da licença.', { antes: 10 });
 
-  // Checklist
-  addTituloSecao(body, 'CHECKLIST PARA A PRÓXIMA VISTORIA');
-  var checklist = [
+  // ----- 05 Plano em fases (horizontes 30/60/90 do repo) -----
+  secao_(body, 5, 'Plano de ação em fases');
+  paragrafo_(body, 'Ordem recomendada de correção, do que estanca o risco ao que mantém a conformidade:',
+    { cor: '#5B6B7C', depois: 8 });
+  function itensDaFase(prioridades) {
+    return pendentes.filter(function (item) {
+      return prioridades.indexOf(item.prioridade) !== -1;
+    }).map(function (item) { return '**' + item.titulo + '** — ' + item.recomendacao; });
+  }
+  fase_(body, 'Fase imediata — 0 a 30 dias', 'conter o risco', '#B42318', itensDaFase(['Crítica']));
+  fase_(body, 'Fase de 31 a 60 dias', 'organizar a operação', '#B54708', itensDaFase(['Alta']));
+  fase_(body, 'Fase de 61 a 90 dias', 'consolidar e documentar', '#067647', itensDaFase(['Média', 'Baixa']));
+  fase_(body, 'Estruturação contínua', 'manter a conformidade', '#067647', [
+    'Implantar a **Série de Documentos de Boas Práticas**, com ciência da equipe e revisão programada.',
+    'Rotina de **registros**: esterilização, capacitação, manutenção e manifestos de resíduos arquivados.',
+    '**Auditoria interna** periódica, com evidências organizadas na Pasta Sanitária.'
+  ]);
+
+  eyebrow_(body, 'Checklist para a próxima vistoria', 14);
+  [
     'Licença sanitária vigente e protocolo de renovação, se aplicável.',
     'PBA aprovado, compatível com a planta atual.',
     'Designação formal do RT e do RT substituto.',
@@ -971,47 +1048,103 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
     'Comprovantes de treinamento, entrega de EPI e protocolo de acidente biológico.',
     'Levantamento radiométrico, avental plumbíneo e Programa de Proteção Radiológica.',
     'PGTS e registros de manutenção/calibração dos equipamentos.'
+  ].forEach(function (item) { bullet_(body, item); });
+
+  // ----- 06 CTA comercial -----
+  body.appendPageBreak();
+  secao_(body, 6, 'Próximo passo com a Legal Sanity Brasil');
+  paragrafo_(body, 'Este diagnóstico gratuito mostra **onde estão as lacunas**. Fechar as lacunas é ' +
+    'o trabalho da **Legal Sanity Brasil** — consultoria jurídica e sanitária com equipe jurídica ' +
+    'e técnica especializada, atendimento online em todo o Brasil:');
+  ['**Plano de ação** de adequação à RDC 1.002/2025, priorizado por risco e prazo;',
+   '**Documentos obrigatórios** prontos e editáveis: POPs, Série de Documentos de Boas Práticas, PGRSS, protocolos e registros de esterilização;',
+   '**Regularização** de licença sanitária e formalização de RT e substituto;',
+   '**Defesa em auto de infração** e acompanhamento em fiscalização, quando houver;',
+   '**Treinamento e implantação** com a equipe, para o documento virar rotina.'
+  ].forEach(function (item) { bullet_(body, item); });
+
+  var cta = body.appendTable();
+  var ctaCell = cta.appendTableRow().appendTableCell('');
+  ctaCell.setBackgroundColor(VISUAL.COR_NAVY);
+  celula_(ctaCell, 'PRÓXIMO PASSO', { tamanho: 8, cor: '#7FD1A3', negrito: true, centro: true });
+  celula_(ctaCell, '**Quer o plano de ação completo da sua clínica?**',
+    { tamanho: 17, cor: '#FFFFFF', centro: true });
+  celula_(ctaCell, 'A gente transforma este diagnóstico em **adequação feita**: documentos, ' +
+    'registros, regularização e equipe treinada — com ordem, prazo e evidência para a fiscalização.',
+    { tamanho: 10.5, cor: '#DCE6F0', centro: true });
+  var btnPar = ctaCell.appendParagraph('');
+  btnPar.setAlignment(DocumentApp.HorizontalAlignment.CENTER);
+  btnPar.setBackgroundColor('#1E7A46');
+  var btnTexto = btnPar.appendText('Falar agora no WhatsApp · ' + VISUAL.WHATSAPP_EXIBICAO);
+  btnTexto.setFontFamily('Arial').setFontSize(12).setBold(true)
+    .setForegroundColor('#FFFFFF').setUnderline(false)
+    .setLinkUrl('https://wa.me/' + CONFIG.WHATSAPP +
+      '?text=' + encodeURIComponent('Olá! Recebi o relatório ' + codigo +
+        ' e quero o plano de ação completo da minha clínica.'));
+  celula_(ctaCell, 'Cite o código **' + codigo + '** — assim a gente localiza seu relatório na hora.',
+    { tamanho: 9.5, cor: '#B9CBD9', centro: true });
+  celula_(ctaCell, 'Sem compromisso e sem promessa de aprovação garantida.',
+    { tamanho: 8.5, cor: '#8FA6BB', centro: true });
+  semBordas_(cta);
+
+  // ----- 07 Quem somos -----
+  body.appendPageBreak();
+  eyebrow_(body, 'Quem somos');
+  var qsTitulo = paragrafo_(body, 'Conformidade é cuidado.',
+    { tamanho: 26, cor: VISUAL.COR_NAVY, negrito: true, alinhamento: 'LEFT', depois: 4 });
+  qsTitulo.setLineSpacing(1.08);
+  paragrafo_(body, 'Regularize. Proteja. Tranquilize.',
+    { tamanho: 13, cor: '#1E7A46', negrito: true, alinhamento: 'LEFT', depois: 14 });
+  paragrafo_(body, 'A **Legal Sanity Brasil** é uma consultoria **jurídico-sanitária** que une, no ' +
+    'mesmo time, **advogados de Direito Sanitário** e **consultores técnicos** especializados. ' +
+    'Atendemos **100% online, em todo o Brasil**, empresas e estabelecimentos sujeitos à ' +
+    'vigilância sanitária — saúde, alimentação, estética e outros segmentos regulados.');
+  paragrafo_(body, 'Nosso trabalho é tirar o estabelecimento do risco e colocar na ' +
+    '**conformidade comprovável**: documentos obrigatórios prontos e editáveis, regularização de ' +
+    'licença, plano de ação de adequação às normas da Anvisa, defesa em autos de infração e ' +
+    'treinamento de equipe. Não entregamos papel por papel: entregamos **rotina que a fiscalização reconhece**.');
+  paragrafo_(body, 'Atuamos com as verticais **Legal Med** (saúde) e **Legal Food** (alimentos), ' +
+    'kits de documentação por segmento e diagnósticos gratuitos que mostram, antes de qualquer ' +
+    'contrato, onde o estabelecimento está exposto.', { depois: 14 });
+
+  // Contatos: um embaixo do outro, com ícone de cada canal.
+  eyebrow_(body, 'Fale com a gente', 14);
+  var contatos = [
+    ['WHATSAPP', VISUAL.WHATSAPP_EXIBICAO, 'iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAflBMVEUUbkrT5dujybQgeyIdekUBqFSIuZ4Dai8dekYdekUA/wC31MNZnXd8sZMjmSgng08hgUgA/39VqlUAAH9VVVUdekUAAAD9/v0igkwhfEgQcTp0rIwEfT5RmHAdekYAf38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABPfjZCAAAAIHRSTlMb//8EXQP//7TVAf///wb/TQIDAgP+AP/+////Bf+TAorKZp0AAAPtSURBVHjarZiJkqQgDIYRFK/umb1QEJD3f8sNisqhtrqbqZoaHf1MfkMMQd2pGaXIZEqh5vRKdAaJ/tmo4j7IKPtboR/5OFn+A02XFugWCBF4PsorxvhqjFVjbi9Xl0EG1EBjzezNvlnamFu3roHgieBLBFlhrM5VZ8xnEJxAh5iZVef79wVWdGo8xUyoCk3xn4BIhz5ipgDBKXMMapouZ9eMVyq8FwXuqIqzqySGgkTwQKQh1znWAhLy4rrJEUAqdkBG3ePMPqEEpLr7HEsiEUh1+QMOr76KJgDZ/HlifFxkciDzjAOk3CGQc2jcCUxY2z3wrP4iGwilgdmbBmvu7+UggYFLxQoquppHKQI3cS0pbjNnLaZSc3s+RqGGOFARrTDACE2zfscyqkWEcnpbkAlTSAx8n7Kw+CCiZPo9gUygELgj+3PLZOAUqEQmUPDKBBNt/9Ew80m1caCi9jh8iUrqyV7O5qP34pSIFwqKk3pVR5aDwK0sndEWs6FcQH07BLHZKuevMuHrowdu9XAGD+CD3v772hTnFSkAVDSVB/JeF7UgX2Mx4O2o9V+dgs9p06ndyDIqSh1KrEuOsz2QjQ0FEolhFiHDeig5nd+QfNP3fD/l5aAdS8agqBDByweKKIXLyVYPEC7kVub8ZCXXeEqAILkJSioa57A6l6Cw7nGJcUl7R+ozIA9RVzCBdiqIYAsnK3X21vTNZabFos53smwhJbsUJDzJ9cslOmXCSQZ0UCdG7YFA8dUh2VP3xl+yx1uCiSseAYiuCmXrmtDws+T8ZdDybFxuqcTKMlsz9TaIY7l6hFePcAKyGqUftA3UgkauqFDQ6BDEq+7PKah/vcRcVmBBrCVkB2TzqEi+IB4Il7p9U4ylbvUq0QGo6b6OQVDdAEZpiXu5nUxBdq11P0n8LfKrBdWM9T2klncuFRvKoy1s4wkIkvL1kuHHKQaJWhlb2GK1Q9Be6Y9AINHcUJJYo/YeCFrcLwv6laSklqem4zWrmrnRT3ri4YMlL//X0tbUO/3Mie11kq6J4OyxwfowroloGlU/B7kmGT3vRFeHtkbLdlrfjx2a+qy1k/xPzehjvWHnVsQNe8X/IbANRBB6FpiK9yLmgUzfG8fbHdlSKZ76E2z81E2f5iZ0byuqru2Mt7jI0ea46C5vIu0+Wx1v16Hwjvxi/kQzkmjfD+s4r/kFd1Q8a0lGE0Wn8nOlOKumNv/TkMUWqZOpxowpLo194CqUp1OfeVYzoi6ZixwOopqpUrk51Do7shQ7idqZ+RyPxshcrPJ8HOvJqnHMp3OFuTusM8rdYsB+uqDRk6mfDVERtUzdlCJn1/4FOKOhKuRcty4AAAAASUVORK5CYII='],
+    ['E-MAIL', 'contato@legalsanitybrasil.com.br', 'iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAflBMVEUIF1BDWW8OK0iOm6nQ1dstRV8Af39gcoYIHj4jPFa7w8sADC0AAP8PK0gAAAD8/PwAHTxWan4APj4bNlIAAH8OK0gAVVVxgpK2vsfj5umeqbUNKkcDID4OKkgOKkgOKkcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABb1oNsAAAAIHRSTlML/0n///8C/wr///8B/gD///8E/wKTA/////8v/7TVbvITy5EAAAM5SURBVHjapZiJcuMgDIZVbOfq4mAMTru+3v8tlztgbAfYfzptJ8FfJJAUIWhPxagTnK+EM8j2TTrkgxiVv28jQlxpRaNaOkAWCJj4Na4zDjRzJJfTZJCi8AXviSNpVhpIfCKa8aGW9dYy9hkkXhhPMBq1/1ygoQWOP2oe28sni0acpFVv5RHoT7viRM238FkITovOOF1jEAhQzNmQfIsyOZI07IAu2RxJgghE23wOxuDODhxnLeDgGYatRSMuErfbZEAMcKGQQYBxjJeCFupZNJQ6ppNl8ECu+PTJwpM7OQsaWmReuz+eyao74u+3BF1sCPX1M0dffjCBzDGzQ+SaxXn+ELtLVIHckZGXWVBVf08k3tTrHga0MLtHSwiqm29yrOkbV6FFIuWYAIE7ewt6PiuxX/uH3fek+924pnwDL8sUqFLLfvrpIGwmbY5c5kAzE6VenN3sg5q7Orr6i+xieh0gHak9kAwl+YN9kADoz3zt2ES+lL31nfS+RSLhZJ8whiDxtzty72V3EOMAJDYJqAtrAxJPk0a59xu6R/of9aqO6ADED0BCxr1dt/ABiO+ByNW4R/rYrQgkQvII1Bv39On15O67FYHwMchzj8jtV9RH4+xLtshLYuFeFcd7DsieXv3YuJUNcu55p3WyR+sZyKZotY3NADSLJvUgjkL3Nm7txtGwTZE4xa6vJs7gCBQlbQwie4UgTtoLXT6AdvUblZH3sRWDFnpRhQ2FZaRP4QT1iKtS+6e9BRWSTCRBk18hkSr9wiTupcSru3YJuvoWUf11BNa397dImh7+d7buAMy5NXmgF/E6Sd1ErDYfcjjVZPPj4hotMCZNTZcsFyej60b8TpQky0vYd+sH7VLcsZkO2YLG8s7Pb0bf+13caMN/Nf62gfRADIo6beQuSPC+ZI0lG3SLb0cFzfbqXdjAv6aP5Zzw4pdHQkdXUeXdXMjZ3LJF4eWp8bOZkUA0FkEp2bLS7awlGiAM7W1NMCdhyCKLFP8wz9h/rI2NamE9cHDh43aYcTaIGvbmUJIiJ1GM5YzGdLFCK+eL0sz1OKsdWO6wjlHzCBMyQ54BSqZ+8kFK7d1X/MfOlv4DCyQhcOEe9XcAAAAASUVORK5CYII='],
+    ['INSTAGRAM', '@legalsanitybrasil', 'iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAflBMVEXMW5v03Oq7OXzlrc3DNYXDNYXFNYe+MIH/AP/4BX7CNISqVap/CX/biriqVVX/Vaq+NIP/f3+2KYz/AAC+NIJ/f38AAP9/AAB/fwB/f/+6HXX/f//BNYQAAAD+/P29KHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEpEOpAAAAIHRSTlP//wj/oV0k9gED2AMC/wMDWwIdAZ8CAQICAv8C/gD//3ni2rwAAAOdSURBVHjapZjbtqMgDEADooiirdrOFcr//+UAWuVe7eThrFNLt0lIQgLIkrQM79K3xaWQ/2rCfYAtwXIgjs1f3NQ1sXKvm8Y86cdLoJHr9zf1Q3hCSG1geDkLmrQBDelESkitF9xOgVptVE1EVroaSzZ9Bo1GG1GUrrbLyqCbxB8w1sDZ2p8HLVw24pRopaY8qG1lLU4KwbLPgfhyxqxdsMRpEG8vcQISOHZd41BDusWgZbqoz6rTGIGwfIjrMksWgLC8f8ERpHkXhA3E4vhRSaHBqsfbTSvo5xRwqAKoEgJAVRiZowPigYMUVK+MIPBJXcMP0BgYpoZXQSpBfZX6HdRLr/io6lUU5BvXtGwD3ZY6oQ8aIJYK2a9U7G8DmqQbihQ2V6Tkz6rs4JGY/GVBT99DClntVTJuYLMOfC9hC8KeQutaSHPUDnK/7xi3IH6j4VrXCatNb7u3fai8FzU6fkAr1ERbdvhACRhsIL6fVGiINs7YBmGWWdD+MzWgbcurzWtauQhEeK9BfUtyICpQIqQhDiUsW2glFlmNkBeI29ME6C4xhHnvgGwgvKojEIFmQNpJEBaiA2Qj3ASmLQZo38wEiFhQndMIOUaq41MWRNIgG1BHvBwfE6COyQJoCCJYq4S6NEgUQZWfU8b1SHyjUQiq/gtEfdMyIFoEXXD26qPc9oNX6lVx+5exFJDVUeGUOnI+E0e9nLO5ZqMZTMIDOpItA2oly+baWg8RWjPtXaUyuSZ/4849qFyN9srqVfwEaJYcwpLtlRHnxD3cHoM6/DSFrVQhddpXSEsFx7ESg4gttbqvpuHx6NT2tQFRSsQB5bhoNqA+Ph8R5FsiG1DeCUmbH/Y4Gv2QpCh6Y3y0uamjLevXI3uR0cGmW46op1oNhdSxNm5NhK/S2owkewhYAzN09bQ1Ebox9mcqVG5rggO9sQ0SJDpRWiYFPRtxGi29ezRo2VChYVNBn8UPUNj7CdOLooRUAxSb0TC8/RD0ntJwSOrDhv36AGFP/Zb5II6bbzj3fUDaZ5Fn0Exc5DhjVn+RRD2OO/jhqzrdddgkR9GLpDo3ip6d1WP/xOP6KPlJkp78cekCQQdF3Z0xiwec6CZi0Zv3cfYnjZnMPl2y6NSZySfM7dS1j1415wzsDIa1Jy+iWvPCOb776UitnThNF67GuNUdm4uxzspju86SPbt6Wcfw+pN2Yoz93Yzuly9u/YyJGG+7POr/eGntP4rm/pbApmQiAAAAAElFTkSuQmCC'],
+    ['SITE', 'legalsanitybrasil.com.br', 'iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAflBMVEXS2eAVOl8VOl8VNVwvT3BziJ8UOF5bdI64w86qt8QAAP9CX32hr74AVaoRQ2IAAKoAfwAVOV4AAAD8/f0YPGIFLFMEPHZKZoMAVVWImq0nSGqXp7fl6e0APj4Af38AAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABX/H41AAAAIHRSTlP/oVwk///X////Af//AxUDAv4A//3/CP8D/////wQCAoW2umUAAATeSURBVHjatZjrtqMqDIDxUqvtnjkHBcT7+7/lJAGVoHa7Z63hR5dW+EhCEgKi/tiWaTLUpsl+7imuP80mGvv6BBOXouCvydI0oZamWYb/WPsjkF1g/ixNpFR7k4Az8HG6DZpfdZ0lBQ0OGtGSFOe5B4IZ0ySCBLAizepl/h5kUZpzysoq0hOhxIHzGeNQSVbPn0FLnX2HcSgQar4GvV51eoeDKBDKXoGWekruYUiojDlCAFpeP+A4kjkFvcwJJ/DHM5I9Ac1HDo7Wvrm3a9IGMnXMgYFa5s/HF7Tu+VYAU0fSEoEMrFfUSct2EM3WRPVUMUolW4YQF/4DL23ZRE08lI66JatyYjUQ6wDitKI5aeIhuVDgmTYARQaC524bO6i+V8/tteo161pkyw6CAOOc3mlVAa7U+Jd+uDcUquUkL5IHFYpxSK0y119N05IrSSUaIfuBUM+QpJTZJLJsxVbOQ+oeBaJPCkV6at2OR5KzN4JmZiElSS9QAAdveuQjiLRO0gcWVzKr/yfQzCykdOc5SopmVNvfVdPkknRsCBlayRCILZmS7cbJYclWgZSGhXto5UlDoJwq5oVAiy1CEPbroB8N3awBSo1NhX/L90E5DBRRZ6Fm4IiNt7DSQ9gfZxDIIdNxkVA3waPMCYS22EeuU6xc1ycQSSWLBZANTOQsVJFAqEu5z+sdQMmjSEp6YwdsnNZ3Z7b2czy2KWDhgmFpPQGIxb2gLsEy7aDcy+qnyyPQFJiIOjdfvvcJaNg/sW9JbTjI9XCJGh2zDXN2j+HmHyMjISh0R2fGluJdYsT2OohzDY4uXS6QYKQyUK2Y6whUIejdYssh5J7u0bU3gPxjDqYcQ6c5gL6a202wIPlnIFSt8w3EH7qwjezb+BGEKSR3O2KBIaHDBqu2P3p32210XP6nzGGJcwmgd1hDYrZV+/JXbPlt5JBvn0MuHNL7KkVkF/lRuINArI9r+vsYImiBVnJQFLRo7bdLFu0RtEqBtu7joJ1NEbn24GO8uUgje64JdiQR7bKo2zqZYCuD+riMp8tIs2KCVat/sQwZiIRqBqkWho+0jezZODAR7WuGbS7CT+e2Nbklf/iAcQq2ElwgNNF/CPrFtiMSCZVj1nWegduRWw8mkMxelGrjHbt0geT3exUkYUxPlB1HthslIAup9qrZxoYZGUk5jtkTqqMSJ9r8qZI8KSLImI14a9TG50Fa8g4qANQrdGoSaN4KrYyVNdqVVQ/MiX7daC/rfRk38LIm26qRuBIFElUv4vnAURDCOUpZvV351bE6cq0ivUSs0gKSq16akewBSRrfR/dXyznq92vZQTYqauF52FJhWZbVuL3wEjIuRiN7U1nbD8f0WrZRpa0Sa+OCPSr8YaX7gZXIY4WYaD6zlv4raMl+x1U9nSAeQzmKcRRD1+Yxhs5/Jj6LzMezozvTuKr27FQTcoLTkT07hW7nq5ODFnKms/OauXeePZWHH0Wnn5AiDj8c01n9Pme6Pq5bPB7fOq4nWXRHcjj312nxLQrEmeK7lpMrjSxVH1EkznYEvb5kAZc3ySVKOYy9de2DqLQ4eg7+UyAG74VuXUS9cEK8h1K8FXQTNc8/uBpbSHaDF2MFtcRfZ9Fl188u6+bJD5nneb14svZvbv1woDFme5qWT13/AFs/Yp12YQ9rAAAAAElFTkSuQmCC']
   ];
-  for (var k = 0; k < checklist.length; k++) {
-    addBullet(body, checklist[k], { tamanho: 9.5 });
-  }
+  var tabelaContatos = body.appendTable();
+  contatos.forEach(function (contato) {
+    var linha = tabelaContatos.appendTableRow();
+    var cIcone = linha.appendTableCell('');
+    try {
+      var iconeBlob = Utilities.newBlob(Utilities.base64Decode(contato[2]), 'image/png', 'icone.png');
+      cIcone.getChild(0).asParagraph().appendInlineImage(iconeBlob).setWidth(27).setHeight(27);
+    } catch (e) {}
+    var cTexto = linha.appendTableCell('');
+    celula_(cTexto, contato[0], { tamanho: 7.5, cor: '#5B6B7C', negrito: true });
+    celula_(cTexto, '**' + contato[1] + '**', { tamanho: 11.5, cor: VISUAL.COR_NAVY });
+  });
+  semBordas_(tabelaContatos);
 
-  // Próximos passos
-  addTituloSecao(body, 'PRÓXIMOS PASSOS');
-  addParagrafo(body, 'Se você quer transformar este diagnóstico em um plano de adequação executável, a Legal Sanity Brasil pode ajudar com a documentação, a SDBPF, os POPs e a preparação para a vistoria.', {
-    tamanho: 10,
-    espacoDepois: 4
-  });
-  addParagrafo(body, 'WhatsApp: ' + formatarWhatsapp(CONFIG.WHATSAPP) + ' · Site: ' + CONFIG.SITE_URL, {
-    tamanho: 10,
-    negrito: true,
-    cor: '#1F7A3D',
-    espacoDepois: 4
-  });
-  addParagrafo(body, 'Ao falar com a equipe, informe o protocolo ' + protocolo + '. Ele identifica este diagnóstico.', {
-    tamanho: 9,
-    cor: '#5b6b7a'
-  });
+  paragrafo_(body, '**Legal Sanity Brasil — Consultoria & Conformidade Sanitária**',
+    { tamanho: 9, cor: '#5B6B7C', alinhamento: 'CENTER', antes: 16, depois: 2 });
+  paragrafo_(body, 'Relatório ' + codigo + ' · Documento orientativo baseado nas respostas declaradas.',
+    { tamanho: 8.5, cor: '#5B6B7C', alinhamento: 'CENTER', depois: 0 });
+  eyebrow_(body, 'Nota metodológica e limites', 16);
+  paragrafo_(body, 'Este relatório foi gerado automaticamente a partir das respostas do formulário. ' +
+    'O score pondera os itens por criticidade e peso, mas não substitui a análise documental nem a ' +
+    'inspeção presencial. A classificação de risco é orientativa. A palavra final sobre a adequação ' +
+    'é da Vigilância Sanitária do município ou do estado e do responsável técnico do serviço.',
+    { tamanho: 8.5, cor: '#5B6B7C' });
+  paragrafo_(body, 'Base normativa principal: RDC ANVISA nº 1.002, de 15 de dezembro de 2025, ' +
+    'publicada no DOU de 16/12/2025. Normas complementares citadas: RDC 63/2011, RDC 222/2018, ' +
+    'RDC 611/2022, RDC 50/2002, NR 32 e NBR 7256. Consulte sempre o texto oficial e as orientações da Anvisa.',
+    { tamanho: 8, cor: '#5B6B7C' });
 
-  // Rodapé
-  var footer = doc.getFooter() || doc.addFooter();
-  footer.appendParagraph(CONFIG.NOME_EMPRESA + ' · Diagnóstico orientativo · ' + protocolo)
-    .setFontFamily('Arial')
-    .setFontSize(7.5)
-    .setForegroundColor('#8a99a5');
-
-  // Nota metodológica
-  addTituloSecao(body, 'NOTA METODOLÓGICA E LIMITES');
-  addParagrafo(body, 'Este relatório foi gerado automaticamente a partir das respostas do formulário. O score pondera os itens por criticidade e peso, mas não substitui a análise documental nem a inspeção presencial. A classificação de risco é orientativa. A palavra final sobre a adequação é da Vigilância Sanitária do município ou do estado e do responsável técnico do serviço.', {
-    tamanho: 8.5,
-    cor: '#5b6b7a',
-    espacoDepois: 4
-  });
-  addParagrafo(body, 'Base normativa principal: RDC ANVISA nº 1.002, de 15 de dezembro de 2025, publicada no DOU de 16/12/2025. Normas complementares citadas: RDC 63/2011, RDC 222/2018, RDC 611/2022, RDC 50/2002, NR 32 e NBR 7256. Consulte sempre o texto oficial e as orientações da Anvisa.', {
-    tamanho: 8,
-    cor: '#7b8a96'
-  });
-
+  // ----- Salvar Doc + PDF + DOCX na pasta do repo -----
   var docId = doc.getId();
   var docUrl = doc.getUrl();
   doc.saveAndClose();
@@ -1021,7 +1154,7 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
   try { arquivoDoc.moveTo(pasta); } catch (e) {}
 
   var blob = arquivoDoc.getAs('application/pdf');
-  blob.setName('Diagnostico-RDC-1002-' + protocolo + '.pdf');
+  blob.setName('Diagnostico-RDC-1002-' + codigo + '.pdf');
   var pdf = pasta.createFile(blob);
   try {
     pdf.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
@@ -1032,10 +1165,12 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
   var docxUrl = '';
   try {
     var docxBlob = arquivoDoc.getAs('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-      .setName('Diagnostico-RDC-1002-' + protocolo + '.docx');
+      .setName('Diagnostico-RDC-1002-' + codigo + '.docx');
     docxUrl = pasta.createFile(docxBlob).getUrl();
   } catch (e) { console.error('DOCX não gerado: ' + e); }
+
   return {
+    codigo: codigo,
     docId: docId,
     docUrl: docUrl,
     docxUrl: docxUrl,
@@ -1045,101 +1180,36 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
   };
 }
 
-function addTabelaDados(body, pares) {
-  var dados = [];
-  for (var i = 0; i < pares.length; i++) dados.push([pares[i][0], pares[i][1]]);
-  var table = body.appendTable(dados);
-  table.setBorderWidth(1);
-  table.setBorderColor('#dfe5e8');
-  for (var r = 0; r < dados.length; r++) {
-    var c0 = table.getCell(r, 0);
-    var c1 = table.getCell(r, 1);
-    c0.setBackgroundColor('#F2F6F8').setFontSize(9).setBold(true).setForegroundColor('#0F2637');
-    c1.setFontSize(9.5).setForegroundColor('#213547');
-    c0.setPaddingTop(3).setPaddingBottom(3).setPaddingLeft(6).setPaddingRight(6);
-    c1.setPaddingTop(3).setPaddingBottom(3).setPaddingLeft(6).setPaddingRight(6);
-  }
-}
-
-function addTabelaScore(body, resultado) {
-  var dados = [
-    ['Score de conformidade', resultado.score + '/100'],
-    ['Nível de risco sanitário', resultado.nivel],
-    ['Não conformidades críticas', String(resultado.criticas)],
-    ['Itens avaliados', String(resultado.avaliados)]
-  ];
-  var table = body.appendTable(dados);
-  table.setBorderWidth(1);
-  table.setBorderColor('#dfe5e8');
-  for (var i = 0; i < dados.length; i++) {
-    var c0 = table.getCell(i, 0);
-    var c1 = table.getCell(i, 1);
-    c0.setBackgroundColor('#F2F6F8').setFontSize(9.5).setBold(true).setForegroundColor('#0F2637');
-    c1.setFontSize(12).setBold(true).setForegroundColor(i === 1 ? resultado.cor : '#0F2637');
-    c0.setPaddingTop(5).setPaddingBottom(5).setPaddingLeft(7).setPaddingRight(7);
-    c1.setPaddingTop(5).setPaddingBottom(5).setPaddingLeft(7).setPaddingRight(7);
-  }
-}
-
-function addItemNaoConformidade(body, item, numero) {
-  var titulo = numero + '. ' + item.titulo + ' — ' + item.prioridade;
-  var p = body.appendParagraph(titulo);
-  p.setFontFamily('Arial').setFontSize(10.5).setBold(true).setForegroundColor('#0F2637');
-  p.setSpacingBefore(8).setSpacingAfter(2);
-
-  addParagrafo(body, 'Sua resposta: ' + item.resposta, {
-    tamanho: 9,
-    italico: true,
-    cor: '#5b6b7a',
-    espacoDepois: 2
-  });
-  if (item.incerto) {
-    addParagrafo(body, 'Atenção: a resposta "não sei" foi tratada como pendência. Confirme a informação antes de considerar o item resolvido.', {
-      tamanho: 8.5,
-      cor: '#A66A12',
-      espacoDepois: 2
+// Semáforo por seção das 25 perguntas: Vermelho se há falha crítica zerada,
+// Amarelo se há qualquer pendência, Verde se a seção está conforme.
+function diagnosticoPorSecao_(respostas, resultado) {
+  return SECOES.map(function (secao) {
+    var avaliados = 0, conformes = 0;
+    QUESTIONS.forEach(function (q) {
+      if (q.secao !== secao) return;
+      var r = respostas[q.id];
+      if (!r || !r.aplicavel) return;
+      avaliados++;
+      if (r.score >= 1) conformes++;
     });
-  }
-  addParagrafo(body, 'Por que importa: ' + item.porque, {
-    tamanho: 9.2,
-    espacoDepois: 2
-  });
-  addParagrafo(body, 'O que fazer: ' + item.recomendacao, {
-    tamanho: 9.2,
-    espacoDepois: 1
-  });
-  addParagrafo(body, 'Base: ' + item.artigo, {
-    tamanho: 8,
-    cor: '#7b8a96',
-    espacoDepois: 4
+    var falhas = resultado.falhas.filter(function (f) { return f.secao === secao; });
+    var vermelha = falhas.some(function (f) { return f.critica && f.valor === 0; });
+    var status = vermelha ? 'Vermelho' : (falhas.length ? 'Amarelo' : 'Verde');
+    var achado = avaliados === 0
+      ? 'Não se aplica às respostas declaradas (ex.: sem equipamento de raio X).'
+      : conformes + ' de ' + avaliados + ' itens conformes.' +
+      (falhas.length
+        ? ' Pendências: ' + falhas.map(function (f) {
+            return f.titulo + ' (' + f.prioridade.toLowerCase() + ')';
+          }).join('; ') + '.'
+        : ' Sem pendências nas respostas.');
+    return { area: secao, status: status, achado: achado };
   });
 }
 
-function addPlanoAcao(body, resultado) {
-  var criticos = resultado.falhas.filter(function (f) { return f.prioridade === 'Crítica'; });
-  var altos = resultado.falhas.filter(function (f) { return f.prioridade === 'Alta'; });
-  var medios = resultado.falhas.filter(function (f) { return f.prioridade === 'Média' || f.prioridade === 'Baixa'; });
-
-  var horizontes = [
-    { titulo: '0 a 30 dias — conter o risco', itens: criticos },
-    { titulo: '31 a 60 dias — organizar a operação', itens: altos },
-    { titulo: '61 a 90 dias — consolidar e documentar', itens: medios }
-  ];
-
-  for (var h = 0; h < horizontes.length; h++) {
-    addSubtitulo(body, horizontes[h].titulo);
-    if (horizontes[h].itens.length === 0) {
-      addParagrafo(body, 'Nenhuma pendência identificada neste horizonte pelas respostas.', {
-        tamanho: 9,
-        cor: '#5b6b7a',
-        espacoDepois: 2
-      });
-    } else {
-      for (var i = 0; i < horizontes[h].itens.length; i++) {
-        addBullet(body, horizontes[h].itens[i].titulo + ' — ' + horizontes[h].itens[i].recomendacao, { tamanho: 9 });
-      }
-    }
-  }
+// Texto do lead sem a marcação **bold** dos helpers visuais.
+function textoSeguro_(v) {
+  return String(v == null ? '' : v).replace(/\*\*/g, '');
 }
 
 function resumoExecutivo(dados, resultado) {
@@ -1158,77 +1228,116 @@ function resumoExecutivo(dados, resultado) {
 }
 
 // ============================================================
-// AJUDANTES DE DOCUMENTO
+// AJUDANTES VISUAIS v6 (escrever_/paragrafo_/secao_/tabela_/...)
 // ============================================================
 
-function addParagrafo(body, texto, opts) {
-  opts = opts || {};
-  var p = body.appendParagraph(texto);
-  p.setFontFamily('Arial');
-  p.setFontSize(opts.tamanho || 10);
-  if (opts.cor) p.setForegroundColor(opts.cor);
-  if (opts.negrito) p.setBold(true);
-  if (opts.italico) p.setItalic(true);
-  if (opts.fundo) p.setBackgroundColor(opts.fundo);
-  if (opts.espacoAntes != null) p.setSpacingBefore(opts.espacoAntes);
-  if (opts.espacoDepois != null) p.setSpacingAfter(opts.espacoDepois);
-  if (opts.alinhamento) p.setAlignment(opts.alinhamento);
+function escrever_(par, texto, op) {
+  op = op || {};
+  String(texto).split(/(\*\*.+?\*\*)/g).forEach(function (parte) {
+    if (!parte) return;
+    var negrito = parte.indexOf('**') === 0;
+    var t = par.appendText(negrito ? parte.slice(2, -2) : parte);
+    t.setFontFamily('Arial').setFontSize(op.tamanho || 10.5)
+      .setBold(!!op.negrito || negrito).setItalic(!!op.italico)
+      .setForegroundColor(op.cor || '#1F2937');
+  });
+  par.setLineSpacing(1.18).setSpacingAfter(op.depois != null ? op.depois : 6);
+  if (op.antes) par.setSpacingBefore(op.antes);
+  par.setAlignment(op.centro || op.alinhamento === 'CENTER'
+    ? DocumentApp.HorizontalAlignment.CENTER
+    : op.alinhamento === 'LEFT' ? DocumentApp.HorizontalAlignment.LEFT
+    : DocumentApp.HorizontalAlignment.JUSTIFY);
+  return par;
+}
+function paragrafo_(body, texto, op) { return escrever_(body.appendParagraph(''), texto, op); }
+function celula_(celula, texto, op) {
+  op = op || {}; op.depois = op.depois != null ? op.depois : 2;
+  var p = celula.getChild(0).asParagraph();
+  if (p.getText()) p = celula.appendParagraph('');
+  return escrever_(p, texto, op);
+}
+function eyebrow_(body, texto, antes) {
+  var p = paragrafo_(body, texto.toUpperCase(),
+    { tamanho: 8.5, cor: '#1E7A46', negrito: true, alinhamento: 'LEFT', antes: antes || 0, depois: 6 });
   return p;
 }
-
-function addTituloSecao(body, texto) {
-  var p = body.appendParagraph(texto);
-  p.setFontFamily('Arial');
-  p.setFontSize(11.5);
-  p.setBold(true);
-  p.setForegroundColor('#FFFFFF');
-  p.setBackgroundColor('#0F2637');
-  p.setSpacingBefore(14);
-  p.setSpacingAfter(7);
+function tituloCapa_(body, texto) {
+  var p = paragrafo_(body, texto,
+    { tamanho: 31, cor: VISUAL.COR_NAVY, negrito: true, alinhamento: 'LEFT', depois: 6 });
+  p.setLineSpacing(1.04);
   return p;
 }
-
-function addSubtitulo(body, texto) {
-  var p = body.appendParagraph(texto);
-  p.setFontFamily('Arial');
-  p.setFontSize(10.5);
-  p.setBold(true);
-  p.setForegroundColor('#B98526');
-  p.setSpacingBefore(8);
-  p.setSpacingAfter(2);
+function secao_(body, num, titulo) {
+  var p = body.appendParagraph('');
+  p.setSpacingBefore(13).setSpacingAfter(2).setKeepWithNext(true);
+  var n = p.appendText('0' + num + '  ');
+  n.setFontFamily('Arial').setFontSize(11).setBold(true).setForegroundColor('#1E7A46');
+  var t = p.appendText(titulo);
+  t.setFontFamily('Arial').setFontSize(15).setBold(true).setForegroundColor(VISUAL.COR_NAVY);
   return p;
 }
-
-function addBullet(body, texto, opts) {
-  opts = opts || {};
-  var li = body.appendListItem(texto);
-  li.setGlyphType(DocumentApp.GlyphType.BULLET);
-  li.setFontFamily('Arial');
-  li.setFontSize(opts.tamanho || 9.5);
-  li.setForegroundColor(opts.cor || '#213547');
-  li.setSpacingAfter(1.5);
-  return li;
+function bullet_(body, texto) {
+  var p = body.appendListItem('');
+  p.setGlyphType(DocumentApp.GlyphType.BULLET).setIndentStart(28).setIndentFirstLine(16);
+  return escrever_(p, texto, { depois: 3 });
 }
-
-function addCallout(body, titulo, texto, fundo) {
-  var table = body.appendTable([['']]);
-  table.setBorderWidth(0);
-  var cell = table.getCell(0, 0);
-  cell.setBackgroundColor(fundo || '#FBF3E4');
-  cell.setPaddingTop(8).setPaddingBottom(8).setPaddingLeft(10).setPaddingRight(10);
-
-  var p1 = cell.getChild(0).asParagraph();
-  p1.setText(titulo);
-  p1.setFontFamily('Arial').setFontSize(9.5).setBold(true).setForegroundColor('#7a5a1e');
-  p1.setSpacingAfter(2);
-
-  var p2 = cell.appendParagraph(texto);
-  p2.setFontFamily('Arial').setFontSize(9).setForegroundColor('#5d4a28');
-  p2.setSpacingAfter(0);
-
-  var spacer = body.appendParagraph('');
-  spacer.setFontSize(2);
-  spacer.setSpacingAfter(2);
+function fase_(body, titulo, sub, cor, itens) {
+  var p = body.appendParagraph('');
+  p.setSpacingBefore(8).setSpacingAfter(4).setKeepWithNext(true);
+  var t = p.appendText(titulo + '  ');
+  t.setFontFamily('Arial').setFontSize(12).setBold(true).setForegroundColor(VISUAL.COR_NAVY);
+  var s = p.appendText('— ' + sub);
+  s.setFontFamily('Arial').setFontSize(10.5).setItalic(true).setForegroundColor(cor);
+  if (!itens.length) bullet_(body, 'Nenhum item nesta fase a partir das respostas.');
+  itens.forEach(function (item) { bullet_(body, item); });
+}
+function cabecalho_(tabela, titulos) {
+  var linha = tabela.appendTableRow();
+  titulos.forEach(function (t) {
+    var c = linha.appendTableCell(''); c.setBackgroundColor(VISUAL.COR_NAVY);
+    celula_(c, t, { tamanho: 8.5, cor: '#FFFFFF', negrito: true });
+  });
+}
+function tabela_(body, cabecalho, linhas) {
+  var tabela = body.appendTable();
+  if (cabecalho) cabecalho_(tabela, cabecalho);
+  linhas.forEach(function (cols, idx) {
+    var linha = tabela.appendTableRow();
+    cols.forEach(function (valor, j) {
+      var c = linha.appendTableCell('');
+      if (idx % 2) c.setBackgroundColor('#F4F7FA');
+      celula_(c, valor, { tamanho: 9.5, cor: j === 0 ? VISUAL.COR_NAVY : '#1F2937' });
+    });
+  });
+  bordasFinas_(tabela);
+  return tabela;
+}
+function bordasFinas_(tabela) {
+  try { tabela.setBorderColor('#D9E2EC').setBorderWidth(0.5); } catch (e) {}
+}
+function semBordas_(tabela) {
+  try { tabela.setBorderWidth(0); } catch (e) {}
+}
+function cabecalhoRodape_(doc, codigo) {
+  var header = null, footer = null;
+  try { header = doc.getHeader(); } catch (e) { header = null; }
+  if (!header) { try { header = doc.addHeader(); } catch (e) { header = null; } }
+  try { footer = doc.getFooter(); } catch (e) { footer = null; }
+  if (!footer) { try { footer = doc.addFooter(); } catch (e) { footer = null; } }
+  try {
+    if (header) {
+      var hp = header.appendParagraph('LEGAL SANITY BRASIL  ·  ' + codigo);
+      hp.setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
+      hp.editAsText().setFontFamily('Arial').setFontSize(7.5).setBold(true).setForegroundColor('#5B6B7C');
+    }
+  } catch (e) {}
+  try {
+    if (footer) {
+      var fp = footer.appendParagraph('Legal Sanity Brasil · ' + codigo + ' · WhatsApp ' + VISUAL.WHATSAPP_EXIBICAO);
+      fp.setAlignment(DocumentApp.HorizontalAlignment.CENTER);
+      fp.editAsText().setFontFamily('Arial').setFontSize(7.5).setForegroundColor('#5B6B7C');
+    }
+  } catch (e) {}
 }
 
 // ============================================================
