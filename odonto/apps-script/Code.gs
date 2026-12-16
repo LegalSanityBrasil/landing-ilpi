@@ -557,6 +557,16 @@ function doPost(e) {
     var protocolo = validarCodigo(p.codigo) || gerarProtocolo();
     var ref = calcularRef(resultado);
 
+    // Trava de duplicado: mesmo protocolo ja registrado = reenvio do mesmo
+    // envio (clique repetido, retry de rede, botao tentar de novo).
+    // Nao gera relatorio, linha nem e-mail de novo.
+    var jaRegistrado = relatorioJaRegistrado(protocolo);
+    if (jaRegistrado) {
+      return HtmlService.createHtmlOutput(
+        paginaResultado(dados, resultado, protocolo, jaRegistrado, '', false)
+      ).setTitle('Seu diagnóstico — RDC 1.002/2025');
+    }
+
     var relatorio = null;
     var pdfErro = '';
     try {
@@ -1209,10 +1219,18 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
     console.error('DOCX não gerado após retentativas: ' + (e && e.stack ? e.stack : e));
   }
 
+  // Decisao Isabella 16/12: manter so PDF + DOCX. Doc e temporario;
+  // so apaga se os dois arquivos finais existirem (senao fica p/ recuperacao).
+  var docMantido = true;
+  if (pdf && docxUrl) {
+    try { arquivoDoc.setTrashed(true); docMantido = false; } catch (e) {
+      console.error('Nao foi possivel apagar Doc temporario: ' + (e && e.message ? e.message : e));
+    }
+  }
   return {
     codigo: codigo,
-    docId: docId,
-    docUrl: docUrl,
+    docId: docMantido ? docId : '',
+    docUrl: docMantido ? docUrl : '',
     docxUrl: docxUrl,
     pdfId: pdf ? pdf.getId() : '',
     pdfUrl: pdf ? pdf.getUrl() : '',
@@ -1710,6 +1728,32 @@ function garantirCabecalho(ss) {
         .setFontWeight('bold').setBackground('#0F2637').setFontColor('#FFFFFF');
     }
   }
+}
+
+
+function relatorioJaRegistrado(protocolo) {
+  try {
+    var ss = obterPlanilha();
+    var aba = ss.getSheetByName('Leads');
+    if (!aba || aba.getLastRow() < 2) return null;
+    // Coluna B = protocolo; R/S/T = PDF, Doc e DOCX ja gerados.
+    var linhas = aba.getRange(2, 2, aba.getLastRow() - 1, 19).getValues();
+    for (var i = 0; i < linhas.length; i++) {
+      if (String(linhas[i][0]).trim().toUpperCase() === protocolo) {
+        var pdfUrl = String(linhas[i][16] || '');
+        if (pdfUrl.indexOf('http') !== 0) pdfUrl = '';
+        return {
+          pdfUrl: pdfUrl,
+          pdfDownload: pdfUrl,
+          docUrl: '', // Doc temporario nao e mantido
+          docxUrl: String(linhas[i][18] || '')
+        };
+      }
+    }
+  } catch (err) {
+    console.error('Falha ao conferir duplicado: ' + (err && err.message ? err.message : err));
+  }
+  return null;
 }
 
 function registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, pdfErro, ref) {
