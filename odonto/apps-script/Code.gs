@@ -1209,11 +1209,13 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
   }
 
   var docxUrl = '';
+  var docxId = '';
   try {
     var docx = exportarRelatorio_(arquivoDoc, pasta,
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       'Diagnostico-RDC-1002-' + codigo + '.docx');
     docxUrl = docx.getUrl();
+    docxId = docx.getId();
   } catch (e) {
     errosExportacao.push('DOCX: ' + (e && e.message ? e.message : e));
     console.error('DOCX não gerado após retentativas: ' + (e && e.stack ? e.stack : e));
@@ -1232,6 +1234,7 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
     docId: docMantido ? docId : '',
     docUrl: docMantido ? docUrl : '',
     docxUrl: docxUrl,
+    docxId: docxId,
     pdfId: pdf ? pdf.getId() : '',
     pdfUrl: pdf ? pdf.getUrl() : '',
     pdfDownload: pdf ? 'https://drive.google.com/uc?export=download&id=' + pdf.getId() : '',
@@ -1813,6 +1816,17 @@ function validarCodigo(c) {
 function calcularRef(resultado) {
   return (resultado.criticas > 0 || resultado.score < 50) ? 'A' : (resultado.score < 85 ? 'B' : 'C');
 }
+// Interpretacao interna do Ref p/ equipe (cliente nunca recebe Ref).
+function interpretarRef(ref) {
+  var base = String(ref || '').charAt(0).toUpperCase();
+  var rotulo = base === 'A' ? 'Lead quente — retorno no mesmo dia (lacunas graves/críticas ou score < 50)'
+    : base === 'B' ? 'Lead morno — retorno em 1–2 dias úteis (lacunas parciais, score < 85)'
+    : base === 'C' ? 'Lead frio — já adequada ou só quer entender a regra (score >= 85)'
+    : 'Lead sem classificação';
+  var sufixos = { U: 'auto de infração/interdição (urgente)', N: 'sem licença sanitária', R: 'rede/franquia ou vários dentistas' };
+  var extras = String(ref || '').split('-').slice(1).map(function (x) { return sufixos[x.toUpperCase()] || ''; }).filter(Boolean);
+  return rotulo + (extras.length ? ' · ' + extras.join(' · ') : '') + ' (Ref ' + (ref || '-') + ')';
+}
 
 // ============================================================
 // E-MAILS
@@ -1843,7 +1857,7 @@ function notificarEquipe(dados, resultado, protocolo, relatorio, ref, planilhaUr
     + linhaEmail('Visita da VISA', dados.visita_label)
     + linhaEmail('WhatsApp', '<a href="' + whatsLink + '">' + escapeHtml(dados.whatsapp_original) + '</a>', true)
     + linhaEmail('E-mail', dados.email || 'não informado')
-    + linhaEmail('Ref', ref || '-')
+    + linhaEmail('Classificação interna', interpretarRef(ref))
     + linhaEmail('Código', protocolo)
     + linhaEmail('Prazo de envio ao lead', CONFIG.PRAZO_ENVIO)
     + linhaEmail('Score', resultado.score + '/100 · ' + resultado.nivel)
@@ -1851,18 +1865,21 @@ function notificarEquipe(dados, resultado, protocolo, relatorio, ref, planilhaUr
     + linhaEmail('Origem', dados.origem)
     + '</table>'
     + (top ? '<h3 style="color:#0F2637;font-size:14px;margin:18px 0 6px">Principais pendências</h3><ul style="font-size:13px;margin:0;padding-left:18px">' + top + '</ul>' : '')
-    + (relatorio ? '<p style="margin:18px 0;font-size:13px"><a href="' + relatorio.pdfUrl + '">PDF</a> · <a href="' + relatorio.docUrl + '">Doc</a>' + (relatorio.docxUrl ? ' · <a href="' + relatorio.docxUrl + '">DOCX editável</a>' : '') + (planilhaUrl ? ' · <a href="' + planilhaUrl + '">Planilha de leads</a>' : '') + '</p>' : '<p style="color:#B93A2B;font-size:12px">O PDF não foi gerado. Verifique o log do Apps Script.</p>')
+    + (relatorio ? '<p style="margin:18px 0;font-size:13px">Anexos: PDF + DOCX editável. Links: <a href="' + relatorio.pdfUrl + '">PDF</a>' + (relatorio.docxUrl ? ' · <a href="' + relatorio.docxUrl + '">DOCX editável</a>' : '') + '</p>' : '<p style="color:#B93A2B;font-size:12px">O PDF não foi gerado. Verifique o log do Apps Script.</p>')
     + '<p style="color:#7b8a96;font-size:11px;margin-top:18px">Mensagem automática do formulário de diagnóstico.</p>'
     + '</div>';
 
   var opcoes = {
     to: CONFIG.EMAIL_NOTIFICACAO,
-    subject: '[Ref ' + (ref || '-') + '] Novo diagnóstico odonto ' + protocolo + ' — ' + dados.nome_servico + ' (' + dados.cidade + ') · ' + resultado.score + '/100',
+    subject: '[' + interpretarRef(ref).split(' —')[0] + '] Novo diagnóstico odonto ' + protocolo + ' — ' + dados.nome_servico + ' (' + dados.cidade + ') · ' + resultado.score + '/100',
     htmlBody: html
   };
-  if (relatorio && relatorio.pdfId) {
-    try { opcoes.attachments = [DriveApp.getFileById(relatorio.pdfId).getBlob()]; } catch (e) {}
-  }
+  // Anexos internos: somente PDF + DOCX (sem Doc, sem planilha, sem duplicar).
+  var anexos = [], vistos = {};
+  [relatorio && relatorio.pdfId, relatorio && relatorio.docxId].forEach(function (id) {
+    if (id && !vistos[id]) { vistos[id] = true; try { anexos.push(DriveApp.getFileById(id).getBlob()); } catch (e) {} }
+  });
+  if (anexos.length) opcoes.attachments = anexos;
   MailApp.sendEmail(opcoes);
   return true;
 }
