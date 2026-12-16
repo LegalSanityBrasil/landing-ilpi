@@ -1246,7 +1246,7 @@
       // aqui só o estado inicial. Sucesso/erro atualizam este status depois.
       if (status) {
         status.classList.remove('erro-envio');
-        status.textContent = 'Enviando suas respostas para a nossa equipe…';
+        status.textContent = 'Registrando suas respostas em segundo plano — você não precisa esperar: toque no botão verde acima para pedir o relatório pelo WhatsApp.';
       }
       return;
     }
@@ -1531,7 +1531,7 @@
               enviando = true;
               enviado = true;
               status.classList.remove('erro-envio');
-              status.textContent = 'Enviando suas respostas para a nossa equipe…';
+              status.textContent = 'Registrando suas respostas em segundo plano — você não precisa esperar: toque no botão verde acima para pedir o relatório pelo WhatsApp.';
               dispararEnvio();
             });
           }
