@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#0F2637">
 <title>Diagnóstico Gratuito — RDC 1.002/2025 | Odontologia | Legal Sanity Brasil</title>
-<meta name="description" content="Diagnóstico gratuito de adequação do seu consultório ou clínica odontológica à RDC ANVISA nº 1.002/2025. 25 pontos, score de risco e relatório com plano de ação.">
+<meta name="description" content="Diagnóstico gratuito de adequação do seu consultório ou clínica odontológica à RDC ANVISA nº 1.002/2025. 25 pontos e relatório com plano de ação.">
 <link rel="canonical" href="https://www.legalsanitybrasil.com.br/odonto/diagnostico-odonto">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Legal Sanity Brasil">
 <meta property="og:title" content="Diagnóstico Gratuito — RDC 1.002/2025 | Odontologia | Legal Sanity Brasil">
-<meta property="og:description" content="25 pontos de verificação conforme a RDC 1.002/2025, score de risco e prioridades para o seu consultório ou clínica odontológica.">
+<meta property="og:description" content="25 pontos de verificação conforme a RDC 1.002/2025, relatório com prioridades para o seu consultório ou clínica odontológica.">
 <meta property="og:url" content="https://www.legalsanitybrasil.com.br/odonto/diagnostico-odonto">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -572,7 +572,7 @@
 
       <div class="bloco">
         <div class="bloco-cabecalho"><span class="n">7</span><h2>Radiologia odontológica</h2></div>
-        <p class="bloco-sub">Sem raio X? Marque “não possui” no item 22 e os itens 23 e 24 são preenchidos automaticamente. Itens não aplicáveis saem do cálculo do score.</p>
+        <p class="bloco-sub">Sem raio X? Marque “não possui” no item 22 e os itens 23 e 24 são preenchidos automaticamente. Itens não aplicáveis saem da avaliação.</p>
 
         <div class="pergunta" data-q="q22">
           <p class="titulo"><span class="num">22.</span> O equipamento de raio X está cadastrado na Vigilância Sanitária? <span class="artigo">art. 139</span></p>
@@ -628,7 +628,7 @@
 
       <div class="cta-final">
         <h3>Receba seu relatório gratuito</h3>
-        <p>Informe seu WhatsApp para receber o diagnóstico com score, não conformidades por prioridade, o que mudou na RDC e um plano de ação para os próximos 30, 60 e 90 dias.</p>
+        <p>Informe seu WhatsApp para receber o relatório completo do diagnóstico, com o que mudou na RDC e um plano de ação para os próximos 30, 60 e 90 dias.</p>
         <div class="campo">
           <label for="whatsapp">WhatsApp <span class="obrig">*</span></label>
           <input type="tel" id="whatsapp" name="whatsapp" required maxlength="16" inputmode="tel" placeholder="(12) 99163-2742" autocomplete="tel" aria-describedby="dica-whats">
@@ -651,15 +651,6 @@
     </form>
 
     <section class="resultado" id="resultadoLocal" aria-live="polite">
-      <div class="topo-resultado">
-        <div class="score" id="resScore"><b>0</b><span>de 100</span></div>
-        <div style="min-width:200px;flex:1">
-          <p class="nivel" id="resNivel">—</p>
-          <p class="resumo" id="resResumo"></p>
-        </div>
-      </div>
-      <h3>Prioridades para resolver primeiro</h3>
-      <div id="resFalhas"></div>
       <div class="acoes">
         <div id="resObrigado" style="background:#e9f7ee;border:1px solid #bfe3cc;border-radius:12px;padding:16px 18px;margin:0 auto 16px;max-width:520px;text-align:left">
 <p style="margin:0 0 6px;font-weight:800;color:#14532d">Obrigado! Recebemos o seu diagnóstico. ✅</p>
@@ -1057,22 +1048,8 @@
     var l = [];
     l.push('Olá, sou ' + dados.nome + ', respondi o diagnóstico gratuito de Odonto (código ' + gerarCodigo() + '). Pode me enviar o relatório por aqui?');
     l.push('');
-    l.push('Diagnóstico RDC 1.002/2025 — ' + dados.nome + ' (' + dados.cidade + ')');
-    l.push('Score ' + r.score + '/100 · risco ' + nivel.nome + ' · ' + r.falhas.length
-      + (r.falhas.length === 1 ? ' não conformidade' : ' não conformidades')
-      + (r.criticas ? ' (' + r.criticas + (r.criticas === 1 ? ' crítica' : ' críticas') + ')' : ''));
-    if (r.falhas.length) {
-      l.push('');
-      l.push('Prioridades:');
-      r.falhas.slice(0, 5).forEach(function (f, i) {
-        l.push((i + 1) + '. [' + f.prioridade + '] ' + f.titulo + ' (' + f.artigo + ')');
-      });
-      if (r.falhas.length > 5) l.push('... e mais ' + (r.falhas.length - 5) + '.');
-    }
-    l.push('');
     l.push('Quero receber o relatório completo com as recomendações.');
-    var texto = l.join('\n');
-    return texto.length > 1600 ? texto.slice(0, 1597) + '...' : texto;
+    return l.join('\n');
   }
 
   function montarRelatorio(dados, r, nivel) {
@@ -1157,7 +1134,7 @@
     function falhou() {
       if (!status) return;
       status.classList.add('erro-envio');
-      status.innerHTML = 'O envio automático não passou. Toque no WhatsApp abaixo — a mensagem já vai com seu resultado — '
+      status.innerHTML = 'O envio automático não passou. Toque no WhatsApp abaixo — a mensagem já vai com seu código — '
         + 'ou <button type="button" class="link-corrigir" id="copiarRelatorio">copie o diagnóstico</button> e mande para a nossa equipe.';
       var botao = $('copiarRelatorio');
       if (botao) {
@@ -1186,11 +1163,12 @@
 
     // --- Apps Script (PDF + planilha) -------------------------------------
     if (URL_BACKEND) {
+      // O envio em si é disparado pelo handler de submit (em segundo plano);
+      // aqui só o estado inicial. Sucesso/erro atualizam este status depois.
       if (status) {
         status.classList.remove('erro-envio');
-        status.textContent = 'Diagnóstico recebido pela nossa equipe. O relatório completo chega em até 2 dias úteis — ou toque no botão verde acima para pedir pelo WhatsApp com a mensagem já pronta.';
+        status.textContent = 'Enviando suas respostas para a nossa equipe…';
       }
-      if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_enviado', { score: r.score, nivel: nivel.nome });
       return;
     }
 
@@ -1199,7 +1177,7 @@
       if (status) {
         status.classList.remove('erro-envio');
         status.innerHTML = 'Diagnóstico gerado. Nosso time recebe uma cópia assim que você tocar no WhatsApp abaixo — '
-          + 'a mensagem já vai com seu resultado.';
+          + 'a mensagem já vai com seu código.';
       }
       return;
     }
@@ -1257,8 +1235,12 @@
   // ---------- tela de resultado -------------------------------------------
   function voltarAoFormulario(focar) {
     enviado = false;
-    enviando = false;
-    if (typeof definirEstadoEnvio === 'function') definirEstadoEnvio('pronto');
+    // Se o envio em segundo plano ainda está em andamento, mantém a trava
+    // contra duplicados até ele concluir.
+    if (typeof definirEstadoEnvio === 'function') {
+      if (enviando) definirEstadoEnvio('enviando', 'Ainda enviando suas respostas… aguarde concluir antes de enviar de novo.');
+      else definirEstadoEnvio('pronto');
+    }
     $('resultadoLocal').classList.remove('ativo');
     form.style.display = '';
     var prog = document.querySelector('.progresso');
@@ -1276,33 +1258,8 @@
     var dados = coletarDados();
     var texto = montarRelatorio(dados, r, nivel);
 
-    var scoreEl = $('resScore');
-    scoreEl.innerHTML = '<b>' + r.score + '</b><span>de 100</span>';
-    scoreEl.style.borderColor = nivel.cor;
-
-    var nivelEl = $('resNivel');
-    nivelEl.textContent = 'Nível de risco: ' + nivel.nome;
-    nivelEl.style.color = nivel.cor;
-
-    var resumo = r.falhas.length + (r.falhas.length === 1 ? ' não conformidade' : ' não conformidades') +
-      ' em ' + r.avaliados + ' itens avaliados';
-    if (r.criticas) resumo += ' · ' + r.criticas + (r.criticas === 1 ? ' item crítico' : ' itens críticos');
-    $('resResumo').textContent = resumo + '.';
-
-    var lista = $('resFalhas');
-    var top = r.falhas.slice(0, 6);
-    if (!top.length) {
-      lista.innerHTML = '<p class="resumo">Nenhuma não conformidade nas suas respostas. Mantenha os registros atualizados para a próxima vistoria.</p>';
-    } else {
-      lista.innerHTML = top.map(function (f) {
-        return '<div class="item"><span class="pri ' + classePrioridade(f.prioridade) + '">' + escapar(f.prioridade) + '</span>'
-          + '<span class="txt"><b>' + escapar(f.titulo) + '</b><small>' + escapar(f.artigo) + '</small>'
-          + '<p>' + escapar(f.recomendacao) + '</p></span></div>';
-      }).join('');
-      if (r.falhas.length > top.length) {
-        lista.innerHTML += '<p class="resumo" style="margin-top:10px">O relatório completo traz as ' + r.falhas.length + ' não conformidades, com artigo e recomendação de cada uma.</p>';
-      }
-    }
+    // Nota, nível de risco e prioridades NÃO aparecem na tela do lead:
+    // o resultado vai só no relatório enviado pela equipe.
 
     var conf = $('resTelefone');
     if (conf) {
@@ -1321,7 +1278,7 @@
     if (prog) prog.style.display = 'none';
     var painel = $('resultadoLocal');
     painel.classList.add('ativo');
-    painel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    painel.scrollIntoView({ behavior: 'auto', block: 'start' });
 
     if (typeof gtag === 'function') {
       gtag('event', 'diagnostico_odonto_resultado', { score: r.score, nivel: nivel.nome, falhas: r.falhas.length });
@@ -1422,25 +1379,60 @@
 
     var cc = $('codigo'); if (cc) cc.value = gerarCodigo();
     enviando = true;
+    enviado = true; // trava otimista: cliques repetidos não duplicam
     definirEstadoEnvio('enviando');
-    var avisoDemora = setTimeout(function () {
-      definirEstadoEnvio('enviando', 'Ainda enviando — a geração do relatório pode levar alguns segundos. Não aperte de novo nem feche esta página.');
-    }, 8000);
 
-    // Envia sem sair da página: o Apps Script recebe os mesmos campos do
-    // formulário (e.parameter) e gera relatório, planilha e e-mails.
-    fetch(URL_BACKEND, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+    // Tela de obrigado imediata: o lead não espera a geração do relatório
+    // no Apps Script (que é lenta). O envio segue em segundo plano.
+    mostrarResultado();
+    dispararEnvio();
+  });
+
+  // Envia sem sair da página e sem bloquear a tela de obrigado: o Apps
+  // Script recebe os mesmos campos do formulário (e.parameter) e gera
+  // relatório, planilha e e-mails. keepalive mantém o envio mesmo se o
+  // lead tocar no WhatsApp e sair da página.
+  function dispararEnvio() {
+    var status = $('resEnvio');
+    fetch(URL_BACKEND, { method: 'POST', mode: 'no-cors', keepalive: true, body: new FormData(form) })
       .then(function () {
-        clearTimeout(avisoDemora);
         enviando = false;
-        enviado = true;
-        definirEstadoEnvio('pronto');
-        mostrarResultado();
+        if ($('resultadoLocal').classList.contains('ativo')) {
+          if (status) {
+            status.classList.remove('erro-envio');
+            status.textContent = 'Diagnóstico recebido pela nossa equipe. O relatório completo chega em até 2 dias úteis — ou toque no botão verde acima para pedir pelo WhatsApp com a mensagem já pronta.';
+          }
+        } else {
+          // Lead voltou ao formulário (corrigir/refazer) durante o envio:
+          // libera um novo envio com as respostas ajustadas.
+          enviado = false;
+          definirEstadoEnvio('pronto');
+        }
+        if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_enviado', {});
       })
       .catch(function () {
-        clearTimeout(avisoDemora);
         enviando = false;
-        definirEstadoEnvio('erro', 'Não conseguimos enviar agora — pode ser a conexão. Confira a internet e toque em "Gerar meu diagnóstico gratuito" para tentar de novo. Suas respostas continuam preenchidas.');
+        enviado = false;
+        if ($('resultadoLocal').classList.contains('ativo')) {
+          if (status) {
+            status.classList.add('erro-envio');
+            status.innerHTML = 'Não conseguimos enviar agora — pode ser a conexão. '
+              + '<button type="button" class="link-corrigir" id="tentarNovamente">Toque aqui para tentar de novo</button>'
+              + ' (suas respostas continuam guardadas) ou peça pelo botão verde do WhatsApp acima.';
+            var btnRetry = $('tentarNovamente');
+            if (btnRetry) btnRetry.addEventListener('click', function () {
+              if (enviando) return;
+              enviando = true;
+              enviado = true;
+              status.classList.remove('erro-envio');
+              status.textContent = 'Enviando suas respostas para a nossa equipe…';
+              dispararEnvio();
+            });
+          }
+        } else {
+          definirEstadoEnvio('erro', 'Não conseguimos enviar agora — pode ser a conexão. Confira a internet e toque em "Gerar meu diagnóstico gratuito" para tentar de novo. Suas respostas continuam preenchidas.');
+        }
+        if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_envio_falhou', {});
       });
   });
 
