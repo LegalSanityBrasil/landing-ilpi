@@ -645,6 +645,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
           Gerar meu diagnóstico gratuito
         </button>
+        <p class="status-envio" id="statusEnvioForm" aria-live="polite" hidden></p>
         <p class="privacidade">Ao enviar, você concorda em ser contatado pela Legal Sanity Brasil sobre este diagnóstico. Seus dados não são compartilhados com terceiros. Você pode solicitar a exclusão a qualquer momento.</p>
       </div>
     </form>
@@ -1185,8 +1186,12 @@
 
     // --- Apps Script (PDF + planilha) -------------------------------------
     if (URL_BACKEND) {
-      if (status) status.textContent = 'Gerando o relatório completo…';
-      return; // o envio do formulário já foi disparado em submit
+      if (status) {
+        status.classList.remove('erro-envio');
+        status.textContent = 'Diagnóstico recebido pela nossa equipe. O relatório completo chega em até 2 dias úteis — ou toque no botão verde acima para pedir pelo WhatsApp com a mensagem já pronta.';
+      }
+      if (typeof gtag === 'function') gtag('event', 'diagnostico_odonto_enviado', { score: r.score, nivel: nivel.nome });
+      return;
     }
 
     // --- Web3Forms (e-mail direto para a equipe) --------------------------
@@ -1251,6 +1256,9 @@
 
   // ---------- tela de resultado -------------------------------------------
   function voltarAoFormulario(focar) {
+    enviado = false;
+    enviando = false;
+    if (typeof definirEstadoEnvio === 'function') definirEstadoEnvio('pronto');
     $('resultadoLocal').classList.remove('ativo');
     form.style.display = '';
     var prog = document.querySelector('.progresso');
@@ -1379,21 +1387,61 @@
     refazerBtn.addEventListener('click', function () { voltarAoFormulario(); });
   }
 
+  var enviando = false;
+  var enviado = false;
+  var textoBotaoEnviar = null;
+
+  function definirEstadoEnvio(estado, mensagem) {
+    var btn = $('btnEnviar');
+    var status = $('statusEnvioForm');
+    if (btn && textoBotaoEnviar === null) textoBotaoEnviar = btn.innerHTML;
+    if (estado === 'enviando') {
+      if (btn) { btn.disabled = true; btn.textContent = 'Enviando… aguarde, não feche esta página'; }
+      if (status) { status.hidden = false; status.classList.remove('erro-envio'); status.textContent = mensagem || 'Enviando seu diagnóstico para a nossa equipe…'; }
+    } else if (estado === 'erro') {
+      if (btn) { btn.disabled = false; btn.innerHTML = textoBotaoEnviar; }
+      if (status) { status.hidden = false; status.classList.add('erro-envio'); status.textContent = mensagem; }
+    } else {
+      if (btn) { btn.disabled = false; btn.innerHTML = textoBotaoEnviar; }
+      if (status) { status.hidden = true; status.textContent = ''; }
+    }
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (enviando || enviado) return; // cliques repetidos não geram novos envios
     limparErro('whatsapp');
     limparErro('email');
     if (!validarFormulario()) return;
 
-    if (URL_BACKEND) {
-      var cc = $('codigo'); if (cc) cc.value = gerarCodigo();
-      form.setAttribute('action', URL_BACKEND);
-      form.setAttribute('method', 'POST');
-      form.submit();
+    if (!URL_BACKEND) {
+      enviado = true;
+      mostrarResultado();
       return;
     }
 
-    mostrarResultado();
+    var cc = $('codigo'); if (cc) cc.value = gerarCodigo();
+    enviando = true;
+    definirEstadoEnvio('enviando');
+    var avisoDemora = setTimeout(function () {
+      definirEstadoEnvio('enviando', 'Ainda enviando — a geração do relatório pode levar alguns segundos. Não aperte de novo nem feche esta página.');
+    }, 8000);
+
+    // Envia sem sair da página: o Apps Script recebe os mesmos campos do
+    // formulário (e.parameter) e gera relatório, planilha e e-mails.
+    fetch(URL_BACKEND, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+      .then(function () {
+        clearTimeout(avisoDemora);
+        enviando = false;
+        enviado = true;
+        definirEstadoEnvio('pronto');
+        mostrarResultado();
+      })
+      .catch(function () {
+        clearTimeout(avisoDemora);
+        enviando = false;
+        definirEstadoEnvio('erro', 'Não conseguimos enviar agora — pode ser a conexão. Confira a internet e toque em "Gerar meu diagnóstico gratuito" para tentar de novo. Suas respostas continuam preenchidas.');
+      });
   });
 
   atualizarProgresso();
