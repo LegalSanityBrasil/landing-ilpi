@@ -63,7 +63,9 @@ var HEADERS = [
   'doc_url',
   'docx_url',
   'origem',
-  'pagina'
+  'pagina',
+  'nome_responsavel',
+  'cargo'
 ];
 
 var SECOES = [
@@ -631,6 +633,13 @@ function montarDados(p) {
     sim_multa: 'Recebeu visita com auto de infração ou multa',
     prefiro_nao: 'Prefere não responder'
   };
+  var cargos = {
+    proprietario: 'Proprietário(a) / sócio(a)',
+    responsavel_tecnico: 'Responsável técnico (RT)',
+    gerente: 'Gerente / administrador(a)',
+    dentista_equipe: 'Dentista da equipe',
+    outro: 'Outro'
+  };
   var autos = {
     adequado: 'Considera-se totalmente adequado',
     poucas_pendencias: 'Reconhece pequenas pendências',
@@ -652,6 +661,9 @@ function montarDados(p) {
     visita_label: visitas[visita] || visitas.nao_recebi,
     autoavaliacao: auto,
     auto_label: autos[auto] || autos.nao_sei,
+    nome_responsavel: limparTexto(p.nome_responsavel, 80),
+    cargo: limparTexto(p.cargo, 40),
+    cargo_label: cargos[p.cargo] || limparTexto(p.cargo, 60),
     whatsapp: normalizarTelefone(p.whatsapp),
     whatsapp_original: limparTexto(p.whatsapp, 20),
     email: limparTexto(p.email, 120),
@@ -854,6 +866,11 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
   celula_(cInfo, dados.tipo_label + ' · ' + textoSeguro_(dados.cidade), { tamanho: 9.5, cor: '#5B6B7C' });
   celula_(cInfo, dados.num_consultorios + ' consultório(s) · ' + dados.sedacao_label,
     { tamanho: 9.5, cor: '#5B6B7C' });
+  if (dados.nome_responsavel) {
+    celula_(cInfo, 'Responsável: ' + textoSeguro_(dados.nome_responsavel) +
+      (dados.cargo_label ? ' · ' + textoSeguro_(dados.cargo_label) : ''),
+      { tamanho: 9.5, cor: '#5B6B7C' });
+  }
   if (dados.whatsapp) {
     celula_(cInfo, 'WhatsApp do responsável: ' + formatarWhatsapp(dados.whatsapp),
       { tamanho: 9.5, cor: '#5B6B7C' });
@@ -928,7 +945,7 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
     'sanitária presencial.', { tamanho: 8.5, cor: '#5B6B7C', italico: true });
 
   eyebrow_(body, 'Dados do serviço', 14);
-  tabela_(body, null, [
+  var dadosServico = [
     ['**Serviço**', nome],
     ['**Cidade / UF**', textoSeguro_(dados.cidade)],
     ['**Tipo**', dados.tipo_label],
@@ -937,7 +954,10 @@ function gerarRelatorio(dados, respostas, resultado, protocolo) {
     ['**Licença em 16/12/2025**', dados.licenciado_label],
     ['**Última visita da VISA**', dados.visita_label],
     ['**Autoavaliação**', dados.auto_label]
-  ]);
+  ];
+  if (dados.nome_responsavel) dadosServico.splice(1, 0, ['**Responsável**', textoSeguro_(dados.nome_responsavel)]);
+  if (dados.cargo_label) dadosServico.splice(dados.nome_responsavel ? 2 : 1, 0, ['**Cargo**', textoSeguro_(dados.cargo_label)]);
+  tabela_(body, null, dadosServico);
 
   // ----- 02 Alterações da RDC -----
   secao_(body, 2, 'O que a RDC 1.002/2025 passou a cobrar');
@@ -1680,6 +1700,15 @@ function garantirCabecalho(ss) {
   }
   if (aba.getLastColumn() === 0) {
     aba.appendRow(HEADERS);
+    return;
+  }
+  // Planilha antiga: completa cabeçalhos novos no fim, sem mover colunas.
+  var atuais = aba.getRange(1, 1, 1, HEADERS.length).getValues()[0];
+  for (var i = 0; i < HEADERS.length; i++) {
+    if (!atuais[i]) {
+      aba.getRange(1, i + 1).setValue(HEADERS[i])
+        .setFontWeight('bold').setBackground('#0F2637').setFontColor('#FFFFFF');
+    }
   }
 }
 
@@ -1712,7 +1741,9 @@ function registrarLead(dados, respostasBrutas, resultado, protocolo, relatorio, 
     relatorio ? relatorio.docUrl : '',
     relatorio ? (relatorio.docxUrl || ('ERRO DOCX: ' + (relatorio.errosExportacao ? relatorio.errosExportacao.join(' | ') : 'não gerado'))) : '',
     dados.origem,
-    dados.pagina
+    dados.pagina,
+    dados.nome_responsavel || '',
+    dados.cargo_label || ''
   ];
 
   var lock = LockService.getScriptLock();
@@ -1758,6 +1789,8 @@ function notificarEquipe(dados, resultado, protocolo, relatorio, ref, planilhaUr
     + '<p style="color:#7b8a96;font-size:12px;margin:0 0 16px">Protocolo ' + escapeHtml(protocolo) + '</p>'
     + '<table style="border-collapse:collapse;width:100%;font-size:13px">'
     + linhaEmail('Serviço', dados.nome_servico)
+    + linhaEmail('Responsável', dados.nome_responsavel || 'não informado')
+    + linhaEmail('Cargo', dados.cargo_label || 'não informado')
     + linhaEmail('Cidade', dados.cidade)
     + linhaEmail('Tipo', dados.tipo_label)
     + linhaEmail('Consultórios', String(dados.num_consultorios))
