@@ -1334,6 +1334,8 @@
   }
 
   function mostrarResultado() {
+    // Mostra obrigado PRIMEIRO: qualquer erro ao preencher nao esconde a tela.
+    try { form.style.display='none'; var _p=document.querySelector('.progresso'); if(_p)_p.style.display='none'; var _painel=$('resultadoLocal'); _painel.classList.add('ativo'); _painel.style.display='block'; window.scrollTo({top:0,behavior:'auto'}); } catch(e){}
     var r = avaliarLocal();
     var nivel = nivelLocal(r.score, r.criticas);
     var dados = coletarDados();
@@ -1364,7 +1366,7 @@
     if (prog) prog.style.display = 'none';
     var painel = $('resultadoLocal');
     painel.classList.add('ativo');
-    painel.scrollIntoView({ behavior: 'auto', block: 'start' });
+    window.scrollTo({top:0,behavior:'auto'}); painel.scrollIntoView({ behavior: 'auto', block: 'start' });
     if (titulo) titulo.focus({ preventScroll: true });
 
     if (typeof gtag === 'function') {
