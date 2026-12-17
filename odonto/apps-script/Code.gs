@@ -589,17 +589,9 @@ function doPost(e) {
       console.error('Falha ao notificar equipe: ' + (err && err.message ? err.message : err));
     }
 
-    var emailLead = false;
-    if (dados.email && validarEmail(dados.email)) {
-      try {
-        emailLead = enviarEmailLead(dados, resultado, protocolo, relatorio);
-      } catch (err) {
-        console.error('Falha ao enviar e-mail ao lead: ' + (err && err.message ? err.message : err));
-      }
-    }
-
+    // Lead NAO recebe e-mail nem relatorio: equipe envia pelo WhatsApp.
     return HtmlService.createHtmlOutput(
-      paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, emailLead)
+      paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, false)
     ).setTitle('Seu diagnóstico — RDC 1.002/2025');
   } catch (err) {
     console.error('Erro no doPost: ' + (err && err.stack ? err.stack : err));
@@ -818,7 +810,7 @@ function classificar(score, criticas) {
 // o layout é o v6 (capa editorial com logo, score visual, tabelas
 // elegantes, CTA de plano de ação, quem somos sem foto, contatos com
 // ícones). gerarRelatorio mantém a assinatura e o retorno que
-// doPost/registrarLead/notificarEquipe/enviarEmailLead/paginaResultado
+// doPost/registrarLead/notificarEquipe/paginaResultado
 // esperam: { docId, docUrl, docxUrl, pdfId, pdfUrl, pdfDownload }
 // (+ codigo, igual ao protocolo, por conveniência).
 // Campos visuais que só existiam no CONFIG do v6 ficam em VISUAL,
@@ -1884,33 +1876,6 @@ function notificarEquipe(dados, resultado, protocolo, relatorio, ref, planilhaUr
   return true;
 }
 
-function enviarEmailLead(dados, resultado, protocolo, relatorio) {
-  if (!dados.email || !validarEmail(dados.email)) return false;
-
-  var whats = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Olá! Fiz o diagnóstico da RDC 1.002/2025 (protocolo ' + protocolo + ') e meu score foi ' + resultado.score + '/100. Quero ajuda com as não conformidades.');
-
-  var html = ''
-    + '<div style="font-family:Arial,sans-serif;color:#213547;line-height:1.6;max-width:620px">'
-    + '<h2 style="color:#0F2637;margin:0 0 4px">Seu diagnóstico da RDC 1.002/2025</h2>'
-    + '<p style="color:#7b8a96;font-size:12px;margin:0 0 16px">' + escapeHtml(dados.nome_servico) + ' · Protocolo ' + escapeHtml(protocolo) + '</p>'
-    + '<p style="font-size:15px;margin:0 0 6px">Score: <strong style="color:' + resultado.cor + '">' + resultado.score + '/100</strong> · Risco <strong style="color:' + resultado.cor + '">' + resultado.nivel + '</strong></p>'
-    + '<p style="font-size:13px;margin:0 0 16px">' + (resultado.criticas > 0 ? 'Foram identificadas ' + resultado.criticas + ' não conformidade(s) crítica(s). O relatório completo lista cada item, a base normativa e o que fazer.' : 'Nenhuma não conformidade crítica foi identificada nas respostas. O relatório completo lista os pontos de atenção e o plano de ação.') + '</p>'
-    + (relatorio ? '<p style="margin:0 0 16px"><a href="' + relatorio.pdfUrl + '" style="background:#1F7A3D;color:#fff;text-decoration:none;padding:11px 18px;border-radius:6px;font-weight:bold;font-size:13px">Abrir meu relatório em PDF</a></p>' : '')
-    + '<p style="margin:0 0 16px"><a href="' + whats + '" style="background:#25D366;color:#073b1f;text-decoration:none;padding:11px 18px;border-radius:6px;font-weight:bold;font-size:13px">Falar com a equipe no WhatsApp</a></p>'
-    + '<p style="color:#7b8a96;font-size:11px">Este diagnóstico é orientativo e não substitui a análise da Vigilância Sanitária local. Se você não solicitou este relatório, ignore esta mensagem.</p>'
-    + '</div>';
-
-  var opcoes = {
-    to: dados.email,
-    subject: 'Seu diagnóstico da RDC 1.002/2025 — ' + dados.nome_servico,
-    htmlBody: html
-  };
-  if (relatorio && relatorio.pdfId) {
-    try { opcoes.attachments = [DriveApp.getFileById(relatorio.pdfId).getBlob()]; } catch (e) {}
-  }
-  MailApp.sendEmail(opcoes);
-  return true;
-}
 
 function linhaEmail(rotulo, valor, permitirHtml) {
   var conteudo = permitirHtml ? valor : escapeHtml(valor);
@@ -1924,7 +1889,7 @@ function linhaEmail(rotulo, valor, permitirHtml) {
 // PÁGINAS HTML DE RESPOSTA
 // ============================================================
 
-function paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, emailLead) {
+function paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, false) {
   var cor = resultado.cor;
   var top = resultado.falhas.slice(0, 6);
   var listaTop = '';
@@ -1945,17 +1910,9 @@ function paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, emailL
   var whatsLink = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(whatsTexto);
 
   var botoes = '';
-  if (relatorio && relatorio.pdfUrl) {
-    botoes += '<a href="' + relatorio.pdfUrl + '" target="_blank" rel="noopener" style="display:block;background:#1F7A3D;color:#fff;text-decoration:none;padding:14px 18px;border-radius:9px;font-weight:700;font-size:14px;margin:0 0 10px">Abrir meu relatório em PDF</a>';
-    botoes += '<a href="' + relatorio.pdfDownload + '" target="_blank" rel="noopener" style="display:block;background:#fff;color:#1F7A3D;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:700;font-size:13px;border:1.5px solid #1F7A3D;margin:0 0 10px">Baixar o PDF</a>';
-  } else {
-    botoes += '<div style="background:#FBEDEA;border:1px solid #f0c9c1;border-radius:8px;padding:12px;font-size:12.5px;color:#8a2f22;margin:0 0 10px">O PDF não pôde ser gerado automaticamente nesta tentativa. Sua equipe recebeu o diagnóstico e pode enviar o relatório pelo WhatsApp.</div>';
-  }
   botoes += '<a href="' + whatsLink + '" target="_blank" rel="noopener" style="display:block;background:#25D366;color:#073b1f;text-decoration:none;padding:14px 18px;border-radius:9px;font-weight:700;font-size:14px;margin:0 0 10px">Falar com um especialista no WhatsApp</a>';
 
-  var emailMsg = emailLead
-    ? '<p style="font-size:11.5px;color:#7b8a96;margin:10px 0 0">Também enviamos uma cópia para ' + escapeHtml(dados.email) + '.</p>'
-    : '';
+  var emailMsg = '';
 
   return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>Seu diagnóstico — RDC 1.002/2025</title>'
@@ -1979,14 +1936,10 @@ function paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, emailL
     + '</style></head><body><div class="wrap"><div class="card">'
     + '<div class="hero"><h1>Diagnóstico concluído</h1><p>' + escapeHtml(dados.nome_servico) + ' · ' + escapeHtml(dados.cidade) + '</p></div>'
     + '<div class="body">'
-    + '<div style="text-align:center"><div class="score"><strong>' + resultado.score + '</strong><span>de 100</span></div>'
-    + '<div class="badge">Risco ' + escapeHtml(resultado.nivel) + '</div></div>'
-    + '<p style="text-align:center;font-size:12px;color:#5b6b7a">' + resultado.criticas + ' não conformidade(s) crítica(s) · ' + resultado.falhas.length + ' ponto(s) de atenção</p>'
+    + '<p style="text-align:center;font-size:15px"><strong>Obrigado! Recebemos o seu diagnóstico.</strong></p>'
     + '<p class="meta">Código do relatório: <strong>' + escapeHtml(protocolo) + '</strong> · ' + formatarData(new Date()) + '</p>'
     + '<p style="text-align:center;font-size:13px">Nossa equipe vai revisar as respostas e enviar o <strong>relatório completo ' + CONFIG.PRAZO_ENVIO + '</strong> pelo WhatsApp informado. Guarde o código acima e cite ao falar com a gente.</p>'
-    + '<h2>O que priorizar agora</h2>'
-    + listaTop
-    + '<h2>Seu relatório completo</h2>'
+    + '<h2>Pedir meu relatório</h2>'
     + botoes
     + emailMsg
     + '<p style="font-size:11px;color:#7b8a96;margin-top:14px">Guarde o protocolo. Ele identifica este diagnóstico no atendimento.</p>'
