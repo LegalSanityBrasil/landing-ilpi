@@ -1889,7 +1889,7 @@ function linhaEmail(rotulo, valor, permitirHtml) {
 // PÁGINAS HTML DE RESPOSTA
 // ============================================================
 
-function paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, false) {
+function paginaResultado(dados, resultado, protocolo, relatorio, pdfErro, emailLead) {
   var cor = resultado.cor;
   var top = resultado.falhas.slice(0, 6);
   var listaTop = '';
